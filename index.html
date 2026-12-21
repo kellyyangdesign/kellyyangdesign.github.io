@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kelly Yang · Brand Growth Designer">
+<meta property="og:description" content="I’m Kelly Yang, a Brand Growth Designer at WORD UP. I design course identities, run A/B tests and build AI tools for three teams.">
+<meta property="og:image" content="https://kellyyangdesign.github.io/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Kelly Yang Portfolio</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="description" content="Kelly Yang is a Brand Growth Designer in Taipei. Her work spans brand identity, AI image generation, sales pages, A/B testing and AI tools for creative teams.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..800&family=Noto+Sans+TC:wght@400..700&display=swap">
+<style>
+/* Layout: a real multi-page site. Home = statement + work grid above the fold; Work = filterable index; case = sticky chapter rail + reading column. Container 1200 / gutter 24 (16) / section 72 (40). */
+:root{
+  --paper:#F5F6F8; --ink:#0E131B; --ink-2:#4A5361; --ink-3:#8A93A2; --rule:#DCE0E7;
+  --accent:#0033BB; --plate:#E9ECF1; --card:#FFFFFF;
+  --sans:"Figtree","Noto Sans TC",system-ui,-apple-system,"PingFang TC",sans-serif;
+  --tc:"Noto Sans TC","PingFang TC",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --container:1200px; --gutter:24px; --section:72px; --read:640px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0C1017;--ink:#E9ECF1;--ink-2:#AEB6C3;--ink-3:#7A8496;--rule:#232A36;--accent:#8AA6FF;--plate:#161C26;--card:#121822;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0C1017;--ink:#E9ECF1;--ink-2:#AEB6C3;--ink-3:#7A8496;--rule:#232A36;--accent:#8AA6FF;--plate:#161C26;--card:#121822;color-scheme:dark}
+@media (max-width:1023px){:root{--gutter:16px;--section:40px}}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--paper)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+img{display:block;width:100%;height:auto;max-width:100%;background:var(--plate)}
+h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:var(--container);margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.meta{font-size:13px;color:var(--ink-3);line-height:1.5}
+.num{font-variant-numeric:tabular-nums}
+.link{color:var(--accent);border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:1px solid var(--ink);color:var(--ink);font-size:15px;font-weight:500;background:transparent;cursor:pointer;font-family:inherit;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+.arrow{transition:transform .25s}
+a:hover .arrow,.btn:hover .arrow{transform:translateX(3px)}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:19;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand b{font-weight:600;font-size:16px;white-space:nowrap}
+.brand span{font-size:14px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;align-items:center;gap:28px;font-size:15px}
+.nav a{color:var(--ink-2);position:relative;padding:4px 0}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]{color:var(--ink)}
+.nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ink)}
+.nav .cta{height:36px;padding:0 14px;border:1px solid var(--ink);color:var(--ink);display:inline-flex;align-items:center}
+.nav .cta:hover{background:var(--ink);color:var(--paper)}
+.nav .cta::after{display:none}
+@media (max-width:640px){.brand span{display:none}.nav{gap:16px;font-size:14px}.nav .cta{padding:0 10px}}
+.progress{position:fixed;left:0;top:calc(env(safe-area-inset-top,0px) + 64px);height:2px;background:var(--accent);width:0;z-index:21;transition:width .1s linear}
+
+section{padding-block:var(--section)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:24px}
+.sec-head h2{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em}
+
+/* home hero: compact so work shows above the fold */
+.hero{padding-top:64px;padding-bottom:40px}
+.hero .grid{align-items:end;row-gap:24px}
+.hero h1{grid-column:1/span 8;font-size:clamp(36px,5vw,64px);line-height:1.04;letter-spacing:-.035em;font-weight:400}
+.hero .side{grid-column:9/span 4;display:flex;flex-direction:column;gap:16px}
+.hero .side p{font-size:16px;color:var(--ink-2);line-height:1.55}
+.hero .side p strong{color:var(--ink);font-weight:500}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:1023px){.hero{padding-top:40px}.hero h1,.hero .side{grid-column:1/-1}}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;padding-top:16px;border-top:1px solid var(--ink)}
+.proof div{display:flex;flex-direction:column;gap:2px}
+.proof b{font-size:20px;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.proof span{font-size:14px;color:var(--ink-2)}
+@media (max-width:640px){.proof{grid-template-columns:1fr;gap:12px}}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.cards.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.cards,.cards.three{grid-template-columns:1fr;gap:32px}}
+.card{display:flex;flex-direction:column;gap:14px;cursor:pointer}
+.card .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--plate)}
+.card .thumb img{height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .thumb img{transform:scale(1.03)}
+.card .thumb .hint{position:absolute;left:16px;bottom:16px;background:var(--paper);color:var(--ink);font-size:14px;font-weight:500;padding:8px 12px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.card:hover .thumb .hint,.card:focus-visible .thumb .hint{opacity:1;transform:none}
+@media (hover:none){.card .thumb .hint{display:none}}
+.card .row1{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.card h3{font-size:clamp(20px,2vw,24px);line-height:1.25;letter-spacing:-.015em}
+.card .out{font-size:15px;color:var(--ink-2);line-height:1.5}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:3px 8px;border:1px solid var(--rule);color:var(--ink-2);border-radius:999px;white-space:nowrap}
+.card .go{font-size:14px;font-weight:500;color:var(--ink);display:inline-flex;gap:6px;align-items:center;margin-top:2px;padding-bottom:2px;border-bottom:1px solid var(--rule);align-self:flex-start;transition:color .2s,border-color .2s}
+.card h3{transition:color .2s}
+.card:hover h3,.card:hover .go{color:var(--accent)}
+.card:hover .go{border-bottom-color:var(--accent)}
+.card:hover .go .arrow{transform:translateX(4px)}
+.card{transition:transform .15s ease}
+.card:active{transform:scale(.985)}
+.card .thumb{transition:box-shadow .3s}
+.card:hover .thumb{box-shadow:0 18px 40px -24px color-mix(in srgb,var(--ink) 45%,transparent)}
+.lrow{transition:background .2s}
+.lrow:hover h3{color:var(--accent)}
+.lrow:active{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.lockchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 8px;background:var(--ink);color:var(--paper);border-radius:999px}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:3px;height:100%}
+.mosaic img{height:100%;object-fit:cover}
+.lockplate{height:100%;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:24px;gap:12px;position:relative;overflow:hidden}
+.lockplate::after{content:"";position:absolute;inset:auto -10% -40% auto;width:70%;aspect-ratio:1;border:1px solid color-mix(in srgb,var(--paper) 14%,transparent);border-radius:50%}
+.lockplate .meta{color:color-mix(in srgb,var(--paper) 60%,transparent)}
+.lockplate strong{font-size:clamp(28px,3.4vw,44px);font-weight:400;letter-spacing:-.025em;line-height:1.05;position:relative;z-index:1}
+.lockplate .lk{font-size:14px;color:color-mix(in srgb,var(--paper) 70%,transparent)}
+.center{display:flex;justify-content:center;margin-top:40px}
+
+/* home about strip */
+.strip{display:grid;grid-template-columns:200px 1fr auto;gap:32px;align-items:center;padding:32px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.strip img{aspect-ratio:1;object-fit:cover;object-position:50% 25%}
+.strip p{font-size:clamp(18px,1.8vw,22px);line-height:1.45;letter-spacing:-.01em;max-width:46ch}
+@media (max-width:760px){.strip{grid-template-columns:96px 1fr;gap:16px}.strip .btn{grid-column:1/-1;justify-self:start}}
+
+/* work page */
+.page-head{padding-top:56px;padding-bottom:24px}
+.page-head h1{font-size:clamp(36px,5vw,64px);letter-spacing:-.035em;font-weight:400;line-height:1.04}
+.page-head p{margin-top:16px;color:var(--ink-2);max-width:var(--read);font-size:18px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:32px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);background:var(--paper);z-index:5}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.pill{height:34px;padding:0 14px;border:1px solid var(--rule);background:transparent;color:var(--ink-2);font:inherit;font-size:14px;cursor:pointer;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.pill:hover{border-color:var(--ink);color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pill .c{font-family:var(--mono);font-size:11px;opacity:.7}
+.view{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.view button{height:34px;padding:0 14px;background:transparent;border:0;color:var(--ink-2);font:inherit;font-size:14px;cursor:pointer}
+.view button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.list{border-top:1px solid var(--ink)}
+.lrow{display:grid;grid-template-columns:72px 120px minmax(0,1.4fr) minmax(0,1fr) 140px;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.lrow:hover{background:color-mix(in srgb,var(--accent) 4%,transparent)}
+.lrow .yr{color:var(--ink-3);font-variant-numeric:tabular-nums;font-size:14px}
+.lrow .tn{aspect-ratio:4/3;overflow:hidden;background:var(--plate)}
+.lrow .tn img,.lrow .tn .lockplate{height:100%;object-fit:cover}
+.lrow .tn .lockplate{padding:8px}
+.lrow .tn .lockplate strong,.lrow .tn .lockplate .lk,.lrow .tn .lockplate::after{display:none}
+.lrow h3{font-size:18px;letter-spacing:-.01em}
+.lrow .o{font-size:14px;color:var(--ink-2)}
+.lrow .r{text-align:right;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.lrow{grid-template-columns:88px minmax(0,1fr);gap:12px}.lrow .yr,.lrow .r{display:none}.lrow .o{grid-column:2}}
+.empty{color:var(--ink-3);padding:40px 0}
+@media (max-width:760px){
+  .toolbar{flex-wrap:nowrap;gap:12px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .filters::-webkit-scrollbar{display:none}
+  .pill{flex:0 0 auto}
+  .view{flex:0 0 auto}
+  .sec-head .meta{display:none}
+}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.about-grid .photo{margin:0;aspect-ratio:4/5;overflow:hidden;position:sticky;top:96px}
+.about-grid .photo img{height:100%;object-fit:cover;object-position:50% 30%}
+.about-body{display:flex;flex-direction:column;gap:20px;min-width:0}
+.about-body .lead{font-size:clamp(22px,2.4vw,28px);line-height:1.35;letter-spacing:-.015em}
+.about-body p{color:var(--ink-2)}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}.about-grid .photo{position:static;aspect-ratio:4/3}}
+.facts2{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-top:24px;border-top:1px solid var(--rule)}
+.facts2 h4{margin:0 0 12px;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.facts2 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+@media (max-width:640px){.facts2{grid-template-columns:1fr}}
+.prin{border-top:1px solid var(--rule)}
+.prin .row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.prin h3{font-size:20px;letter-spacing:-.015em;line-height:1.3}
+.prin p{color:var(--ink-2)}
+@media (max-width:760px){.prin .row{grid-template-columns:1fr;gap:8px}}
+
+/* contact */
+.contact h1{font-size:clamp(36px,5vw,64px);line-height:1.04;letter-spacing:-.035em;font-weight:400;max-width:16ch}
+.contact .lines{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--ink);padding-top:16px}
+.contact .lines div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.contact .lines .v{font-size:20px;overflow-wrap:anywhere}
+.copy{background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--ink-3);cursor:pointer;text-align:left;width:max-content}
+.copy:hover{color:var(--ink)}
+@media (max-width:760px){.contact .lines{grid-template-columns:1fr}}
+
+footer{padding-block:24px 40px;color:var(--ink-3);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:20px}
+footer nav{display:flex;gap:20px}
+footer a:hover{color:var(--ink)}
+
+/* ===== case page ===== */
+.crumb{font-size:14px;color:var(--ink-3);display:flex;gap:8px;align-items:center;margin-bottom:32px}
+.crumb a:hover{color:var(--ink)}
+.cs-hero{padding-top:40px;padding-bottom:32px}
+.cs-hero .kicker{margin-bottom:16px}
+.cs-hero h1{font-size:clamp(34px,5vw,64px);line-height:1.04;letter-spacing:-.035em;max-width:18ch;font-weight:400}
+.cs-hero .sum{margin-top:24px;font-size:19px;line-height:1.55;color:var(--ink-2);max-width:var(--read)}
+.facts-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px;border-top:1px solid var(--ink);padding-top:16px}
+.facts-row div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.facts-row .v{font-size:15px;line-height:1.45}
+@media (max-width:760px){.facts-row{grid-template-columns:1fr 1fr;row-gap:20px}}
+.cover{margin:0}
+.cover img{aspect-ratio:16/9;object-fit:cover}
+.cs-layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;margin-top:56px;align-items:start}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px);display:flex;flex-direction:column;gap:4px}
+.rail .meta{margin-bottom:8px}
+.rail a{font-size:14px;color:var(--ink-3);padding:6px 0 6px 14px;border-left:2px solid var(--rule);transition:color .2s,border-color .2s}
+.rail a:hover{color:var(--ink)}
+.rail a.on{color:var(--ink);border-left-color:var(--accent);font-weight:500}
+.rail .all{margin-top:16px;border:0;padding-left:0;color:var(--ink-2)}
+@media (max-width:1023px){.cs-layout{grid-template-columns:1fr;gap:0;margin-top:24px}.rail{display:none}}
+.cs-main{min-width:0}
+.cs-main .block{display:flex;flex-direction:column;gap:16px;padding-top:56px;scroll-margin-top:96px}
+.cs-main .block:first-child{padding-top:0}
+.cs-main .block .lab{order:-1}
+.cs-main .block .txt{display:flex;flex-direction:column;gap:18px}
+.cs-main .block .txt>:not(figure){max-width:var(--read)}
+/* 2026-12-18: figures always span the full content column, so every image lines up left and right */
+.cs-main .block h2{font-size:clamp(24px,2.6vw,32px);line-height:1.2;letter-spacing:-.02em}
+.cs-main .block p{color:var(--ink-2)}
+.cs-main .block p strong{color:var(--ink);font-weight:500}
+.fig{margin:40px 0 0}
+.fig figcaption{margin-top:12px;font-size:14px;color:var(--ink-3);max-width:var(--read);line-height:1.5}
+.fig img{cursor:zoom-in}
+/* design ops: CSS-only category tabs */
+.optabs{margin-top:32px}
+.optabs>input{position:absolute;opacity:0;pointer-events:none}
+.optab-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:8px}
+.optab-nav label{cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:16px 0 4px;border-top:2px solid var(--rule);transition:border-color .2s}
+.optab-nav label .n{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums;transition:color .2s}
+.optab-nav label .t{font-size:22px;font-weight:600;color:var(--ink-3);line-height:1.3;transition:color .2s}
+.optab-nav label .s{font-size:14px;color:var(--ink-3);line-height:1.5}
+.optab-nav label:hover{border-color:var(--ink-3)}
+.optab-nav label:hover .t{color:var(--ink)}
+.optab-p{display:none;padding-top:32px}
+.optab-lede{font-size:22px;line-height:1.4;color:var(--ink);margin:0 0 20px;max-width:var(--read)}
+.optab-p>p{max-width:var(--read)}
+.optab-p .list-plain{max-width:var(--read);margin-top:20px}
+#optab-video:checked~.optab-ps [data-k=video],#optab-social:checked~.optab-ps [data-k=social],#optab-course:checked~.optab-ps [data-k=course],#optab-sales:checked~.optab-ps [data-k=sales]{display:block;animation:optabIn .35s ease}
+#optab-video:checked~.optab-nav [for=optab-video],#optab-social:checked~.optab-nav [for=optab-social],#optab-course:checked~.optab-nav [for=optab-course],#optab-sales:checked~.optab-nav [for=optab-sales]{border-color:var(--ink)}
+#optab-video:checked~.optab-nav [for=optab-video] .t,#optab-social:checked~.optab-nav [for=optab-social] .t,#optab-course:checked~.optab-nav [for=optab-course] .t,#optab-sales:checked~.optab-nav [for=optab-sales] .t{color:var(--ink)}
+#optab-video:checked~.optab-nav [for=optab-video] .n,#optab-social:checked~.optab-nav [for=optab-social] .n,#optab-course:checked~.optab-nav [for=optab-course] .n,#optab-sales:checked~.optab-nav [for=optab-sales] .n{color:var(--accent)}
+.optabs>input:focus-visible~.optab-nav{outline:2px solid var(--accent);outline-offset:4px}
+@keyframes optabIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:640px){.optab-nav{grid-template-columns:1fr 1fr;gap:16px}.optab-nav label .t{font-size:18px}.optab-lede{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.optab-p{animation:none!important}}
+html[lang="zh-Hant"] .optab-lede{line-height:1.6;letter-spacing:.04em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair.tri{grid-template-columns:repeat(3,1fr)}
+.pair img{aspect-ratio:16/9;object-fit:cover}
+.pair.kv img{aspect-ratio:4/3}
+.pair.tall img{aspect-ratio:auto}
+.ai-intro .txt p>b:first-child{display:block;font-size:13px;font-weight:500;color:var(--ink-3,#8a8f98);letter-spacing:.02em;margin-bottom:6px}
+.pair.two,.pair.two-top{grid-template-columns:1fr 1fr}
+.cs-main .pair.tall.even img{aspect-ratio:3/5;object-fit:cover;object-position:top}
+.cs-main img.crop43{aspect-ratio:4/3;object-fit:cover;object-position:center 20%}
+.pair.two img{aspect-ratio:3/4;object-fit:cover;object-position:top}
+@media (max-width:760px){.pair,.pair.tri{grid-template-columns:1fr;gap:16px}}
+.before-after{display:grid;grid-template-columns:5fr 7fr;gap:20px;align-items:start}
+.before-after .b{max-height:640px;overflow:hidden}
+@media (max-width:760px){.before-after{grid-template-columns:1fr}}
+.swatches{display:flex;flex-wrap:wrap;border:1px solid var(--rule)}
+.sw{flex:1 1 100px;min-width:0;padding:56px 12px 10px;font-family:var(--mono);font-size:11px}
+.list-plain{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.list-plain li{display:grid;grid-template-columns:minmax(0,180px) 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.list-plain li b{font-weight:500;color:var(--ink)}
+.list-plain li span{color:var(--ink-2)}
+@media (max-width:560px){.list-plain li{grid-template-columns:1fr;gap:2px}}
+.results{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;min-width:520px}
+.results th{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);text-align:right;padding:0 0 10px 12px;border-bottom:1px solid var(--ink)}
+.results th:first-child,.results td:first-child{text-align:left;padding-left:0}
+.results td{text-align:right;padding:14px 0 14px 12px;border-bottom:1px solid var(--rule)}
+.results td small{display:block;color:var(--ink-3);font-size:13px}
+.results .lift{color:var(--accent);font-weight:600}
+.quote{font-size:clamp(22px,2.4vw,28px);line-height:1.4;letter-spacing:-.015em;color:var(--ink);border-left:2px solid var(--accent);padding-left:20px}
+.reach{display:flex;flex-direction:column;gap:8px;padding:20px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.reach .r{display:grid;grid-template-columns:minmax(0,200px) 1fr 52px;gap:12px;align-items:center;font-size:14px}
+.reach .l{color:var(--ink-2)}
+.reach .bar{height:10px;background:var(--plate)}
+.reach .bar i{display:block;height:100%;background:var(--ink-3)}
+.reach .hot .bar i{background:var(--accent)}
+.reach .hot .l,.reach .hot .v{color:var(--ink);font-weight:500}
+.reach .v{text-align:right;color:var(--ink-2)}
+@media (max-width:560px){.reach .r{grid-template-columns:1fr 48px;row-gap:4px}.reach .l{grid-column:1/-1}}
+.thai-shots{align-items:start}
+.thai-shots img{border:1px solid var(--rule)}
+.hl{display:flex;gap:24px;flex-wrap:wrap;padding:32px 0}
+.hl img{width:120px;height:120px;aspect-ratio:1/1;object-fit:cover;object-position:50% 40%;border-radius:50%;outline:2px solid var(--rule);outline-offset:4px;cursor:default}
+.ph{aspect-ratio:16/9;background:var(--plate);display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:20px;font-size:15px;color:var(--ink-2)}
+.endnav{margin-top:96px;display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid var(--ink);padding-top:20px}
+.endnav a{display:flex;flex-direction:column;gap:12px}
+.endnav .thumb{aspect-ratio:16/10;overflow:hidden;background:var(--plate)}
+.endnav .thumb img,.endnav .thumb .lockplate,.endnav .thumb .mosaic{height:100%;object-fit:cover;transition:transform .7s}
+.endnav a:hover .thumb img{transform:scale(1.03)}
+.endnav h3{font-size:clamp(22px,2.6vw,32px);letter-spacing:-.025em;line-height:1.1}
+.endnav .allwork{justify-content:space-between;border:1px solid var(--rule);padding:24px}
+.endnav .allwork h3{font-size:22px}
+@media (max-width:640px){.endnav{grid-template-columns:1fr}}
+
+/* lock */
+.lockbox{max-width:var(--read);margin-top:16px;padding:32px;background:var(--card);border:1px solid var(--rule);display:flex;flex-direction:column;gap:14px}
+.lockbox h2{font-size:22px;letter-spacing:-.015em}
+.lockbox p{color:var(--ink-2);font-size:15px}
+.lockbox .row{display:flex;gap:8px;flex-wrap:wrap}
+.lockbox input{flex:1 1 200px;min-width:0;height:48px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:0}
+.lockbox input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.lockbox .err{color:#C2410C;font-size:14px}
+.lockbox .req{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink-3);padding-top:12px;border-top:1px solid var(--rule)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,#05070B 88%,transparent);display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top,0px)) 24px;cursor:zoom-out}
+.lb img{max-width:min(1400px,100%);max-height:100%;width:auto;object-fit:contain;background:transparent}
+.lb button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);right:16px;height:40px;padding:0 16px;background:#fff;color:#0E131B;border:0;font:inherit;font-size:14px;cursor:pointer}
+
+.fade{animation:fade .35s ease both}
+@keyframes fade{from{opacity:.0001;transform:translateY(6px)}to{opacity:1;transform:none}}
+[lang="zh-Hant"]{font-family:var(--tc)}
+
+/* ===== calm pass: fewer lines, fewer labels ===== */
+.proof{border-top:0;padding-top:0;margin-top:48px}
+.proof b{font-size:24px}
+.card{gap:10px}
+.card h3{font-size:clamp(19px,1.9vw,22px);font-weight:500}
+.card h3 .arrow{display:inline-block;opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
+.card:hover h3 .arrow{opacity:1;transform:none}
+.card .out{font-size:14px;color:var(--ink-3)}
+.card .thumb .hint{font-weight:400}
+.lockplate{justify-content:flex-end;padding:28px}
+.lockplate::after{display:none}
+.lockplate .lk{position:absolute;top:24px;right:24px;font-size:16px;opacity:.7}
+.lrow .tn .lockplate strong{display:none}
+.strip{border:0;padding:0;grid-template-columns:160px 1fr;cursor:pointer}
+.strip:hover p{color:var(--accent)}
+.strip p{transition:color .2s}
+.toolbar{border:0;padding:8px 0 24px;margin-bottom:8px}
+.pill{border:0;padding:0 2px;height:32px;border-radius:0;color:var(--ink-3);background:transparent}
+.pill:hover{color:var(--ink)}
+.pill[aria-pressed="true"]{background:transparent;color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.filters{gap:20px}
+.view{border:0;border-radius:0;gap:12px}
+.view button{padding:0 2px;color:var(--ink-3)}
+.view button[aria-pressed="true"]{background:transparent;color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.list{border-top:0}
+.facts-row{border-top:0;padding-top:0}
+.facts2{border-top:0;padding-top:8px}
+.contact .lines{border-top:0;padding-top:0}
+.rail .meta{display:none}
+.cs-main .block .lab{display:none}
+.endnav{grid-template-columns:minmax(0,1fr);max-width:560px;border-top:0;padding-top:0}
+.endnav a{gap:10px}
+.lockbox{background:transparent;border:0;padding:0;max-width:var(--read)}
+.lockbox .req{border:0;padding:0;font-size:14px;color:var(--ink-3)}
+.unlock{height:48px;padding:0 22px;border:0;background:var(--ink);color:var(--paper);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.unlock:hover{background:var(--accent)}
+.unlock:disabled{opacity:.6}
+.crumb{margin-bottom:24px}
+.top{border-bottom-color:transparent}
+.lockplate{background:linear-gradient(180deg,rgba(8,11,16,.15) 0%,rgba(8,11,16,.72) 100%),var(--lockbg,none) center/cover,#0E131B;color:#fff}
+.lockplate strong{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.card:hover .lockplate{background-size:auto,105%,auto}
+.card:hover .thumb img,.card .thumb img{transform:none!important}
+.card:hover .lockplate{background-size:auto,cover,auto}
+
+/* ===== v3 design pass B: editorial home, outcomes, restrained motion ===== */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.035;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{mix-blend-mode:screen;opacity:.05}}
+:root[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:.05}
+
+.hero3{padding-top:96px;padding-bottom:24px}
+.hero3 h1{font-size:clamp(40px,7.2vw,104px);line-height:1;letter-spacing:-.045em;font-weight:400;max-width:14ch}
+.hero-sub{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;margin-top:40px;align-items:end}
+.hero-sub p:first-child{grid-column:7/span 6;font-size:18px;line-height:1.55;color:var(--ink-2);max-width:46ch}
+.hero-sub .here{grid-column:1/span 6;grid-row:1;align-self:end;font-variant-numeric:tabular-nums}
+.hero-sub>div:first-child{grid-column:7/span 6;grid-row:1}
+.hero-sub>div p{font-size:18px;line-height:1.55;color:var(--ink-2);max-width:46ch;margin:0}
+.hero-sub>div p+p{margin-top:14px}
+/* hero proof line: one result in the first screen */
+.proof{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;column-gap:48px;margin-top:56px;padding-top:24px;border-top:1px solid var(--ink);color:var(--ink)}
+.proof .pv{color:var(--ink);font-size:clamp(40px,6vw,76px);font-weight:400;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.proof .pv i{font-style:normal;color:var(--accent);margin:0 .18em;display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.proof .pl{font-size:16px;line-height:1.6;color:var(--ink-2);max-width:34em}
+.proof .pl b{display:block;font-weight:500;color:var(--ink);margin-bottom:4px}
+.proof .pgo{color:var(--accent);font-size:16px;white-space:nowrap}
+.proof .pgo .arrow{display:inline-block;transition:transform .3s}
+@media (hover:hover){.proof:hover .pv i{transform:translateX(.12em)}.proof:hover .pgo .arrow{transform:translateX(4px)}}
+@media (max-width:900px){.proof{grid-template-columns:1fr;row-gap:12px;margin-top:40px}}
+html[lang="zh-Hant"] .proof .pl{line-height:1.8;letter-spacing:.02em}
+@media (max-width:900px){.hero3{padding-top:48px}.hero-sub{grid-template-columns:1fr;row-gap:16px}.hero-sub p:first-child,.hero-sub .here,.hero-sub>div:first-child{grid-column:1;grid-row:auto}}
+
+.sel{padding-top:56px}
+.erows{display:flex;flex-direction:column}
+.erow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:40px 0;border-top:1px solid var(--rule);align-items:start}
+.erow:last-child{border-bottom:1px solid var(--rule)}
+.etxt{grid-column:1/span 4;display:flex;flex-direction:column;gap:12px;position:sticky;top:120px}
+.etxt .idx{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.etxt h3{font-size:clamp(26px,2.8vw,36px);line-height:1.08;letter-spacing:-.03em;font-weight:400;transition:color .2s}
+.etxt p{font-size:16px;color:var(--ink-2);line-height:1.55;max-width:36ch}
+.eimg{grid-column:5/span 8;aspect-ratio:16/10;overflow:hidden;background:var(--plate)}
+.eimg img,.eimg .mosaic{height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.erow:hover h3{color:var(--accent)}
+.erow:hover .eimg img{transform:scale(1.025)}
+@media (max-width:900px){.erow{grid-template-columns:1fr;row-gap:16px;padding:28px 0}.etxt,.eimg{grid-column:1}.etxt{position:static;order:2}.eimg{order:1}}
+
+.irows{border-top:1px solid var(--rule)}
+.irow{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,2fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.irow .t{font-size:18px;letter-spacing:-.01em}
+.irow .h{color:var(--ink-2);font-size:15px}
+.irow .y{text-align:right;color:var(--ink-3);font-size:14px;font-variant-numeric:tabular-nums}
+.irow:hover .t{color:var(--accent)}
+@media (max-width:760px){.irow{grid-template-columns:1fr auto;row-gap:4px}.irow .h{grid-column:1/-1;grid-row:2}}
+
+.outcomes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px;padding-top:20px;border-top:1px solid var(--ink)}
+.outcomes div{display:flex;flex-direction:column;gap:6px}
+.outcomes b{font-size:clamp(24px,2.4vw,30px);font-weight:400;letter-spacing:-.025em;font-variant-numeric:tabular-nums;line-height:1.1}
+.outcomes span{font-size:14px;color:var(--ink-2);line-height:1.5;max-width:30ch}
+@media (max-width:760px){.outcomes{grid-template-columns:1fr 1fr;gap:20px 24px}}
+
+/* heading word reveal */
+h1.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+h1.split .w>span{display:inline-block;animation:rise .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*55ms + 60ms)}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+
+/* 2026-12-18: image reveal and blur-to-sharp words removed (felt dizzy); images and text show at once */
+
+/* page transitions (same-document View Transitions) */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+.top{view-transition-name:site-header}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* personal accent: electric blue #455CE9 + clearer hover */
+:root{--accent:#455CE9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#8C9BFF}}
+:root[data-theme="dark"]{--accent:#8C9BFF}
+.erow h3 .arrow,.irow .arrow{display:inline-block;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s cubic-bezier(.2,.7,.2,1)}
+.erow:hover h3 .arrow,.erow:focus-visible h3 .arrow,.irow:hover .arrow,.irow:focus-visible .arrow{opacity:1;transform:none}
+.erow:focus-visible h3,.irow:focus-visible .t{color:var(--accent)}
+.eimg{position:relative}
+.eimg::after{content:"";position:absolute;inset:0;background:#0E131B;opacity:0;transition:opacity .4s;pointer-events:none}
+.erow:hover .eimg::after{opacity:.12}
+.eimg .hint{position:absolute;left:20px;bottom:20px;z-index:1;background:var(--paper);color:var(--ink);font-size:14px;padding:9px 14px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s cubic-bezier(.2,.7,.2,1)}
+.erow:hover .eimg .hint,.erow:focus-visible .eimg .hint{opacity:1;transform:none}
+@media (hover:none){.eimg .hint{display:none}}
+
+/* header name: lighter, with Chinese name */
+.brand b{font-weight:600;letter-spacing:-.025em;font-size:19px;line-height:1}
+.brand b i{font-style:normal;font-weight:400;color:var(--ink-3);font-size:16px;margin-left:10px;font-family:var(--tc);letter-spacing:.04em}
+.brand span{margin-left:10px}
+.brand{align-items:center}
+.brand .mk{flex:none;width:15px;height:15px;background:var(--accent);transform:skewX(-22deg);margin-right:6px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.brand:hover .mk{transform:skewX(-22deg) translateX(3px)}}
+.hero3 h1 .dot{font-style:normal;color:var(--accent)}
+@media (max-width:640px){.brand b i{display:none}.brand .mk{width:13px;height:13px}}
+@media (max-width:640px){.brand span{display:none}}
+
+.about-body .zh{font-family:var(--tc);font-size:16px;line-height:1.8;color:var(--ink-2);padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.contact .lines{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px){.contact .lines{grid-template-columns:1fr}}
+
+/* pill buttons with a rising fill (hover in, float out the top) */
+:root{--on-accent:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--on-accent:#0C1017}}
+:root[data-theme="dark"]{--on-accent:#0C1017}
+.fb{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:52px;padding:0 26px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:400;cursor:pointer;text-decoration:none;box-shadow:none;transition:color .4s cubic-bezier(.7,0,.3,1),border-color .4s}
+.fb::before{content:"";position:absolute;left:-25%;top:-50%;width:150%;height:200%;border-radius:50%;background:var(--accent);transform:translate3d(0,76%,0);z-index:-1;transition:transform .55s cubic-bezier(.7,0,.3,1)}
+.fb.on::before{transform:translate3d(0,0,0)}
+.fb.out::before{transform:translate3d(0,-76%,0)}
+.fb.reset::before{transition:none}
+.fb.on,.fb:focus-visible{color:var(--on-accent);border-color:var(--accent)}
+.fb[aria-pressed="true"],.fb.solid{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.fb[aria-pressed="true"].on,.fb.solid.on{border-color:var(--accent);color:var(--on-accent)}
+.fb .c{font-family:inherit;font-size:11px;opacity:.6;align-self:flex-start;margin-top:12px}
+@media (hover:none){.fb:active::before{transform:translate3d(0,0,0)}.fb:active{color:var(--on-accent)}}
+@media (prefers-reduced-motion:reduce){.fb::before{transition:none}}
+.filters{gap:10px}
+.pill.fb{height:52px;padding:0 26px;color:var(--ink);box-shadow:none}
+.pill.fb[aria-pressed="true"]{color:var(--paper)}
+.pill.fb.on,.pill.fb:focus-visible,.unlock.fb.on{color:var(--on-accent);border-color:var(--accent)}
+.unlock.fb{height:52px;padding:0 30px;border-color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+/* key-press CTA (contact): solid underside, presses down on hover/click; replaces fill bubble here */
+.cta{padding-bottom:4px}
+.cta .fb{border-color:var(--ink);color:var(--ink);background:var(--paper);box-shadow:0 4px 0 var(--ink);transform:translateY(0);transition:transform .14s cubic-bezier(.3,.7,.4,1),box-shadow .14s cubic-bezier(.3,.7,.4,1)}
+.cta .fb.solid{background:var(--ink);color:var(--paper);box-shadow:0 4px 0 var(--accent)}
+.cta .fb::before{display:none}
+.cta .fb.on{color:var(--ink);border-color:var(--ink)}
+.cta .fb.solid.on{color:var(--paper);border-color:var(--ink)}
+@media (hover:hover){.cta .fb:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}.cta .fb.solid:hover{box-shadow:0 2px 0 var(--accent)}}
+.cta .fb:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
+@media (prefers-reduced-motion:reduce){.cta .fb{transition:none}}
+@media (max-width:760px){.fb,.pill.fb,.unlock.fb{height:44px;padding:0 18px;font-size:15px}.fb .c{margin-top:8px}}
+
+/* cursor preview: floating image card + "View" ball (hover devices only) */
+.pk{position:fixed;left:0;top:0;z-index:60;pointer-events:none;will-change:transform}
+.pk .in{transform:scale(0);transition:transform .45s cubic-bezier(.76,0,.24,1)}
+.pk-card .in{width:360px;height:250px;margin:-125px 0 0 -180px;overflow:hidden;background:var(--plate)}
+.pk-card img{width:100%;height:100%;object-fit:cover;display:block}
+.pk-ball .in{width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-size:14px;transition-duration:.35s}
+.pk-on .pk-card.show .in,.pk-on .pk-ball.show .in{transform:scale(1)}
+@media (hover:none){.pk{display:none}}
+@media (hover:hover){
+  .eimg .hint,.card .thumb .hint{display:none}
+  .lrow{grid-template-columns:72px minmax(0,1.4fr) minmax(0,1fr) 140px;padding:24px 0}
+  .lrow .tn{display:none}
+  .lrow h3{font-size:clamp(20px,2vw,26px)}
+  .lrow:hover{background:transparent}
+  .lrow,.irow{transition:opacity .3s}
+  .list:hover .lrow:not(:hover),.irows:hover .irow:not(:hover){opacity:.4}
+}
+/* page curtain */
+.curtain{position:fixed;inset:0;z-index:80;background:#0E131B;color:#fff;display:flex;align-items:center;justify-content:center;transform:translate3d(0,105%,0);pointer-events:none;visibility:hidden}
+.curtain::before,.curtain::after{content:"";position:absolute;left:0;width:100%;height:22vh;border-radius:50%;background:inherit}
+.curtain::before{top:-11vh}
+.curtain::after{bottom:-11vh}
+.curtain .lab{font-size:clamp(28px,4vw,48px);letter-spacing:-.02em;display:flex;align-items:center;gap:16px;opacity:0;transform:translateY(16px);transition:opacity .4s .15s,transform .5s .15s cubic-bezier(.2,.7,.2,1)}
+.curtain .lab::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.curtain.in{visibility:visible;transform:none;transition:transform .55s cubic-bezier(.76,0,.24,1)}
+.curtain.in .lab{opacity:1;transform:none}
+.curtain.out{visibility:visible;transform:translate3d(0,-115%,0);transition:transform .75s cubic-bezier(.76,0,.24,1)}
+.curtain.out .lab{opacity:0;transform:translateY(-24px);transition:opacity .25s,transform .4s}
+
+/* magnetic "Next case" ball, overlapping the next thumbnail */
+.endnav{position:relative}
+.mag.fb{position:absolute;left:calc(min(560px,100%) - 84px);top:calc(min(560px,100%) * .625 - 70px);width:168px;height:168px;padding:0;border-radius:50%;font-size:16px;z-index:2;transition:color .4s cubic-bezier(.7,0,.3,1),border-color .4s,transform .9s cubic-bezier(.2,1.6,.4,1)}
+.mag.fb.pull{transition:color .4s,border-color .4s,transform .25s cubic-bezier(.2,.7,.2,1)}
+.mag-t{display:inline-block;transition:transform .9s cubic-bezier(.2,1.6,.4,1)}
+.mag.pull .mag-t{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:760px){.mag.fb{position:relative;left:auto;top:auto;justify-self:start;width:120px;height:120px;font-size:14px;margin-top:8px}}
+
+/* mobile hardening: never scroll sideways; balanced headings, no one-word last lines */
+html,body{overflow-x:clip;max-width:100%}
+h1,h2,h3,.sum,.lede{text-wrap:balance}
+p,li,figcaption{text-wrap:pretty}
+@media (max-width:760px){
+  .strip{grid-template-columns:88px 1fr;gap:16px;align-items:start}
+  .strip p{font-size:17px}
+  .irow .t{text-wrap:balance}
+  .contact h1{max-width:none;font-size:32px}
+  .endnav{margin-top:64px}
+}
+.pair.phones{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.pair.phones{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media (max-width:760px){.pair.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+
+/* ---- motion pass 2026-12-02: A headline weight, C marquee, D blue wipe, F toss, editorial Work ---- */
+.hero3 h1 .ch{display:inline-block;font-weight:inherit}
+.hero3 h1{cursor:default}
+/* D wipe */
+.wipe{position:relative;overflow:hidden}
+.wipe::before{content:"";position:absolute;inset:0;z-index:2;background:var(--accent);transform:scaleX(0);transform-origin:right;pointer-events:none}
+.wipe.armed::before{transform:scaleX(1);transition:none}
+.wipe.armed img,.wipe.armed .lockplate,.wipe.armed .mosaic{transform:scale(1.22)}
+.wipe.in::before{transform:scaleX(0);transition:transform .9s cubic-bezier(.77,0,.18,1) .15s}
+.wipe.in img,.wipe.in .lockplate,.wipe.in .mosaic{transform:scale(1);transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .45s}
+/* C marquee */
+.mq{overflow:hidden;padding-block:8px 72px;display:grid;gap:4px;user-select:none}
+.mq-row{white-space:nowrap;font-size:clamp(52px,9vw,128px);font-weight:600;line-height:1.02;letter-spacing:-.035em;will-change:transform}
+.mq-row>span{display:inline-block;padding-right:.6em}
+.mq-row .t{margin-right:.6em}
+.mq-row.o{color:transparent;-webkit-text-stroke:1.2px var(--ink);font-weight:500}
+.mq-row .a{color:var(--accent)}
+/* Work: editorial, not a card grid */
+.wks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:72px;padding-bottom:24px}
+.wk{display:flex;flex-direction:column;gap:14px;align-self:start;min-width:0}
+.wk{grid-column:span 6}
+.wk .wk-img{aspect-ratio:4/3;background:var(--plate)}
+.wk .wk-img img,.wk .wk-img .lockplate,.wk .wk-img .mosaic{height:100%;width:100%;object-fit:cover}
+.wk:hover .wk-img img{transform:scale(1.03);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.wk .wk-t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline}
+.wk h3{font-size:clamp(20px,2vw,26px);font-weight:500;letter-spacing:-.02em;line-height:1.2;transition:color .2s}
+.wk .yr{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.wk .hd{grid-column:1/-1;font-size:15px;color:var(--ink-2);max-width:44ch}
+.wk:hover h3,.wk:focus-visible h3{color:var(--accent)}
+@media (max-width:760px){.wks{grid-template-columns:1fr;row-gap:48px}.wk{grid-column:1}}
+/* F toss */
+.toss{position:relative;margin-top:56px;height:clamp(240px,24vw,300px);border-bottom:1px solid var(--ink);overflow:hidden}
+.toss-say{position:absolute;top:6px;left:0;margin:0;font-size:13px;color:var(--ink-3);pointer-events:none}
+.chip{position:absolute;left:0;top:0;padding:10px 20px;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font-size:17px;font-weight:500;white-space:nowrap;pointer-events:none;will-change:transform}
+.chip.f{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+@media (max-width:640px){.toss{height:280px}.chip{font-size:15px;padding:8px 16px}}
+@media (prefers-reduced-motion:reduce){.wipe::before{display:none}.wipe img{transform:none!important}}
+
+/* shared-element flight */
+.fly{position:fixed;z-index:85;overflow:hidden;pointer-events:none;background:var(--plate)}
+.fly img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* blur-to-sharp words */
+.bw-on .bw{display:inline-block;filter:blur(12px);opacity:0;transform:translate3d(0,.15em,0)}
+.bw-on.bw-in .bw{animation:unblur 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes unblur{from{filter:blur(12px);opacity:0;transform:translate3d(0,.15em,0)}to{filter:blur(0);opacity:1;transform:none}}
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.bw-on .bw{filter:none;opacity:1;transform:none;animation:none!important}}
+/* language toggle + Chinese typography (Noto Sans TC for Chinese, Figtree for Latin and numbers via --sans) */
+.nav .lang{font:inherit;font-size:14px;color:var(--ink-2);background:none;border:0;border-left:1px solid var(--rule);padding:4px 0 4px 20px;margin-left:-4px;cursor:pointer}
+.nav .lang:hover{color:var(--ink)}
+@media (max-width:640px){.nav .lang{padding-left:12px;margin-left:-6px}}
+.nav .lang{white-space:nowrap;flex:none}
+@media (max-width:400px){.nav{gap:12px}}
+html[lang="zh-Hant"] .hero3 h1{font-size:clamp(32px,5vw,72px);line-height:1.18;letter-spacing:.12em;font-family:"Noto Sans TC",sans-serif;font-weight:400;max-width:none}
+html[lang="zh-Hant"] .hero3 h1 .hbr{display:block}
+html[lang="zh-Hant"] .hero-sub p,html[lang="zh-Hant"] .etxt p,html[lang="zh-Hant"] .irow .h{line-height:1.8;letter-spacing:.02em}
+html[lang="zh-Hant"] .etxt h3{letter-spacing:0;line-height:1.25}
+html[lang="zh-Hant"] .sec-head h2,html[lang="zh-Hant"] .irow .t{letter-spacing:.01em}
+html[lang="zh-Hant"] .strip p{letter-spacing:.02em;line-height:1.7}
+/* Chinese headings: sans (2026-12-08, serif dropped); Figtree for Latin/numbers via --sans */
+html[lang="zh-Hant"] .sec-head h2,html[lang="zh-Hant"] .etxt h3,html[lang="zh-Hant"] .irow .t,html[lang="zh-Hant"] .strip p{font-family:var(--sans)}
+html[lang="zh-Hant"] .sec-head h2,html[lang="zh-Hant"] .etxt h3,html[lang="zh-Hant"] .irow .t{font-weight:500}
+html[lang="zh-Hant"] .strip p{font-weight:400}
+.spirit-lede{font-size:clamp(20px,2.2vw,26px);line-height:1.6;max-width:32em;margin:0 0 32px}
+html[lang="zh-Hant"] .spirit-lede,html[lang="zh-Hant"] .spirit .prin h3{font-family:var(--sans);letter-spacing:.01em}
+html[lang="zh-Hant"] .spirit-lede{font-weight:400}
+html[lang="zh-Hant"] .spirit .prin h3{font-weight:500}
+html[lang="zh-Hant"] .spirit .prin p{line-height:1.8;letter-spacing:.02em}
+@media (max-width:640px){.spirit-lede{font-size:19px;margin-bottom:24px}}
+html[lang="zh-Hant"] .sec-head h2,html[lang="zh-Hant"] .etxt h3,html[lang="zh-Hant"] .irow .t,html[lang="zh-Hant"] .spirit .prin h3{letter-spacing:.08em}
+/* zh spacing for case pages, Work, About, Contact */
+html[lang="zh-Hant"] main h1,html[lang="zh-Hant"] .cs-hero h1{line-height:1.32;letter-spacing:.05em}
+html[lang="zh-Hant"] .cs-hero h1,html[lang="zh-Hant"] .contact h1{max-width:16em}
+html[lang="zh-Hant"] main h1,html[lang="zh-Hant"] main h2{text-wrap:balance}
+html[lang="zh-Hant"] main h2,html[lang="zh-Hant"] main h3,html[lang="zh-Hant"] .cs-main .block h2,html[lang="zh-Hant"] .lockbox h2{line-height:1.45;letter-spacing:.08em}
+html[lang="zh-Hant"] main p,html[lang="zh-Hant"] main li,html[lang="zh-Hant"] main figcaption,html[lang="zh-Hant"] main dd{line-height:1.85;letter-spacing:.03em}
+html[lang="zh-Hant"] main p.quote{line-height:1.6;letter-spacing:.05em}
+html[lang="zh-Hant"] main .meta{letter-spacing:.03em}
+.irow.soon{cursor:default}.irow.soon .t,.irow.soon .h{color:var(--ink-3)}.irow.soon:hover .t{color:var(--ink-3)}
+.wk .wgo{grid-column:1/-1;justify-self:start;margin-top:6px;font-size:14px;font-weight:500;color:var(--ink);padding-bottom:2px;border-bottom:1px solid var(--rule);transition:color .2s,border-color .2s}
+.wk .wgo .arrow{display:inline-block;transition:transform .25s}
+.wk:hover .wgo,.wk:focus-visible .wgo{color:var(--accent);border-bottom-color:var(--accent)}
+.wk:hover .wgo .arrow{transform:translateX(4px)}
+@media (hover:hover){.hero3 h1.split .w>span{transition:color .35s ease}.hero3 h1.split .w:hover>span{color:var(--accent);transition-duration:.12s}}
+.ai-intro{margin-bottom:52px;padding-bottom:42px;border-bottom:1px solid var(--rule)}
+.ai-more{display:inline-block;margin-top:12px;font-size:16px;line-height:1.55}
+.hero3 .split .w{white-space:pre}
+html[lang="zh-Hant"] .cs-hero h1.split .w{max-width:100%}
+html[lang="zh-Hant"] .cs-hero h1.split .w>span{text-wrap:balance}
+
+/* 2026-12-18 lively pass */
+.hero3 h1 .w.acc>span{color:var(--accent)}
+.here-col{grid-column:1/span 5;grid-row:1;align-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.here-col .here{margin:0;align-self:flex-start;text-align:left}
+.pile{display:flex;align-items:flex-end;height:150px}
+.pile img{width:120px;aspect-ratio:1;object-fit:cover;border-radius:4px;box-shadow:0 10px 24px -12px rgba(14,19,27,.45);margin-left:-26px;transform:rotate(calc((var(--k) - 2) * 4deg)) translateY(calc(var(--k) * var(--k) * 1px - 4px));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.pile img:first-child{margin-left:0}
+.pile img:hover{transform:rotate(0) translateY(-14px) scale(1.06);z-index:2}
+@media (max-width:900px){.here-col{grid-column:1}.pile{height:100px}.pile img{width:74px;margin-left:-16px}}
+.etxt .idx{color:var(--accent);font-size:15px;font-weight:500}
+.fb[aria-pressed="true"],.fb.solid{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+.outcomes b{color:var(--accent)}
+.cs-hero .kicker{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Kelly Yang 楊芷瑄, home"><i class="mk" aria-hidden="true"></i><b>Kelly Yang <i lang="zh-Hant">楊芷瑄</i></b><span>Brand Growth Designer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <button class="lang" id="langBtn" type="button" lang="zh-Hant" aria-label="切換成中文">中文</button>
+    </nav>
+  </div>
+</header>
+<div class="progress" id="progress" hidden></div>
+<main id="app"></main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Kelly Yang 楊芷瑄 · <span id="footPlace">Taipei</span></span>
+    <span>kelly8804@gmail.com</span>
+  </div>
+</footer>
+<script>
+const IMG = 'img/';
+const CASES = {
+  fitness:{
+    title:'Strategic Fitness',
+    kicker:'WORD UP × KIAO · 2026',
+    list:'Art direction, visual system, front-end build',
+    dek:'Rebuilt a best-selling course page from 23 image slices into native HTML and CSS, then tested it against the original.',
+    outcome:'Add-to-cart rate 3.37% → 9.23%',
+    cover:'fit-squat.jpg',
+    h1:'A best-selling fitness page, rebuilt',
+    sum:'I led the art direction and rebuilt the Strategic Fitness sales page in HTML and CSS. In a two-week A/B test, 9.23% of visitors added the course to their cart on the new page, compared with 3.37% on the original.',
+    facts:[['Role','Art direction, design, front-end build'],['Scope','Visual system · HTML/CSS · A/B test'],['Test','GrowthBook · 2,563 users · 2 weeks'],['Outcome','Add-to-cart 3.37% → 9.23%']],
+    body:()=>`
+      ${block('Problem','Why we replaced the image-based page',`
+        <p>WORD UP wanted search engines to pick up course descriptions. We chose one of our best sellers for the first comparison because we needed to know how the change would affect purchases.</p>
+        <p>The original design was split into 23 JPGs and uploaded to the content management system. Even the headings were part of the images.</p>
+        <p>The images totalled <strong>9.24 MB</strong>. Screen readers couldn’t access the text, and the copy shrank to about half its intended size on phones. The three training steps also had to fit into a single long graphic.</p>`)}
+      <figure class="fig before-after">
+        <div class="b"><img src="${IMG}fit-after.jpg" alt="The rebuilt sales page in live HTML: refund guarantee, student reviews and pain points" loading="lazy"></div>
+        <div><img src="${IMG}fit-kv.jpg" alt="New key visual: instructor seated in a low-lit gym" loading="lazy"><figcaption>The new page lets text wrap to fit the screen. The opening photo shows the instructor in the gym where we shot the course.</figcaption></div>
+      </figure>
+      ${block('Direction','A visit to the gym changed my colour palette',`
+        <p>My first mood board paired warm earth tones with bright portraits on white. Then I visited the gym. The warm lights cast deep shadows across the black steel racks, and the equipment looked best in that light.</p>
+        <p>I switched the background from cream to graphite and kept the accent colours. Before the shoot, I showed the team two options. We could set large type over a photo taken on location, or cut out the instructor and build a scene around him.</p>`)}
+      <div class="fig pair"><figure style="margin:0"><img src="${IMG}fit-mood.jpg" alt="Proposed mood board: healthy, approachable, active" loading="lazy"><figcaption>My first mood board, before I saw the location.</figcaption></figure><figure style="margin:0"><img src="${IMG}fit-venue.jpg" alt="The actual venue: dark gym with warm spill light" loading="lazy"><figcaption>The gym where we photographed the course.</figcaption></figure></div>
+      <div class="fig pair"><figure style="margin:0"><img src="${IMG}fit-route-a.jpg" alt="Route A: location photography with display type" loading="lazy"><figcaption>Option A paired location photography with large headlines.</figcaption></figure><figure style="margin:0"><img src="${IMG}fit-route-b.jpg" alt="Route B: cut-out subject on a rebuilt scene" loading="lazy"><figcaption>Option B placed a cut-out portrait against a new background.</figcaption></figure></div>
+      ${block('System','Using colour to guide readers through three steps',`
+        <p>I wanted the three-step method to stand out. I used graphite grey for about 70% of the page, kept orange for the brand and gave each step a colour of its own.</p>
+        <p>I repeated each colour on labels, dividers, active tabs and borders so readers scrolling back could quickly find a step.</p>
+        <div class="swatches" role="img" aria-label="Palette: graphite ground, orange primary, lime, yellow and red step accents">
+          <div class="sw" style="background:#313439;color:#fff">#313439<br>Ground</div>
+          <div class="sw" style="background:#F38506;color:#111">#F38506<br>Primary</div>
+          <div class="sw" style="background:#9DE900;color:#111">#9DE900<br>Step 1</div>
+          <div class="sw" style="background:#F2CD02;color:#111">#F2CD02<br>Step 2</div>
+          <div class="sw" style="background:#FF0003;color:#fff">#FF0003<br>Step 3</div>
+        </div>`)}
+      ${block('Build','Building interactive tabs with CSS',`
+        <p>The editor accepted HTML and CSS but didn’t allow scripts. The same component also had to work at different widths, so I used CSS for both the layout and the interactions.</p>
+        <ul class="list-plain">
+          <li><b>50+ CSS container queries</b><span>Each component adapts to the space available, whether it sits in a 480 px or 800 px column.</span></li>
+          <li><b>Three sets of tabs</b><span>I used hidden radio buttons and CSS selectors to switch between tabs.</span></li>
+          <li><b>Fonts by language</b><span>Unicode ranges let me use Figtree for English and numbers and Noto Sans TC for Chinese.</span></li>
+          <li><b>No custom JavaScript</b><span>I replaced 9.24 MB of images with 641 lines of CSS.</span></li>
+        </ul>`)}
+      <figure class="fig"><img src="${IMG}fit-troy.jpg" alt="Instructor portrait from the shoot" loading="lazy" class="crop43"><figcaption>We matched the lighting in the portrait to the background of the page.</figcaption></figure>
+      ${block('Validation','How the two versions performed',`
+        <p>In June 2026, I used GrowthBook to split traffic evenly between the original and the redesign. The test ran for two weeks and included 2,563 visitors.</p>
+        <div style="overflow-x:auto"><table class="results">
+          <thead><tr><th>Metric</th><th>Control</th><th>Rebuild</th> <th>Change (percentage points)</th><th>p-value</th></tr></thead>
+          <tbody>
+            <tr><td>Add-to-cart rate<small>Primary metric</small></td><td>3.37%</td><td>9.23%</td><td class="lift">+5.86</td><td>p = 0.002</td></tr>
+            <tr><td>Purchase rate<small>Not statistically significant</small></td><td>1.09%</td><td>1.48%</td><td>+0.39</td><td>p = 0.38</td></tr>
+          </tbody>
+        </table></div>
+        <p>The add-to-cart rate rose by 5.86 percentage points. Purchases went from 14 to 19, too few to tell whether the redesign improved purchase rates. The course has 3,705 students and an average rating of 4.91 from 365 reviews.</p>`)}
+    
+      ${block('Marketing','Carrying the colours into the ads',`
+        <p>I reused the photos and colours from the sales page so people coming from an ad would recognise the course straight away.</p>`)}
+      <div class="fig pair tall phones" style="align-items:start"><img src="${IMG}ad-fit-1.jpg" alt="Ad: fit-1" loading="lazy"><img src="${IMG}ad-fit-2.jpg" alt="Ad: fit-2" loading="lazy"><img src="${IMG}ad-fit-3.jpg" alt="Ad: fit-3" loading="lazy"><img src="${IMG}ad-fit-4.jpg" alt="Ad: fit-4" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>The ads feature a countdown, course benefits, an exercise demonstration and a launch offer highlighted in green.</figcaption></figure>`
+  },
+  thai:{
+    title:'Speak Thai! 泰會講',
+    kicker:'WORD UP · 2025–2026',
+    list:'Art direction, sales page, behaviour audit',
+    dek:'A friendly, phone-first sales page for a beginner Thai course, then a behaviour audit that showed where visitors stopped reading.',
+    outcome:'NT$10M+ revenue',
+    cover:'thai-kv.jpg',
+    h1:'What mobile visitors missed',
+    sum:'Kru Cho’s beginner course introduces 1,000 everyday Thai sentences in 30 days. I designed the visual identity and sales page, then used scroll maps and session recordings to see which parts of the course prospective students were missing.',
+    facts:[['Role','Art direction, design, HTML/CSS build, analysis'],['Scope','Visual system · Sales page · Clarity audit · A/B test'],['Course','2,800+ students · ★ 4.92 (322 reviews)'],['Outcome','NT$10M+ revenue']],
+    body:()=>`
+      ${block('Context','Starting with a trip to Thailand',`
+        <p>Many visitors first got interested in Thai through travel, food or friends. I wanted them to recognise a situation they’d actually encounter, even if they couldn’t read a single Thai character. Around 90% visited on a phone.</p>`)}
+      ${block('Direction','Pairing illustrations with street photography',`
+        <p>The illustrations show how it feels to face an unfamiliar menu or try a new phrase. Photos of Kru Cho in Bangkok show where students could use what they learn.</p>
+        <p>I organised the page around the three stages of the course. Each section takes readers from curiosity to learning and then to practice.</p>`)}
+      <figure class="fig"><img src="${IMG}thai-prop-elements.jpg" alt="Proposal design elements: Thai palette, temple ornament pattern, headline type" loading="lazy"><figcaption>I drew on Thai temple patterns for the illustrations and paired a playful headline font with a simple sans serif for the body text.</figcaption></figure>
+      <figure class="fig"><img src="${IMG}thai-prop-concepts.jpg" alt="Two key-visual concepts for the Thai course" loading="lazy"><figcaption>One concept paired a portrait with handwritten Thai notes. The other showed a desk scattered with greetings on torn paper.</figcaption></figure>
+      <div class="fig pair tri tall even thai-shots"><figure style="margin:0"><img src="${IMG}thai-html-hero.jpg" alt="Rebuilt page: hero and the four beginner pain points" loading="lazy"><figcaption>The opening image and four questions beginners often ask.</figcaption></figure><figure style="margin:0"><img src="${IMG}thai-html-scenes.jpg" alt="Rebuilt page: six real-life scenes as interactive tabs" loading="lazy"><figcaption>Readers can switch between six everyday situations using CSS tabs.</figcaption></figure><figure style="margin:0"><img src="${IMG}thai-html-plan.jpg" alt="Rebuilt page: the 30-day plan, day by day" loading="lazy"><figcaption>A closer look at the 30-day study plan.</figcaption></figure></div>
+      <figure class="fig"><div class="swatches" role="img" aria-label="Speak Thai palette: ink, coral primary, gold, teal and warm paper"><div class="sw" style="background:#1A1210;color:#fff">#1A1210<br>Ink</div><div class="sw" style="background:#D46B5E;color:#fff">#D46B5E<br>Primary</div><div class="sw" style="background:#D4884A;color:#111">#D4884A<br>Gold</div><div class="sw" style="background:#2E6B5E;color:#fff">#2E6B5E<br>Teal</div><div class="sw" style="background:#FBF6F4;color:#111">#FBF6F4<br>Paper</div></div><figcaption>Coral, gold and teal on a warm paper background.</figcaption></figure>
+      ${block('Build','Building the page for mobile readers',`
+        <p>I rebuilt the page in HTML and CSS so it would fit the storefront editor. Visitors could switch between six situations, explore the three learning steps and browse the daily plan without loading any JavaScript.</p>`)}
+      ${block('Audit','Where visitors stopped scrolling',`
+        <p>I reviewed 653 mobile page views and 65 session recordings over seven days. I matched the scroll data to a 390 px layout to see which sections people reached.</p>
+        ${reach()}
+        <p>The steepest drop came at the <strong>video carousel</strong>. Five previews took up about 1,200 px. While 86.5% scrolled past the opening screen, only 39.5% made it past the videos. Just 18% reached the 30-day plan.</p>`)}
+      ${block('Findings','Five observations and what I’d change',`
+        <ul class="list-plain">
+          <li><b>Drop-off after the carousel</b><span>I’d put the previews in one swipeable row so visitors see the course introduction sooner.</span></li>
+          <li><b>A plan many visitors missed</b><span>I’d move the 30-day plan up the page or link to it from the first screen.</span></li>
+          <li><b>Clicks on locked lessons</b><span>I’d add a lock icon and explain how to access lessons that look tappable but won’t open.</span></li>
+          <li><b>Comparing plans</b><span>People kept switching between the bundle and the individual course. I’d show both options side by side.</span></li>
+          <li><b>Returning visitors</b><span>Most buyers had visited before. I’d make plans easy to compare and keep checkout short for their return visit.</span></li>
+        </ul>`)}
+      ${block('Test','Bringing pronunciation feedback closer to the top',`
+        <p>Our ads highlighted teacher feedback and AI pronunciation scores. On the page, that section sat 44.6% of the way down. Fewer than one in five visitors reached it.</p>
+        <p>I moved the feedback section just below the beginner questions, removed a duplicate explanation and added <strong>usage figures</strong>. The engineering team helped me verify the counts for speaking assignments, pronunciation checks and active learners.</p>
+        <p>More visitors started checkout on the new page, but a week of traffic gave us only a few hundred people per group. We kept the new layout because it addressed a clear visibility problem. The test couldn’t establish a lift in checkout starts.</p>`)}
+      <figure class="fig"><div class="pair tall two-top" style="align-items:start"><img src="${IMG}thai-html-ai.jpg" alt="Variant: AI pronunciation section with a proof strip of usage numbers" loading="lazy"><img src="${IMG}thai-teacher.jpg" alt="Instructor portrait in a Bangkok temple" loading="lazy"></div><figcaption>The revised page introduces pronunciation feedback and usage figures just after the questions from beginners.</figcaption></figure>
+      
+      ${block('Reflection','What I now check before laying out a page',`
+        <p class="quote">The feature that brought people to the page was the one most of them never saw.</p>
+        <p>Now I check how far visitors usually scroll before deciding where to put the details we highlight in an ad.</p>`)}
+    
+      ${block('Marketing','How the ads changed as enrolment grew',`
+        <p>As enrolment grew from 500 to 1,000, I kept Kru Cho’s portrait and the coral palette in the ads. Once we had enough reviews, I started featuring students’ own words.</p>`)}
+      <div class="fig pair tall phones" style="align-items:start"><img src="${IMG}ad-thai-1.jpg" alt="Ad: thai-1" loading="lazy"><img src="${IMG}ad-thai-2.jpg" alt="Ad: thai-2" loading="lazy"><img src="${IMG}ad-thai-3.jpg" alt="Ad: thai-3" loading="lazy"><img src="${IMG}ad-thai-4.jpg" alt="Ad: thai-4" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>We marked 500, 600 and 1,000 enrolments, then featured student reviews.</figcaption></figure>`
+  },
+  toeic:{
+    title:'TOEIC Mastery',
+    kicker:'WORD UP · 2025',
+    list:'Art direction, course identity, sales page',
+    dek:'A premium identity and sales page for a flagship TOEIC course, extended into slides and video caption cards.',
+    outcome:'NT$30M+ revenue',
+    cover:'toeic-hero.jpg',
+    h1:'Why a premium TOEIC course costs more',
+    sum:'I was the sole designer on WORD UP’s flagship TOEIC course. I used the instructor’s credentials and student score reports to explain the price, then carried the same visual identity into the slides and videos.',
+    facts:[['Role','Solo designer, concept to production'],['Scope','Identity · Art direction · Sales page'],['Students','5,600+ enrolled · ★ 4.93 (437 reviews)'],['Outcome','NT$30M+ revenue']],
+    body:()=>`
+      ${block('Context','What students see before the price',`
+        <p>Many TOEIC courses in Taiwan lead with discounts and score guarantees. We wanted people to understand who would teach them and why the course cost more before they compared prices.</p>`)}
+      <figure class="fig"><img src="${IMG}toeic-kv.jpg" alt="Course key visual: instructor in a dark library" loading="lazy"><figcaption>We photographed the teacher in a dark library with lighting inspired by magazine portraits.</figcaption></figure>
+      ${block('Direction','Borrowing from business magazines',`
+        <p>I laid out the opening like a magazine profile. A portrait against a dark background introduces the instructor, followed by his credentials and the course details.</p>
+        <p>I gave each colour a job. Navy sets the background, steel blue groups the details, yellow underlines a key sentence in each review and copper draws attention to the main point of each section.</p>
+        <div class="swatches" role="img" aria-label="TOEIC palette: deep navy ground, navy panel, steel blue, sky blue, marker yellow, copper">
+          <div class="sw" style="background:#0C1024;color:#fff">#0C1024<br>Ground</div>
+          <div class="sw" style="background:#1B2D4F;color:#fff">#1B2D4F<br>Panel</div>
+          <div class="sw" style="background:#4A7EC7;color:#fff">#4A7EC7<br>Blue</div>
+          <div class="sw" style="background:#6BA0E0;color:#111">#6BA0E0<br>Sky</div>
+          <div class="sw" style="background:#E8D44D;color:#111">#E8D44D<br>Highlight</div>
+          <div class="sw" style="background:#E08A5E;color:#111">#E08A5E<br>Copper</div>
+        </div>`)}
+      <figure class="fig"><img src="${IMG}toeic-prop-mood.jpg" alt="Proposal mood board: business-magazine covers and dark editorial portraits" loading="lazy"><figcaption>Business magazines and film posters inspired my July 2025 mood board.</figcaption></figure>
+      <figure class="fig"><img src="${IMG}toeic-prop-concepts.jpg" alt="Two key-visual concepts: a navy study and a black-and-gold score promise" loading="lazy"><figcaption>We chose the navy study in option A. Option B used black and gold to highlight the target score.</figcaption></figure>
+      <div class="fig pair"><figure style="margin:0"><img src="${IMG}toeic-study.jpg" alt="Instructor reading at a desk under a library lamp" loading="lazy"><figcaption>A photograph of the instructor working in the library accompanies the teaching profile.</figcaption></figure><figure style="margin:0"><img src="${IMG}toeic-pic01.jpg" alt="Two learners reviewing material on a tablet" loading="lazy"><figcaption>Photos of students using what they’ve learned.</figcaption></figure></div>
+      ${block('Page','Three sections that help students choose',`
+        <ul class="list-plain">
+          <li><b>Instructor experience</b><span>I made the teacher’s name easy to spot and listed qualifications and achievements alongside it.</span></li>
+          <li><b>Course content</b><span>I used the same layout for all six parts of the course so visitors could see what was included.</span></li>
+          <li><b>Campaign graphics</b><span>Bold Chinese headlines stand out against the navy background.</span></li>
+        </ul>`)}
+      <figure class="fig"><img src="${IMG}toeic-star.jpg" alt="Section banner: magnifier over printed English text" loading="lazy"></figure>
+      <figure class="fig"><img src="${IMG}toeic-rules.jpg" alt="Section banner: framed certificate on a desk" loading="lazy"><figcaption>I kept the lighting and colours consistent across the section banners.</figcaption></figure>
+      <div class="fig pair tall phones" style="align-items:start"><img src="${IMG}toeic-page-1.jpg" alt="TOEIC sales page on phone: instructor hero with credentials" loading="lazy"><img src="${IMG}toeic-page-2.jpg" alt="TOEIC sales page: the level guide for 600, 800 and 990 targets" loading="lazy"><img src="${IMG}toeic-page-3.jpg" alt="TOEIC sales page: student before-and-after scores" loading="lazy"><img src="${IMG}toeic-page-4.jpg" alt="TOEIC sales page: instructor credentials and six modules" loading="lazy"></div><figure class="fig" style="margin-top:12px"><figcaption>The mobile page introduces the teacher, helps readers check their level and compares student scores before presenting credentials and the six course modules.</figcaption></figure>
+      ${block('Extension','From the sales page to the lessons',`
+        <p>I designed slide templates and eight types of video graphics, including instructor introductions, diagrams, quotes and data tables. The team later used this work as a reference for templates across WORD UP.</p>`)}
+      ${block('Test','Testing where to explain the refund offer',`
+        <p>Of the four A/B tests I ran in Q3 2026, one change stood out. I moved the refund offer to the top of the page so visitors could see immediately that they could get their money back if they reached their target score.</p>
+        <div style="overflow-x:auto"><table class="results">
+          <thead><tr><th>Metric</th><th>Control</th><th>Variant</th><th>Lift</th><th>Chance to win</th></tr></thead>
+          <tbody>
+            <tr><td>Checkout start rate<small>Secondary metric</small></td><td>2.55%</td><td>3.49%</td><td class="lift">+37%</td><td>95%</td></tr>
+            <tr><td>Purchase rate<small>Primary metric</small></td><td>1.21%</td><td>1.64%</td><td class="lift">+35%</td><td>86%</td></tr>
+          </tbody>
+        </table></div>
+        <p>Both checkout and purchase rates rose, so we kept the new placement. Rearranging sections, adding level cards and showing more student scores produced no clear differences in the other three tests.</p>`)}
+      ${block('Reflection','What I kept consistent',`
+        <p class="quote">I kept the same type, colours and portrait style across the campaign. That left room to change the offer without making each ad look like a different course.</p>
+        <p>More than 5,600 students enrolled across all channels.</p>`)}
+    
+      ${block('Marketing','Giving the offer more space in ads',`
+        <p>For comparison ads, enrolment milestones and seasonal offers, I kept the navy palette and library setting but gave the offer a larger headline.</p>`)}
+      <div class="fig pair tall phones" style="align-items:start"><img src="${IMG}ad-toeic-1.jpg" alt="Ad: toeic-1" loading="lazy"><img src="${IMG}ad-toeic-2.jpg" alt="Ad: toeic-2" loading="lazy"><img src="${IMG}ad-toeic-3.jpg" alt="Ad: toeic-3" loading="lazy"><img src="${IMG}ad-toeic-4.jpg" alt="Ad: toeic-4" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>Ads featuring a plan comparison, the 5,000th enrolment, a Black Friday countdown and five-star reviews.</figcaption></figure>`
+  },
+  gov:{
+    title:'Civil Service Exam Branding',
+    kicker:'WORD UP · KIAO · 2024–2025',
+    list:'Brand identity, design system, AI tooling',
+    dek:'A visual language built from zero for a civil-service exam line, designed to scale across 43+ courses and run without a designer.',
+    outcome:'NT$20M+ revenue',
+    cover:null,
+    h1:'One system for 43+ exam courses',
+    sum:'When WORD UP started offering civil service exam courses, I created a colour system for six subject areas. I then built a tool that lets the course team apply the same rules to slides and sales pages.',
+    facts:[['Role','Lead designer'],['Scope','Identity · Key visuals · Campaign page · AI tooling'],['Scale','43+ courses · 6 subjects'],['Outcome','NT$20M+ revenue']],
+    body:()=>`
+      ${block('Brief','What exam candidates need to see',`
+        <p>Candidates spend months preparing for an exam. I wanted them to recognise the subject quickly, read dense material comfortably and know which courses belonged together.</p>`)}
+      ${block('Proposal','Comparing two visual directions',`
+        <p>I brought two options to the team. The first used saturated gradients and bright colours. The second paired a serif typeface with deep colours, paper textures and touches of gold. We chose the second because it felt closer to the study materials candidates knew.</p>`)}
+      <div class="fig pair" style="align-items:start"><figure style="margin:0"><img src="${IMG}gov-prop-a.jpg" alt="Concept A: bright gradient subject covers" loading="lazy"><figcaption>Option A used bright colours and gradients.</figcaption></figure><figure style="margin:0"><img src="${IMG}gov-prop-b.jpg" alt="Concept B: deep-colour subject covers with serif type" loading="lazy"><figcaption>We chose the darker colours and serif type in option B.</figcaption></figure></div>
+      ${block('Direction','What I borrowed from legal publishing',`
+        <p>I looked at law school identities, legal journals and academic publications. Their dark backgrounds and sparing use of gold gave me a starting point for our course materials.</p>
+        <ul class="list-plain">
+          <li><b>Background</b><span>I used a near-black background for the exam bundles.</span></li>
+          <li><b>Highlights</b><span>I reserved gold for information that needed to stand out.</span></li>
+          <li><b>Six subject colours</b><span>I chose six muted colours that are easy to tell apart on the same page.</span></li>
+          <li><b>Individual courses and bundles</b><span>Each course uses its subject colour. Bundles use black and gold.</span></li>
+        </ul>`)}
+      <figure class="fig"><div class="swatches" role="img" aria-label="Civil-service palette: black base and gold accent">
+          <div class="sw" style="background:#0A0A0A;color:#fff">#0A0A0A<br>Base</div>
+          <div class="sw" style="background:#C0A47C;color:#111">#C0A47C<br>Gold</div>
+        </div>
+        <div class="swatches" style="margin-top:-1px" role="img" aria-label="Six subject colours">
+          <div class="sw" style="background:#7A2B2F;color:#fff">#7A2B2F<br>Core subjects</div>
+          <div class="sw" style="background:#2B4170;color:#fff">#2B4170<br>Admin. law</div>
+          <div class="sw" style="background:#1C4359;color:#fff">#1C4359<br>Judicial</div>
+          <div class="sw" style="background:#714170;color:#fff">#714170<br>Social welfare law</div>
+          <div class="sw" style="background:#28513E;color:#fff">#28513E<br>Land admin.</div>
+          <div class="sw" style="background:#739195;color:#fff">#739195<br>Chinese &amp; English</div>
+        </div>
+        <figcaption>I used six muted colours to distinguish subjects and reserved black and gold for bundles.</figcaption></figure>
+      <figure class="fig"><div class="pair tall duo two" style="align-items:start"><img src="${IMG}gov-single-1.jpg" alt="Single-course sales page on phone: instructor hero" loading="lazy"><img src="${IMG}gov-single-2.jpg" alt="Single-course sales page on phone: pain-point cards with the instructor’s fixes" loading="lazy"></div><figcaption>The mobile version of a single course page built in HTML.</figcaption></figure>
+      ${block('Scale','Turning brand guidelines into an AI tool',`
+        <p>With more than 43 courses, even small updates created a queue. I built an AI tool that takes a subject and course outline and applies the right colours and slide template. The course team can also update copy and photos on the sales pages themselves.</p>`)}
+      <figure class="fig"><img src="${IMG}gov-kv-1357.jpg" alt="Editorial key visual for a Chinese-language exam article" loading="lazy"><figcaption>I used the same photographic style for the course’s editorial content.</figcaption></figure>
+      ${block('Campaign','Helping candidates find their exam',`
+        <p>Everyone who clicked a search or social ad landed on the same page. I built custom sections in the storefront editor for candidates who were still deciding which exam to take.</p>
+        <p>I organised the page around four questions. Which of the six exams am I preparing for? Who teaches the course? How does it compare with a correspondence course? What can I do on the platform? Visitors can try a tabbed demo of nine learning features.</p>`)}
+      <figure class="fig"><img src="${IMG}camp-hero.jpg" alt="Campaign page hero: instructor group, headline about mastering 80% of the score in spare time" loading="lazy"><figcaption>The opening image introduces all twelve teachers and the course promise of covering 80% of the marks in spare study time.</figcaption></figure>
+      <div class="fig pair"><figure style="margin:0"><img src="${IMG}camp-categories.jpg" alt="Six exam category cards" loading="lazy"><figcaption>Each of the six exam categories links to the relevant bundle.</figcaption></figure><figure style="margin:0"><img src="${IMG}camp-teachers.jpg" alt="Instructor carousel with subject tags" loading="lazy"><figcaption>The carousel shows which subject each teacher covers.</figcaption></figure></div>
+      <div class="fig pair"><figure style="margin:0"><img src="${IMG}camp-features.jpg" alt="Nine learning features as tabs with a product screenshot" loading="lazy"><figcaption>Each of the nine tabs shows a feature with a screenshot of the product.</figcaption></figure><figure style="margin:0"><img src="${IMG}camp-compare.jpg" alt="Comparison table against traditional correspondence courses" loading="lazy"><figcaption>A four-row table helps candidates compare prices.</figcaption></figure></div>
+      <figure class="fig"><img src="${IMG}gov-cert-campaign.jpg" alt="Professional certificate campaign page: hero and three certificate cards" loading="lazy"><figcaption>I reused the layout for three professional certificates and put exam dates and passing scores at the top.</figcaption></figure>
+      ${block('Results','Testing the new pages against the originals',`
+        <p>In 2026, I rebuilt several image-based pages in HTML, including Public Administration, Personnel Administration and a final review course. I tested each one against the original before we adopted it.</p>
+        <p>With limited traffic, a couple of extra orders can make a percentage look impressive. We treated those cases as inconclusive and checked that checkout and purchase rates moved in the same direction.</p>`)}
+      ${block('Template','A reusable template for course bundles',`
+        <p>Each exam bundle combines several subjects. I used Personnel Administration to design a template with fixed sections for instructors, lessons, results and pricing.</p>
+        <p>I built the template into an AI tool. A course coordinator can now turn a course brief into a page ready to paste into the content management system.</p>`)}
+      <div class="fig pair tall" style="align-items:start"><figure style="margin:0"><img src="${IMG}gov-955-kv.jpg" alt="Personnel Administration bundle cover with three instructors" loading="lazy"><figcaption>The personnel administration bundle brings three teachers into one plan.</figcaption></figure><figure style="margin:0"><img src="${IMG}gov-955-page.jpg" alt="Personnel Administration bundle sales page built from the master template" loading="lazy"><figcaption>I later built the bundle template into an AI tool.</figcaption></figure></div>
+    
+      ${block('Marketing','Adapting the system for the next exam cycle',`
+        <p>The next round of ads kept the black and gold palette and serif headlines from the sales page.</p>`)}
+      <div class="fig pair tall phones" style="align-items:start"><img src="${IMG}ad-gov-3.jpg" alt="Ad: gov-3" loading="lazy"><img src="${IMG}ad-gov-2.jpg" alt="Ad: gov-2" loading="lazy"><img src="${IMG}ad-gov-1.jpg" alt="Ad: gov-1" loading="lazy"><img src="${IMG}ad-gov-4.jpg" alt="Ad: gov-4" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>October and November 2026 ads promoted new classes and free revision videos, highlighted predicted exam questions and compared the courses with cram schools.</figcaption></figure>`
+  },
+  experiments:{
+    title:'A/B Testing at WORD UP', locked:true,
+    kicker:'WORD UP · KIAO · 2026',
+    list:'Experiment design, build, analysis',
+    dek:'Twenty-one sales-page experiments across eleven courses, and the rules the team now uses to call a result.',
+    outcome:'21 tests · 10 wins',
+    h1:'How we read 21 A/B tests',
+    sum:'In Q3 2026, I planned and ran WORD UP’s sales page experiments. I wrote the hypotheses, designed and coded the variations, set up the tests and reported the results. Three examples show how we made decisions when traffic was limited.',
+    facts:[['Role','Design, build, analysis, reporting'],['Scope','11 courses · 21 rounds'],['Tools','GrowthBook · GA4 · Clarity'],['Outcome','10 won · 5 lost · 6 inconclusive']]
+  },
+  designops:{
+    title:'AI in My Design Process', locked:true,
+    kicker:'WORD UP · KIAO · 2026',
+    list:'Design systems, templates, AI skills',
+    dek:'Brand rules turned into AI skills that marketers, course coordinators and video editors run themselves.',
+    outcome:'11 skills in use',
+    h1:'How I use AI in design projects',
+    sum:'I use AI to explore visual directions, build working pages and test changes. I’ve also built 11 tools that help our marketing, course and video teams make their own materials.',
+    facts:[['Role','Design systems, templates and AI tools'],['Scope','Video · Social · Blog · Pages · Slides · Email'],['Users','Marketing · PMs · Video team'],['Outcome','11 AI tools · 2 co-built']]
+  },
+  launches:{
+    title:'New Course Launches 2026',
+    kicker:'WORD UP × KIAO · 2026',
+    list:'Art direction, sales pages, testing',
+    dek:'Four new courses in one year, four different worlds on one page system, and the judgement to stop redesigning when the page was not the problem.',
+    outcome:'3 launches · live',
+    cover:'cover-launches-wide.jpg',
+    h1:'Four course launches on one page template',
+    sum:'In 2026, I designed sales pages for beginners learning Vietnamese, adults preparing for the TOEIC, high school students building their vocabulary and women working on posture. I reused the page structure and gave each course its own visual identity.',
+    facts:[['Role','Art direction, design, HTML/CSS build'],['Scope','Covers · Sales pages · A/B tests'],['Courses','Vietnamese · TOEIC · Vocabulary · Posture'],['Status','Live · in testing']],
+    body:()=>`
+      ${block('Brief','What each group of students needed',`
+        <p>For the Vietnamese course, the challenge was helping beginners feel comfortable. TOEIC students had a deadline. Teenagers faced 7,000 vocabulary words, while the posture course had to fit into a 20-minute break.</p>
+        <p>With a small team, building four sites from scratch would have left little time for testing. I separated the sections we could reuse from the parts that needed individual art direction.</p>`)}
+      <div class="fig pair"><img src="${IMG}launch-kv-1725.jpg" alt="Vietnamese for beginners cover" loading="lazy"><img src="${IMG}launch-kv-2302.jpg" alt="TOEIC fast-track cover" loading="lazy"><img src="${IMG}launch-kv-2334.jpg" alt="High-school vocabulary cover" loading="lazy"><img src="${IMG}launch-kv-2397.jpg" alt="Posture course cover" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>I used travel photos for Vietnamese, a desk lamp for TOEIC, a classroom full of picture books for vocabulary and a sunlit home for posture training.</figcaption></figure>
+      ${block('System','Which parts of the page could we reuse?',`
+        <p>I used one HTML and CSS template for the opening, instructor profile, results, syllabus, pricing and FAQs. Changing the photos, colours and type took days rather than weeks, so we could start testing sooner.</p>`)}
+      <figure class="fig"><div style="display:flex;flex-direction:column;gap:20px"><div><p class="meta" style="margin-bottom:8px">Vietnamese for beginners</p><div class="swatches" role="img" aria-label="Vietnamese palette"><div class="sw" style="background:#2A1F3D;color:#fff">#2A1F3D<br>Ink</div><div class="sw" style="background:#8B6BAE;color:#fff">#8B6BAE<br>Primary</div><div class="sw" style="background:#F5D769;color:#111">#F5D769<br>Gold</div><div class="sw" style="background:#F5C3D1;color:#111">#F5C3D1<br>Pink</div><div class="sw" style="background:#A8C5E5;color:#111">#A8C5E5<br>Sky</div></div></div><div><p class="meta" style="margin-bottom:8px">TOEIC fast-track</p><div class="swatches" role="img" aria-label="TOEIC fast-track palette"><div class="sw" style="background:#0B0B0B;color:#fff">#0B0B0B<br>Ground</div><div class="sw" style="background:#1A1A1A;color:#fff">#1A1A1A<br>Panel</div><div class="sw" style="background:#FFC575;color:#111">#FFC575<br>Gold</div><div class="sw" style="background:#B88A2E;color:#fff">#B88A2E<br>Deep gold</div><div class="sw" style="background:#FFFFFF;color:#111">#FFFFFF<br>Text</div></div></div><div><p class="meta" style="margin-bottom:8px">High-school vocabulary</p><div class="swatches" role="img" aria-label="High-school vocabulary palette"><div class="sw" style="background:#0C4D6B;color:#fff">#0C4D6B<br>Primary</div><div class="sw" style="background:#5BA8C7;color:#111">#5BA8C7<br>Sky</div><div class="sw" style="background:#FF6A3C;color:#111">#FF6A3C<br>Action</div><div class="sw" style="background:#3A2D24;color:#fff">#3A2D24<br>Ink</div><div class="sw" style="background:#FCF9F4;color:#111">#FCF9F4<br>Paper</div></div></div><div><p class="meta" style="margin-bottom:8px">Posture for women</p><div class="swatches" role="img" aria-label="Posture course palette"><div class="sw" style="background:#453C2C;color:#fff">#453C2C<br>Ink</div><div class="sw" style="background:#868A48;color:#fff">#868A48<br>Primary</div><div class="sw" style="background:#6F7339;color:#fff">#6F7339<br>Deep olive</div><div class="sw" style="background:#E3C48D;color:#111">#E3C48D<br>Sand</div><div class="sw" style="background:#EFEBE4;color:#111">#EFEBE4<br>Linen</div></div></div></div><figcaption>I paired lavender with gold for Vietnamese, black with gold for TOEIC, navy with orange for vocabulary and olive green with warm linen for posture training.</figcaption></figure>
+      <div class="fig pair tall phones" style="align-items:start"><img src="${IMG}launch-page-1725.jpg" alt="Vietnamese course sales page" loading="lazy"><img src="${IMG}launch-page-2302.jpg" alt="TOEIC fast-track sales page" loading="lazy"><img src="${IMG}launch-page-2334.jpg" alt="High-school vocabulary sales page" loading="lazy"><img src="${IMG}launch-page-2397.jpg" alt="Posture course sales page" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>The four sales pages as they run today.</figcaption></figure>
+      ${block('Testing','Testing one change at a time',`
+        <p>On the TOEIC course, a complete redesign performed worse than the original. I had changed too many sections to tell why. For the posture course, I tested the headline, opening photo and placement of the self-assessment separately.</p>
+        <p>For Vietnamese, I checked where mobile visitors left and tested an idea that had worked in ads. People who speak Taiwanese may already recognise some Vietnamese words.</p>`)}
+      ${block('Judgement','When I stopped revising the page',`
+        <p>For the vocabulary course, we first changed the copy and layout, then moved the pricing explanation to the top. Neither test showed a clear improvement.</p>
+        <p>Before trying a third layout, I suggested checking which audiences the ads reached, where visitors came from and what happened at checkout.</p>`)}
+    
+      ${block('Marketing','Matching each ad to its course',`
+        <p>I matched the ads to each sales page, using pale lavender for Vietnamese and black and gold for the TOEIC fast-track course.</p>`)}
+      <div class="fig pair tall phones" style="align-items:start"><img src="${IMG}ad-viet-1.jpg" alt="Ad: viet-1" loading="lazy"><img src="${IMG}ad-viet-2.jpg" alt="Ad: viet-2" loading="lazy"><img src="${IMG}ad-song-1.jpg" alt="Ad: song-1" loading="lazy"><img src="${IMG}ad-song-2.jpg" alt="Ad: song-2" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>The Vietnamese ads show ten everyday situations and pronunciation feedback. The TOEIC ads celebrate 1,000 enrolments and highlight 30 key exam topics.</figcaption></figure>`
+  },
+  brand:{
+    title:'WORD UP × KIAO Brand System', locked:true,
+    kicker:'WORD UP · KIAO · 2026',
+    list:'Brand direction, identity mark, proof modules',
+    dek:'A brand refresh for two learning brands, and the proof modules that show a course actually works.',
+    outcome:'Rolling out across web, pages and email',
+    h1:'A shared identity for WORD UP and KIAO',
+    sum:'As WORD UP and KIAO introduced AI tutoring, I led the visual research and proposal, worked out the direction with my manager and designed a secondary mark. I also designed how sales pages show student progress.',
+    facts:[['Role','Brand direction, secondary mark and student results section'],['Scope','Brand direction · Identity · Guidelines'],['Applied to','Website · Sales pages · Covers · Email'],['Status','Rolling out']]
+  },
+  blog:{
+    title:'Blog Redesign', locked:true,
+    kicker:'WORD UP · KIAO · 2026',
+    list:'Editorial system, back-office UI',
+    dek:'A blog rebuilt around subject-coded covers, scannable articles and an editor teachers can publish from.',
+    outcome:'Designed · going into build',
+    h1:'Redesigning the blog for readers and writers',
+    sum:'I designed the blog and its publishing tools, including an AI tool for creating cover images. Teachers can choose a subject, format an article and preview the result on mobile.',
+    facts:[['Role','Lead designer, research to UI'],['Scope','Front end · Cover system · Back office'],['Platform','Desktop, mobile and admin'],['Status','Design approved for development']]
+  },
+  onmay:{
+    title:'Onmay', kicker:'Sportswear brand · 2023', list:'Brand identity, packaging', dek:'Identity, wordmark and print for a sportswear label.', outcome:'Identity', cover:'onmay-1.jpg', earlier:true,
+    h1:'Onmay sportswear identity', sum:'I drew a custom wordmark for Onmay and paired deep green with cream across the clothing tags and packaging.',
+    facts:[['Year','2023'],['Scope','Wordmark · Palette · Print'],['Discipline','Graphic and product design'],['Context','Personal project']],
+    body:()=>`<div class="fig pair"><img src="${IMG}onmay-2.jpg" alt="Onmay wordmark on deep green" loading="lazy"><img src="${IMG}onmay-3.jpg" alt="Onmay hang tag on green fabric" loading="lazy"></div>
+      <div class="fig pair"><img src="${IMG}onmay-4.jpg" alt="Onmay labels in four colourways" loading="lazy"><img src="${IMG}onmay-5.jpg" alt="Onmay packaging mock-up" loading="lazy" style="aspect-ratio:16/9;object-fit:cover"></div>`
+  },
+  unity:{
+    title:'OpenHCI UNITY', kicker:'Workshop identity · 2023', list:'Key visual, colour, event UI', dek:'Key visual and event identity for a student-run HCI workshop.', outcome:'Event identity', cover:'unity-1.jpg', earlier:true,
+    h1:'UNITY for OpenHCI 2023', sum:'For the 13th OpenHCI workshop, organised by students with TAICHI, I designed the key visual and digital materials. I used light converging in a crystal to illustrate the theme of unity.',
+    facts:[['Year','2023'],['Scope','Key visual · Palette · Banners'],['Discipline','Graphic design, illustration, UI'],['Context','Student-organised workshop']],
+    body:()=>`<div class="fig pair"><img src="${IMG}unity-2.jpg" alt="UNITY concept statement over the key visual" loading="lazy"><img src="${IMG}unity-3.jpg" alt="UNITY colour palette" loading="lazy"></div>
+      <figure class="fig"><img src="${IMG}unity-4.jpg" alt="UNITY banners and web assets" loading="lazy"></figure>`
+  },
+  wool:{
+    title:'Walk Into the Wool Shop', kicker:'Yarn shop · 2022', list:'Illustration, identity', dek:'Characters, posters and goods for a slow-living yarn shop.', outcome:'Illustration', cover:'wool-cover.jpg', earlier:true,
+    h1:'An illustrated identity for a neighbourhood yarn shop', sum:'Walk Into the Wool Shop is a yarn shop and craft studio for people who want to try knitting after work. I created a cast of characters for its posters, stickers and merchandise.',
+    facts:[['Year','2022'],['Scope','Identity · Characters · Posters · Goods'],['Discipline','Illustration, graphic design']],
+    body:()=>`
+      ${block('Brief','An afternoon in the shop',`
+        <p>I pictured someone dropping in for coffee, learning a stitch and staying to chat. That gave me a starting point for an illustrated shop identity aimed at adults.</p>`)}
+      <figure class="fig"><img src="${IMG}wool-04.jpg" alt="Yarn type icons and a brainstorm map around thread: couple, ornament, crochet hook, coffee, leisure, family" loading="lazy"><figcaption>Sketches of the people who might spend an afternoon here.</figcaption></figure>
+      ${block('Identity','Cobalt blue and eight shades of yarn',`
+        <p>I used cobalt blue across the shop identity and picked eight softer yarn colours for the characters. The thick lettering has the uneven edges of a hand-cut sign.</p>`)}
+      <figure class="fig"><img src="${IMG}wool-05.jpg" alt="Wordmark, round badge and eight yarn-ball colours" loading="lazy"><figcaption>The wordmark, a round badge and the yarn-ball palette.</figcaption></figure>
+      ${block('Posters','The people in the posters',`
+        <p>Each poster follows a different visitor, from a knitter to a couple, a reader with coffee or a parent with a child. Together they give a sense of who spends time here.</p>`)}
+      <figure class="fig"><img src="${IMG}wool-07.jpg" alt="Poster series with the shop's characters" loading="lazy"><figcaption>The poster series.</figcaption></figure>
+      <div class="fig pair tall duo" style="align-items:start"><img src="${IMG}wool-09.jpg" alt="Posters: a reader with coffee and a knitter with plants" loading="lazy"><img src="${IMG}wool-10.jpg" alt="Sticker set of shop objects on black" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>I turned the objects in my sketches into small illustrations for the posters and stickers.</figcaption></figure>
+      ${block('Goods','From posters to workshop bookings',`
+        <p>I used the illustrations on socks, mouse pads, stamps, staff badges, stationery and coasters, and in the workshop booking app.</p>`)}
+      <figure class="fig"><img src="${IMG}wool-11.jpg" alt="The full cast of characters with socks, a mouse pad and stamps" loading="lazy"><figcaption>The full cast, with socks, a mouse pad and stamps.</figcaption></figure>
+      <div class="fig pair tall duo" style="align-items:start"><img src="${IMG}wool-12.jpg" alt="Staff badges, stationery and coasters" loading="lazy"><img src="${IMG}wool-13.jpg" alt="Booking app screens in the shop's style" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>Staff badges, stationery, coasters and the workshop booking app share the same illustrations.</figcaption></figure>`
+  },
+
+  sunshine:{
+    title:'Sunshine Fruit', kicker:'Juice shop · 2023', list:'Packaging, IP character', dek:'A mascot and packaging refresh for a fresh-juice shop.', outcome:'Packaging', cover:'sun-1.jpg', earlier:true,
+    h1:'Sunshine Fruit’s new mascot and packaging', sum:'Sunshine Fruit already had a signature orange. I added a fruit farmer to the cups and packaging so people could recognise the shop even when they saw a drink out on the street.',
+    facts:[['Year','2023'],['Scope','Character · Packaging · Ads'],['Discipline','Graphic design, illustration'],['Context','Concept project']],
+    body:()=>`<div class="fig pair"><img src="${IMG}sun-2.jpg" alt="Sunshine Fruit brief with mascot" loading="lazy"><img src="${IMG}sun-3.jpg" alt="Sunshine Fruit colour palette" loading="lazy"></div>`
+  }
+};
+const ORDER=['toeic','gov','thai','launches','fitness','brand','experiments','designops','blog','onmay','unity','sunshine','wool'];
+
+/* Password-protected case studies: bodies are AES-GCM encrypted in locked.json */
+let UNLOCKED=null, LOCKFILE=null;
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function unlock(pw){
+  if(!LOCKFILE&&location.protocol==='file:'){
+    await new Promise((ok,fail)=>{const tag=document.createElement('script');tag.src='offline-lock.js';tag.onload=ok;tag.onerror=()=>fail(new Error('load'));document.head.appendChild(tag)});
+  }
+  if(!LOCKFILE){const r=await fetch('locked.json');if(!r.ok)throw new Error('load');LOCKFILE=await r.json();}
+  const enc=new TextEncoder();
+  const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(LOCKFILE.salt),iterations:LOCKFILE.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const out={};
+  for(const [k,v] of Object.entries(LOCKFILE.items)){
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(v.iv)},key,b64(v.ct));
+    out[k]=new TextDecoder().decode(pt);
+  }
+  // Chinese bodies reference the English bodies' images by index (@@LI<n>@@) so locked.json stays small
+  const uris=[],seen=new Set();
+  for(const k of Object.keys(LOCKFILE.items)){if(k.endsWith('_zh'))continue;for(const m of out[k].matchAll(/data:image\/jpeg;base64,[A-Za-z0-9+\/=]+/g)){if(!seen.has(m[0])){seen.add(m[0]);uris.push(m[0]);}}}
+  for(const k of Object.keys(out)){if(k.endsWith('_zh'))out[k]=out[k].replace(/@@LI(\d+)@@/g,(x,n)=>uris[+n]||'');}
+  UNLOCKED=out;
+}
+function lockPlate(id){
+  const c=CASES[id];
+  return `<div class="lockplate"><span class="meta">Protected case study</span><strong>${c.title}</strong><span class="lk">Password required</span></div>`;
+}
+function lockForm(id){
+  return `<form class="lockform" id="lockform" autocomplete="off">
+    <label for="pw" class="meta">This case study includes internal data. Enter the password to read it.</label>
+    <div class="row"><input id="pw" name="pw" type="password" placeholder="Password" required><button type="submit">Unlock</button></div>
+    <p class="err" id="pwerr" hidden>Incorrect password. Please try again.</p>
+    <p class="hint">Don’t have it? Ask Kelly at kelly8804@gmail.com.</p>
+  </form>`;
+}
+
+/* Scroll reach by section, Speak Thai! mobile heatmap, 7 days, 653 page views */
+function reach(){
+  const d=[['First screen: hero, price, buttons',100],['Past first screen',86.5],['Past video carousel',39.5],['Course story',29.8],['Method, three steps',21],['30-day plan',18],['Student stories',14],['Reviews',12.5]];
+  return `<div class="reach" role="img" aria-label="Share of mobile visitors reaching each section, from 100% at the hero to 12.5% at reviews; the largest drop is after the video carousel">
+    ${d.map(([l,v],i)=>`<div class="r${i===2?' hot':''}"><span class="l">${l}</span><span class="bar"><i style="width:${v}%"></i></span><span class="v num">${v}%</span></div>`).join('')}
+    <p class="meta" style="text-transform:none;letter-spacing:0;margin-top:8px">Share of mobile visitors reaching each section · 7 days · 653 page views</p>
+  </div>`;
+}
+
+function block(label,title,html){
+  return `<div class="grid block"><div class="lab meta">${label}</div><div class="txt"><h2>${title}</h2>${html}</div></div>`;
+}
+const ZH_CASES={};
+ZH_CASES.fitness={kicker:'WORD UP × KIAO｜2026',h1:'把 23 張圖的銷售頁改成網頁',sum:'「策略式健身」是 WORD UP 的暢銷課程。我重新規劃視覺風格，用 HTML 和 CSS 製作新版銷售頁。兩週的 A/B 測試中，舊版的加入購物車率為 3.37%，新版為 9.23%。',facts:[['角色','美術指導、設計、前端切版'],['範圍','視覺系統、HTML/CSS、A/B 測試'],['測試','GrowthBook｜2,563 位使用者｜2 週']],body:()=>`
+      ${block('問題','為什麼要重做一個賣得好的頁面？',`
+        <p>WORD UP 希望搜尋引擎能讀到課程介紹。我們選了一堂暢銷課來測試，最在意的是換版後會不會影響銷售。</p>
+        <p>舊版是把整份設計稿切成 23 張 JPG，再逐張上傳到後台。從標題到內文，所有文字都在圖片裡。</p>
+        <p>這些圖片合計 <strong>9.24 MB</strong>。螢幕閱讀器讀不到圖裡的文字，手機上的字也縮到原本的一半左右。課程主打的三個訓練步驟，當時只能用一張長圖呈現。</p>`)}
+      <figure class="fig before-after">
+        <div class="b"><img src="${IMG}fit-after.jpg" alt="改成 HTML 的新版銷售頁：退費保證、學員評價和痛點" loading="lazy"></div>
+        <div><img src="${IMG}fit-kv.jpg" alt="新的主視覺：老師坐在低光的健身房裡" loading="lazy"><figcaption>新版的文字會隨螢幕寬度換行。頁首主視覺採用教練在健身房拍攝的照片。</figcaption></div>
+      </figure>
+      ${block('方向','看過健身房的燈光後，我改了配色',`
+        <p>第一版提案用了暖色系和白底人像，想讓健身課看起來親切、有活力。到了拍攝現場，我發現健身房裡的暖光和深色陰影，反而更能帶出黑色鐵架的質感。</p>
+        <p>我把米白底改成石墨灰，保留原本的重點色。拍攝前，我和團隊比較了兩種做法。一種是在實景照片上排大標題，另一種是把教練去背，再合成到背景裡。</p>`)}
+      <div class="fig pair"><figure style="margin:0"><img src="${IMG}fit-mood.jpg" alt="提案的情緒板：健康、親切、有活力" loading="lazy"><figcaption>勘景前準備的第一版情緒板。</figcaption></figure><figure style="margin:0"><img src="${IMG}fit-venue.jpg" alt="實際場地：暗色調、帶暖光的健身房" loading="lazy"><figcaption>這次拍攝的健身房。</figcaption></figure></div>
+      <div class="fig pair"><figure style="margin:0"><img src="${IMG}fit-route-a.jpg" alt="A 方案：實景拍攝搭配大標題字" loading="lazy"><figcaption>A 版以實景照片搭配大標題。</figcaption></figure><figure style="margin:0"><img src="${IMG}fit-route-b.jpg" alt="B 方案：人物去背後合成到重建的場景" loading="lazy"><figcaption>B 版將人物去背，再合成到另一個場景中。</figcaption></figure></div>
+      ${block('配色','用顏色標出三個訓練步驟',`
+        <p>我希望讀者一眼就能看懂課程的三個步驟。整頁約七成用石墨灰打底，橘色是品牌主色，另外三個顏色分別代表三個步驟。</p>
+        <p>同一步驟的標籤、分隔線、分頁和外框都用同一個顏色，方便讀者往回滑時找到想看的段落。</p>
+        <div class="swatches" role="img" aria-label="配色：石墨灰底色、橘色主色，萊姆綠、黃、紅分別代表三個步驟">
+          <div class="sw" style="background:#313439;color:#fff">#313439<br>底色</div>
+          <div class="sw" style="background:#F38506;color:#111">#F38506<br>主色</div>
+          <div class="sw" style="background:#9DE900;color:#111">#9DE900<br>步驟 1</div>
+          <div class="sw" style="background:#F2CD02;color:#111">#F2CD02<br>步驟 2</div>
+          <div class="sw" style="background:#FF0003;color:#fff">#FF0003<br>步驟 3</div>
+        </div>`)}
+      ${block('製作','用 CSS 做出可以切換的分頁',`
+        <p>後台只能貼入 HTML 和 CSS，不能執行自訂程式。同一個元件還得適應不同寬度，所以我用 CSS 處理排版和互動。</p>
+        <ul class="list-plain">
+          <li><b>50 多個 CSS 容器查詢</b><span>同一個元件放在 480 px 或 800 px 寬的欄位裡，都能依照可用空間調整版面。</span></li>
+          <li><b>三組純 CSS 分頁</b><span>用隱藏的單選按鈕搭配 CSS 選擇器，讓訪客切換分頁。</span></li>
+          <li><b>依語言搭配字體</b><span>我用 Unicode 範圍指定字體。英文和數字用 Figtree，中文用 Noto Sans TC。</span></li>
+          <li><b>不必另外寫 JavaScript</b><span>我用 641 行 CSS 取代了 9.24 MB 的圖片。</span></li>
+        </ul>`)}
+      <figure class="fig"><img src="${IMG}fit-troy.jpg" alt="實景拍攝的老師形象照" loading="lazy" class="crop43"><figcaption>拍攝這張形象照時，我們特別調整了燈光，讓照片能融入頁面底色。</figcaption></figure>
+      ${block('測試','新版和舊版的測試結果',`
+        <p>2026 年 6 月，我用 GrowthBook 將訪客隨機分成兩組，分別看新版或舊版。測試為期兩週，共有 2,563 人參與。</p>
+        <div style="overflow-x:auto"><table class="results">
+          <thead><tr><th>指標</th><th>原版</th><th>新版</th><th>差異（百分點）</th><th>p 值</th></tr></thead>
+          <tbody>
+            <tr><td>加入購物車率<small>主要指標</small></td><td>3.37%</td><td>9.23%</td><td class="lift">+5.86</td><td>p = 0.002</td></tr>
+            <tr><td>購買率<small>差異未達統計顯著</small></td><td>1.09%</td><td>1.48%</td><td>+0.39</td><td>p = 0.38</td></tr>
+          </tbody>
+        </table></div>
+        <p>新版的加入購物車率提高了 5.86 個百分點。舊版有 14 筆購買，新版有 19 筆，購買率的差異未達統計顯著，還不能確定改版是否帶動購買。這堂課累計有 3,705 位學員，365 則評價平均 4.91 分。</p>`)}
+
+      ${block('行銷','讓廣告和銷售頁一眼就能對得上',`
+        <p>廣告沿用銷售頁的照片和配色，讓訪客點進頁面後，能立刻認出剛才看到的課程。</p>`)}
+      <div class="fig pair tall phones" style="align-items:start"><img src="${IMG}ad-fit-1.jpg" alt="廣告：fit-1" loading="lazy"><img src="${IMG}ad-fit-2.jpg" alt="廣告：fit-2" loading="lazy"><img src="${IMG}ad-fit-3.jpg" alt="廣告：fit-3" loading="lazy"><img src="${IMG}ad-fit-4.jpg" alt="廣告：fit-4" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>四款廣告分別呈現優惠倒數、課程特色、動作示範和新課優惠。最後一款用綠色標出優惠資訊。</figcaption></figure>`};
+
+ZH_CASES.gov={kicker:'WORD UP｜KIAO｜2024–2025',h1:'讓 43 堂以上的公職課共用一套識別',sum:'WORD UP 剛推出公職課程時，我為六大科目規劃了配色和版型。後來我把規則做成工具，讓課程同事也能自行製作簡報、更新銷售頁。',facts:[['角色','設計主責'],['範圍','視覺系統、主視覺、活動頁、AI 工具'],['規模','43 堂以上課程、6 個科目']],body:()=>`
+      ${block('需求','考生怎麼分辨不同的課程？',`
+        <p>考生備考期間要讀大量教材，選課時也常得比較好幾個科目。我想讓他們很快分辨科目，同時看出哪些課程屬於同一套方案。</p>`)}
+      ${block('提案','團隊怎麼選出最後的風格？',`
+        <p>我提出兩個方向。A 方案用明亮的漸層和高彩度配色，B 方案則用襯線字體、深色底、紙張紋理和金色細節。團隊選了 B，因為它更接近考生熟悉的教材。</p>`)}
+      <div class="fig pair" style="align-items:start"><figure style="margin:0"><img src="${IMG}gov-prop-a.jpg" alt="提案 A：明亮漸層的科目封面" loading="lazy"><figcaption>A 版用鮮明的漸層配色，風格較年輕。</figcaption></figure><figure style="margin:0"><img src="${IMG}gov-prop-b.jpg" alt="提案 B：深色調加襯線字的科目封面" loading="lazy"><figcaption>最後選了 B 版的深色配色和襯線字體。</figcaption></figure></div>
+      ${block('方向','從法律書刊找到的配色靈感',`
+        <p>我參考了法學院的識別、法律期刊和學術出版品。它們常用深色背景，金色只出現在少數重點，這也成了我規劃配色的起點。</p>
+        <ul class="list-plain">
+          <li><b>深色背景</b><span>公職套組以接近黑色的深灰為底。</span></li>
+          <li><b>金色重點</b><span>只在需要強調的地方加上金色。</span></li>
+          <li><b>六種科目色</b><span>我選了六種彩度較低的顏色，放在同一頁也容易區分。</span></li>
+          <li><b>單科和套組</b><span>單科課程沿用各自的科目色，套組統一用黑金配色。</span></li>
+        </ul>`)}
+      <figure class="fig"><div class="swatches" role="img" aria-label="公職課程配色：黑色底與金色強調">
+          <div class="sw" style="background:#0A0A0A;color:#fff">#0A0A0A<br>底色</div>
+          <div class="sw" style="background:#C0A47C;color:#111">#C0A47C<br>金色</div>
+        </div>
+        <div class="swatches" style="margin-top:-1px" role="img" aria-label="六個科目色">
+          <div class="sw" style="background:#7A2B2F;color:#fff">#7A2B2F<br>共同科目</div>
+          <div class="sw" style="background:#2B4170;color:#fff">#2B4170<br>行政法</div>
+          <div class="sw" style="background:#1C4359;color:#fff">#1C4359<br>司法</div>
+          <div class="sw" style="background:#714170;color:#fff">#714170<br>社福法規</div>
+          <div class="sw" style="background:#28513E;color:#fff">#28513E<br>地政</div>
+          <div class="sw" style="background:#739195;color:#fff">#739195<br>國文、英文</div>
+        </div>
+        <figcaption>六個科目各有一個低彩度的深色，套組則統一使用黑金配色。</figcaption></figure>
+      <figure class="fig"><div class="pair tall duo two" style="align-items:start"><img src="${IMG}gov-single-1.jpg" alt="手機版單科銷售頁：老師主視覺" loading="lazy"><img src="${IMG}gov-single-2.jpg" alt="手機版單科銷售頁：痛點卡片與老師的解法" loading="lazy"></div><figcaption>這是用 HTML 製作的單科銷售頁手機版。</figcaption></figure>
+      ${block('規模化','把公職課的設計規範做成 AI 工具',`
+        <p>課程增加到 43 堂以上後，連換一張照片都要排隊等設計。我把配色和版型寫進 AI 工具，課程同事只要輸入科目和課程大綱，就能套用對應的簡報範本。銷售頁的文字和照片也能自己更新。</p>`)}
+      <figure class="fig"><img src="${IMG}gov-kv-1357.jpg" alt="國文考試文章的雜誌風主視覺" loading="lazy"><figcaption>介紹課程的文章也沿用同一種攝影風格。</figcaption></figure>
+      ${block('活動頁','讓考生從同一頁找到適合的考試方案',`
+        <p>搜尋廣告和社群廣告都連到同一頁。有些訪客還沒決定要考哪一類，我就在商城後台用 HTML 和 CSS 做了幾個區塊，讓他們能從考試類別開始找課。</p>
+        <p>頁面依序回答四個問題。我要考哪一類？誰來教？和傳統函授有什麼不同？平台有哪些學習功能？考生可以從六個考試類別進入對應套組，也能切換分頁，查看九項功能。</p>`)}
+      <figure class="fig"><img src="${IMG}camp-hero.jpg" alt="活動頁主視覺：老師群像，標題是利用零碎時間掌握八成分數" loading="lazy"><figcaption>主視覺把十二位老師放在同一個畫面，呼應課程主打的「用零碎時間掌握八成考分」。</figcaption></figure>
+      <div class="fig pair"><figure style="margin:0"><img src="${IMG}camp-categories.jpg" alt="六個考試類別卡片" loading="lazy"><figcaption>六個考試類別各自連到對應的課程套組。</figcaption></figure><figure style="margin:0"><img src="${IMG}camp-teachers.jpg" alt="附科目標籤的老師輪播" loading="lazy"><figcaption>輪播卡片上標出了每位老師負責的科目。</figcaption></figure></div>
+      <div class="fig pair"><figure style="margin:0"><img src="${IMG}camp-features.jpg" alt="以分頁呈現九個學習功能，搭配產品畫面" loading="lazy"><figcaption>九個分頁各介紹一項功能，並附上實際操作畫面。</figcaption></figure><figure style="margin:0"><img src="${IMG}camp-compare.jpg" alt="與傳統函授課程的比較表" loading="lazy"><figcaption>用四列比較表讓考生看清楚價格差異。</figcaption></figure></div>
+      <figure class="fig"><img src="${IMG}gov-cert-campaign.jpg" alt="專業證照活動頁：主視覺與三張證照卡片" loading="lazy"><figcaption>另一個活動頁也沿用這套版型，讓考生一進頁面就能看到三種證照的考試日期和及格分數。</figcaption></figure>
+      ${block('結果','比較改版前後的結帳和購買情況',`
+        <p>2026 年，我把行政學、人事行政和考前衝刺課等銷售頁改成 HTML，讓搜尋引擎能讀取課程介紹。每一頁都先和圖片版做 A/B 測試，確認結果後才換版。</p>
+        <p>這幾頁的流量小，多一兩筆訂單，百分比就可能差很多。遇到這種情況，我們會先視為沒有明顯差異，再確認結帳率和購買率的變化方向是否一致。</p>`)}
+      ${block('範本','從人事行政套組開始，設計共用範本',`
+        <p>每個考試套組都包含好幾個科目，頁面最容易愈做愈不一致。我先用人事行政套組做出範本，固定師資、課程內容、學習成果和價格四個區塊。</p>
+        <p>接著我把範本做成 AI 工具。課程同事輸入課程企劃，就能產生可以直接貼到後台的套組頁。</p>`)}
+      <div class="fig pair tall" style="align-items:start"><figure style="margin:0"><img src="${IMG}gov-955-kv.jpg" alt="人事行政套組封面，三位老師" loading="lazy"><figcaption>人事行政套組把三位老師的課程整合成一個方案。</figcaption></figure><figure style="margin:0"><img src="${IMG}gov-955-page.jpg" alt="用母版製作的人事行政套組銷售頁" loading="lazy"><figcaption>這是套用共用範本的套組頁。後來我也把這份範本整合進 AI 工具。</figcaption></figure></div>
+
+      ${block('行銷','下一期招生廣告怎麼延續識別',`
+        <p>下一期招生廣告沿用銷售頁的黑金配色和襯線標題。</p>`)}
+      <div class="fig pair tall phones" style="align-items:start"><img src="${IMG}ad-gov-3.jpg" alt="廣告：gov-3" loading="lazy"><img src="${IMG}ad-gov-2.jpg" alt="廣告：gov-2" loading="lazy"><img src="${IMG}ad-gov-1.jpg" alt="廣告：gov-1" loading="lazy"><img src="${IMG}ad-gov-4.jpg" alt="廣告：gov-4" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>2026 年 10 月至 11 月的廣告涵蓋新班招生、免費複習影片、申論題命中情形和補習班方案比較。</figcaption></figure>`};
+
+ZH_CASES.launches={kicker:'WORD UP × KIAO｜2026',h1:'四堂新課，怎麼共用一套銷售頁範本？',sum:'2026 年，我負責越南語入門、多益速成、高中單字和女性體態四堂課的銷售頁。四堂課的學員不同，我保留共用的頁面架構，再分別設計配色、照片和主視覺。',facts:[['角色','美術指導、設計、HTML/CSS 製作'],['範圍','封面、銷售頁、A/B 測試'],['課程','越南語、多益、單字、體態'],['狀態','已上線、測試中']],body:()=>`
+      ${block('需求','四群學員，各自在意什麼？',`
+        <p>越南語初學者擔心不敢開口，多益考生想在短時間內達標，高中生要面對 7,000 個單字。體態課則要讓久坐的上班族知道，每次練習只要 20 分鐘。</p>
+        <p>團隊人手有限，四堂課都從頭設計，能留給測試的時間就很少。我先把可以共用的區塊整理出來，再分別規劃每堂課的視覺。</p>`)}
+      <div class="fig pair"><img src="${IMG}launch-kv-1725.jpg" alt="越南語入門課封面" loading="lazy"><img src="${IMG}launch-kv-2302.jpg" alt="多益速成課封面" loading="lazy"><img src="${IMG}launch-kv-2334.jpg" alt="高中單字課封面" loading="lazy"><img src="${IMG}launch-kv-2397.jpg" alt="體態課封面" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>越南語課用旅行照片拼貼，多益課以圖書館的檯燈打光。高中單字課把教室布置成繪本牆，體態課則選了自然光充足的居家場景。</figcaption></figure>
+      ${block('架構','哪些區塊可以共用？',`
+        <p>主視覺、講師介紹、學習成果、課綱、價格和常見問題都用同一套 HTML 和 CSS 範本。換上各堂課的照片和配色後，幾天內就能開始測試，過去這個過程要花幾週。</p>`)}
+      <figure class="fig"><div style="display:flex;flex-direction:column;gap:20px"><div><p class="meta" style="margin-bottom:8px">越南語入門</p><div class="swatches" role="img" aria-label="越南語課配色"><div class="sw" style="background:#2A1F3D;color:#fff">#2A1F3D<br>深墨</div><div class="sw" style="background:#8B6BAE;color:#fff">#8B6BAE<br>主色</div><div class="sw" style="background:#F5D769;color:#111">#F5D769<br>金</div><div class="sw" style="background:#F5C3D1;color:#111">#F5C3D1<br>粉</div><div class="sw" style="background:#A8C5E5;color:#111">#A8C5E5<br>天空藍</div></div></div><div><p class="meta" style="margin-bottom:8px">多益速成</p><div class="swatches" role="img" aria-label="多益速成課配色"><div class="sw" style="background:#0B0B0B;color:#fff">#0B0B0B<br>底色</div><div class="sw" style="background:#1A1A1A;color:#fff">#1A1A1A<br>區塊底</div><div class="sw" style="background:#FFC575;color:#111">#FFC575<br>金</div><div class="sw" style="background:#B88A2E;color:#fff">#B88A2E<br>深金</div><div class="sw" style="background:#FFFFFF;color:#111">#FFFFFF<br>文字</div></div></div><div><p class="meta" style="margin-bottom:8px">高中單字</p><div class="swatches" role="img" aria-label="高中單字課配色"><div class="sw" style="background:#0C4D6B;color:#fff">#0C4D6B<br>主色</div><div class="sw" style="background:#5BA8C7;color:#111">#5BA8C7<br>天空藍</div><div class="sw" style="background:#FF6A3C;color:#111">#FF6A3C<br>行動色</div><div class="sw" style="background:#3A2D24;color:#fff">#3A2D24<br>深墨</div><div class="sw" style="background:#FCF9F4;color:#111">#FCF9F4<br>紙色</div></div></div><div><p class="meta" style="margin-bottom:8px">女性體態</p><div class="swatches" role="img" aria-label="體態課配色"><div class="sw" style="background:#453C2C;color:#fff">#453C2C<br>深墨</div><div class="sw" style="background:#868A48;color:#fff">#868A48<br>主色</div><div class="sw" style="background:#6F7339;color:#fff">#6F7339<br>深橄欖</div><div class="sw" style="background:#E3C48D;color:#111">#E3C48D<br>沙色</div><div class="sw" style="background:#EFEBE4;color:#111">#EFEBE4<br>亞麻</div></div></div></div><figcaption>越南語課用薰衣草紫搭金色，多益速成用黑金配色，高中單字課用深藍搭橘色，體態課則以暖亞麻色襯托橄欖綠。</figcaption></figure>
+      <div class="fig pair tall phones" style="align-items:start"><img src="${IMG}launch-page-1725.jpg" alt="越南語課銷售頁" loading="lazy"><img src="${IMG}launch-page-2302.jpg" alt="多益速成課銷售頁" loading="lazy"><img src="${IMG}launch-page-2334.jpg" alt="高中單字課銷售頁" loading="lazy"><img src="${IMG}launch-page-2397.jpg" alt="體態課銷售頁" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>四個銷售頁目前上線的樣子。</figcaption></figure>
+      ${block('測試','每次只測一項改動',`
+        <p>多益速成課第一次整頁改版，成效反而比原版差。因為一次改了太多地方，我沒辦法判斷原因。後來做體態課時，我就把標題、主視覺照片和自我檢測的位置分開測。</p>
+        <p>越南語課的錄影讓我看出手機訪客在哪裡離開。我選了廣告中反應不錯的切入點來測試，讓會說台語的人先看看自己認得哪些越南語單字。</p>`)}
+      ${block('判斷','為什麼我建議先暫停改版？',`
+        <p>高中單字課第一輪調整文案和版面，第二輪把價格說明移到頁首。兩次測試都沒有明顯改善。</p>
+        <p>與其直接做第三版，我建議團隊先檢查廣告觸及的對象、訪客來源和結帳流程，再決定下一步。</p>`)}
+    
+      ${block('行銷','讓廣告延續各堂課的風格',`
+        <p>廣告沿用銷售頁的配色。越南語課用淺紫色，多益速成課則用黑金色。</p>`)}
+      <div class="fig pair tall phones" style="align-items:start"><img src="${IMG}ad-viet-1.jpg" alt="廣告：越南語 1" loading="lazy"><img src="${IMG}ad-viet-2.jpg" alt="廣告：越南語 2" loading="lazy"><img src="${IMG}ad-song-1.jpg" alt="廣告：多益速成 1" loading="lazy"><img src="${IMG}ad-song-2.jpg" alt="廣告：多益速成 2" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>越南語課廣告介紹十個日常情境和發音回饋功能。多益速成課則以報名突破 1,000 人和 30 個考試重點為主題。</figcaption></figure>`};
+
+ZH_CASES.brand={kicker:'WORD UP｜KIAO｜2026',h1:'兩個品牌，一套識別',sum:'公司開始發展 AI 助教時，我負責品牌研究與提案，和主管一起討論方向，並延伸出雙方塊圖案。我也重新設計銷售頁上的學習成果區，讓訪客能比較學員上課前後的表現。',facts:[['角色','品牌提案、雙方塊圖形、學習成果區設計'],['範圍','品牌方向、識別、品牌規範'],['應用於','官網、銷售頁、封面、電子報'],['狀態','導入中']]};
+ZH_CASES.experiments={kicker:'WORD UP｜KIAO｜2026',h1:'21 次 A/B 測試怎麼判讀？',sum:'2026 年第三季，我負責 WORD UP 銷售頁的 A/B 測試，從提出假設、設計與切版，到設定測試和分析結果。這裡選了三個例子，說明流量有限時，我們怎麼決定要不要換版。',facts:[['角色','設計、製作、分析、報告'],['範圍','11 堂課、21 輪'],['工具','GrowthBook、GA4、Clarity']]};
+ZH_CASES.designops={kicker:'WORD UP｜KIAO｜2026',h1:'我怎麼用 AI 做設計專案？',sum:'我用 AI 生成提案圖、製作網頁，也把專案裡反覆用到的設計規則，做成 11 個工具，讓行銷、課程和影音團隊能自己製作素材。',facts:[['角色','設計系統、範本與 AI 工具開發'],['範圍','影片、社群、部落格、銷售頁、簡報、電子報'],['使用者','行銷、課程、影音團隊']]};
+ZH_CASES.blog={kicker:'WORD UP｜KIAO｜2026',h1:'部落格改版：讀者和老師都好用',sum:'我設計了部落格前台和發文後台，也做了 AI 配圖工具。老師可以挑選封面、編排文章，發布前還能預覽手機版的樣子。',facts:[['角色','主導設計，從研究到 UI'],['範圍','前台、封面系統、後台'],['平台','電腦版、手機版與管理後台'],['狀態','設計已確認，待開發']]};
+
+ZH_CASES.onmay={title:'Onmay',kicker:'運動服飾品牌｜2023',h1:'Onmay 運動服飾品牌識別',sum:'我為 Onmay 設計了專屬標準字，並把深綠色和米白色延伸到服飾吊牌及包裝上。',facts:[['年份','2023'],['範圍','標準字、配色、印刷品'],['領域','平面與產品設計'],['性質','個人專案']],body:()=>`<div class="fig pair"><img src="${IMG}onmay-2.jpg" alt="深綠底上的 Onmay 標準字" loading="lazy"><img src="${IMG}onmay-3.jpg" alt="綠色布料上的 Onmay 吊牌" loading="lazy"></div>
+      <div class="fig pair"><img src="${IMG}onmay-4.jpg" alt="四種配色的 Onmay 標籤" loading="lazy"><img src="${IMG}onmay-5.jpg" alt="Onmay 包裝模擬圖" loading="lazy" style="aspect-ratio:16/9;object-fit:cover"></div>`};
+
+ZH_CASES.sunshine={title:'Sunshine Fruit',kicker:'果汁店｜2023',h1:'Sunshine Fruit 果汁店的吉祥物與包裝',sum:'橘色原本就是 Sunshine Fruit 的招牌色。我保留了這個顏色，再畫了一位果農，讓大家在街上看到外帶杯時，也能認出是哪家店的果汁。',facts:[['年份','2023'],['範圍','角色、包裝、廣告'],['領域','平面設計、插畫'],['性質','概念專案']],body:()=>`<div class="fig pair"><img src="${IMG}sun-2.jpg" alt="Sunshine Fruit 設計需求與吉祥物" loading="lazy"><img src="${IMG}sun-3.jpg" alt="Sunshine Fruit 配色" loading="lazy"></div>`};
+
+function reachZh(){
+  const d=[['第一屏：主視覺、價格、按鈕',100],['滑過第一屏',86.5],['滑過影片輪播',39.5],['課程故事',29.8],['三步驟學習法',21],['30 天計畫',18],['學員故事',14],['評價',12.5]];
+  return `<div class="reach" role="img" aria-label="手機訪客滑到各區塊的比例，從主視覺的 100% 到評價區的 12.5%；掉最多的地方在影片輪播之後">
+    ${d.map(([l,v],i)=>`<div class="r${i===2?' hot':''}"><span class="l">${l}</span><span class="bar"><i style="width:${v}%"></i></span><span class="v num">${v}%</span></div>`).join('')}
+    <p class="meta" style="text-transform:none;letter-spacing:0;margin-top:8px">手機訪客滑到各區塊的比例｜7 天｜653 次頁面瀏覽</p>
+  </div>`;
+}
+ZH_CASES.thai={kicker:'WORD UP｜2025–2026',h1:'手機訪客錯過了什麼？',sum:'「泰會講」是 Kru Cho 老師的泰文入門課，主打 30 天學會 1,000 句生活泰文。我負責課程識別和銷售頁設計，上線後再對照捲動熱圖和操作錄影，看看哪些課程特色容易被忽略。',facts:[['角色','美術指導、設計、HTML/CSS 切版、數據分析'],['範圍','視覺系統、銷售頁、Clarity 行為分析、A/B 測試'],['課程','2,800 位以上學員｜★ 4.92（322 則評價）']],body:()=>`
+      ${block('背景','從旅途中會用到的泰文開始',`
+        <p>不少人因為旅行、美食或朋友開始對泰文感興趣。我希望即使一個泰文字都不認得，也能從畫面看出這堂課什麼時候用得上。約九成訪客用手機瀏覽，所以我先從手機版開始設計。</p>`)}
+      ${block('方向','用插畫和街景照片帶出生活情境',`
+        <p>我用插畫畫出看不懂菜單的困惑，還有第一次開口說泰文的心情，再搭配 Kru Cho 老師在曼谷的實景照片，讓學員看到哪些場合能用上這些句子。</p>
+        <p>課程把學習分成「好奇、學習、使用」三個階段。我沿用這個順序安排銷售頁的內容。</p>`)}
+      <figure class="fig"><img src="${IMG}thai-prop-elements.jpg" alt="提案的設計元素：泰國配色、寺廟紋樣、標題字體" loading="lazy"><figcaption>插圖的靈感來自泰國寺廟的紋樣。標題用了活潑的字體，內文則搭配容易閱讀的黑體。</figcaption></figure>
+      <figure class="fig"><img src="${IMG}thai-prop-concepts.jpg" alt="泰文課的兩個主視覺概念" loading="lazy"><figcaption>第一版把人像和手寫泰文紙條放在一起，第二版則在書桌上散放寫著問候語的碎紙。</figcaption></figure>
+      <div class="fig pair tri tall even thai-shots"><figure style="margin:0"><img src="${IMG}thai-html-hero.jpg" alt="新版頁面：主視覺和初學者的四個痛點" loading="lazy"><figcaption>主視覺和初學者最常問的四個問題。</figcaption></figure><figure style="margin:0"><img src="${IMG}thai-html-scenes.jpg" alt="新版頁面：六個生活場景做成可以切換的分頁" loading="lazy"><figcaption>訪客可以切換分頁，看看六種生活情境會用到哪些泰文。</figcaption></figure><figure style="margin:0"><img src="${IMG}thai-html-plan.jpg" alt="新版頁面：30 天計畫逐日列出" loading="lazy"><figcaption>30 天學習計畫的詳細安排。</figcaption></figure></div>
+      <figure class="fig"><div class="swatches" role="img" aria-label="泰會講配色：墨色、珊瑚紅主色、金色、青綠色和暖白紙色"><div class="sw" style="background:#1A1210;color:#fff">#1A1210<br>墨色</div><div class="sw" style="background:#D46B5E;color:#fff">#D46B5E<br>主色</div><div class="sw" style="background:#D4884A;color:#111">#D4884A<br>金色</div><div class="sw" style="background:#2E6B5E;color:#fff">#2E6B5E<br>青綠</div><div class="sw" style="background:#FBF6F4;color:#111">#FBF6F4<br>紙色</div></div><figcaption>珊瑚紅是主色，搭配金色和藍綠色，底色則參考了紙張的暖白色。</figcaption></figure>
+      ${block('製作','為手機閱讀重新排版',`
+        <p>我把原本的切圖改寫成可以直接貼進商城後台的 HTML 和 CSS。訪客可以切換六個生活情境、查看三個學習步驟和每天的進度，這些互動都不需要 JavaScript。</p>`)}
+      ${block('分析','訪客滑到哪裡就離開了？',`
+        <p>我整理了一週內的 653 次手機頁面瀏覽和 65 段操作錄影，再把捲動深度對照到 390 px 寬的手機版面，確認訪客實際看到了哪些內容。</p>
+        ${reachZh()}
+        <p>到達率降得最多的是<strong>影片輪播區</strong>。五張預覽圖占了約 1,200 px。86.5% 的訪客滑過首屏，只有 39.5% 滑過影片區，看到 30 天學習計畫的更只有 18%。</p>`)}
+      ${block('發現','從五個觀察找出可以調整的地方',`
+        <ul class="list-plain">
+          <li><b>看完輪播就離開</b><span>我建議把試看片排成一列，讓訪客左右滑動，早一點看到課程介紹。</span></li>
+          <li><b>很少人看到 30 天計畫</b><span>可以把學習計畫往上移，或在頁面最上方放一個直達連結。</span></li>
+          <li><b>點了課綱卻沒反應</b><span>尚未開放的單元看起來也能點。我建議加上鎖頭圖示，並說明如何解鎖。</span></li>
+          <li><b>來回比較方案</b><span>訪客常在套組和單堂課之間切換。我建議在選擇方案時，直接並排列出兩者的差異。</span></li>
+          <li><b>多數人回訪後才購買</b><span>多數買家之前都看過這一頁。我會讓他們回來時能快速比較方案，然後順利結帳。</span></li>
+        </ul>`)}
+      ${block('測試','把發音回饋移到頁面前段',`
+        <p>廣告主打老師批改錄音和 AI 發音評分，銷售頁卻要滑到 44.6% 的位置才看得到這兩項功能。實際滑到這裡的訪客不到兩成。</p>
+        <p>我把發音回饋移到初學者常見問題下方，拿掉內容重複的六步驟圖，再補上<strong>實際使用數據</strong>。口說作業繳交量、發音檢測次數和活躍學員數，都和工程團隊核對過。</p>
+        <p>新版開始結帳的比例略高，但一週內每組只有幾百人，還無法確認差異。考量到舊版有太多人看不到課程特色，團隊決定保留新版，持續觀察結帳表現。</p>`)}
+      <figure class="fig"><div class="pair tall two-top" style="align-items:start"><img src="${IMG}thai-html-ai.jpg" alt="新版本：AI 發音區塊，加上一排使用數據" loading="lazy"><img src="${IMG}thai-teacher.jpg" alt="老師在曼谷寺廟的形象照" loading="lazy"></div><figcaption>新版在初學者常見問題之後，直接介紹發音回饋功能，並附上使用數據。</figcaption></figure>
+      
+      ${block('學到的事','現在排版前，我會先確認什麼？',`
+        <p class="quote">吸引訪客點進來的功能，多數人卻沒在頁面上看到。</p>
+        <p>現在排版前，我會先看訪客通常滑到哪裡，再決定廣告主打的內容該放在哪一段。</p>`)}
+
+      ${block('行銷','從招生里程碑到學員心得',`
+        <p>從 500 人到 1,000 人報名，廣告都保留老師的照片和珊瑚紅配色。累積足夠的評價後，我改用學員的親身經驗介紹課程。</p>`)}
+      <div class="fig pair tall phones" style="align-items:start"><img src="${IMG}ad-thai-1.jpg" alt="廣告：thai-1" loading="lazy"><img src="${IMG}ad-thai-2.jpg" alt="廣告：thai-2" loading="lazy"><img src="${IMG}ad-thai-3.jpg" alt="廣告：thai-3" loading="lazy"><img src="${IMG}ad-thai-4.jpg" alt="廣告：thai-4" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>報名人數達到 500、600 和 1,000 人時，我們各做了一版廣告，接著改用學員心得。</figcaption></figure>`};
+
+ZH_CASES.toeic={kicker:'WORD UP｜2025',h1:'學費較高的多益課，怎麼說清楚差別？',sum:'我是這堂課唯一的設計師。學費比同類課程高，我在銷售頁上用講師經歷和學員成績說明課程特色，再把同一套識別延伸到簡報和教學影片。',facts:[['角色','獨立負責設計，從提案到上線'],['範圍','視覺系統、美術指導、銷售頁'],['學員','5,600 多位學員，評分 ★ 4.93（437 則評價）']],body:()=>`
+      ${block('背景','學員看到價格前，想先了解什麼？',`
+        <p>台灣的多益課程常用折扣和分數保證吸引學員。這堂課的定價較高，我希望學員在比較價格前，先知道誰來教、怎麼教。</p>`)}
+      <figure class="fig"><img src="${IMG}toeic-kv.jpg" alt="課程主視覺：老師站在昏暗的圖書館裡" loading="lazy"><figcaption>我們在光線偏暗的圖書館場景拍攝，打光參考了雜誌人物專訪。</figcaption></figure>
+      ${block('方向','從商業雜誌的人物專訪找靈感',`
+        <p>我把開頭排得像一篇人物專訪，用深色背景襯托講師肖像，接著介紹他的經歷和課程內容。</p>
+        <p>我用深藍色打底、鋼藍色整理課程資訊。暖色只用在兩個地方。學員評價裡最值得看的那句話用螢光黃畫底線，各段的重點句則用銅色標示。</p>
+        <div class="swatches" role="img" aria-label="多益課配色：深海軍藍底色、海軍藍面板、鋼藍、天藍、螢光黃、銅色">
+          <div class="sw" style="background:#0C1024;color:#fff">#0C1024<br>底色</div>
+          <div class="sw" style="background:#1B2D4F;color:#fff">#1B2D4F<br>面板</div>
+          <div class="sw" style="background:#4A7EC7;color:#fff">#4A7EC7<br>藍</div>
+          <div class="sw" style="background:#6BA0E0;color:#111">#6BA0E0<br>天藍</div>
+          <div class="sw" style="background:#E8D44D;color:#111">#E8D44D<br>螢光黃</div>
+          <div class="sw" style="background:#E08A5E;color:#111">#E08A5E<br>銅色</div>
+        </div>`)}
+      <figure class="fig"><img src="${IMG}toeic-prop-mood.jpg" alt="提案情緒板：商業雜誌封面和深色調的雜誌人像" loading="lazy"><figcaption>這是我在 2025 年 7 月提案時用的情緒板，靈感來自商業雜誌和電影海報。</figcaption></figure>
+      <figure class="fig"><img src="${IMG}toeic-prop-concepts.jpg" alt="兩個主視覺提案：海軍藍書房，以及黑金色的分數承諾" loading="lazy"><figcaption>最後採用的 A 版以深藍色書房為背景，B 版則用黑金配色凸顯目標分數。</figcaption></figure>
+      <div class="fig pair"><figure style="margin:0"><img src="${IMG}toeic-study.jpg" alt="老師在圖書館檯燈下的書桌前閱讀" loading="lazy"><figcaption>介紹講師經歷時，我選用了老師在圖書館工作時的照片。</figcaption></figure><figure style="margin:0"><img src="${IMG}toeic-pic01.jpg" alt="兩位學員一起看平板上的教材" loading="lazy"><figcaption>用情境照呈現學員如何運用課堂所學。</figcaption></figure></div>
+      ${block('頁面','幫助學員做決定的三個區塊',`
+        <ul class="list-plain">
+          <li><b>講師資歷</b><span>我放大了老師的姓名，在旁邊列出專業資格和教學成果。</span></li>
+          <li><b>課程內容</b><span>我用一致的版型介紹六項課程內容，讓訪客看清楚報名後可以學到什麼。</span></li>
+          <li><b>宣傳素材</b><span>用深藍色襯托粗體中文標題，讓廣告重點更醒目。</span></li>
+        </ul>`)}
+      <figure class="fig"><img src="${IMG}toeic-star.jpg" alt="區塊橫幅：放大鏡放在英文印刷文字上" loading="lazy"></figure>
+      <figure class="fig"><img src="${IMG}toeic-rules.jpg" alt="區塊橫幅：書桌上裱框的證書" loading="lazy"><figcaption>各段落的橫幅照片沿用相同的光線和色調。</figcaption></figure>
+      <div class="fig pair tall phones" style="align-items:start"><img src="${IMG}toeic-page-1.jpg" alt="多益課手機版銷售頁：老師主視覺與資歷" loading="lazy"><img src="${IMG}toeic-page-2.jpg" alt="多益課銷售頁：600、800、990 分目標的程度指南" loading="lazy"><img src="${IMG}toeic-page-3.jpg" alt="多益課銷售頁：學員上課前後的分數" loading="lazy"><img src="${IMG}toeic-page-4.jpg" alt="多益課銷售頁：老師資歷與六個課程組成" loading="lazy"></div><figure class="fig" style="margin-top:12px"><figcaption>手機版先介紹老師，讓讀者確認程度、比較學員上課前後的成績，再列出講師資歷和六項課程內容。</figcaption></figure>
+      ${block('延伸','把銷售頁的設計延伸到教材',`
+        <p>我也設計了簡報範本和八種影片字卡，包括講師介紹、圖解、引言和數據表格。後來團隊整理 WORD UP 全站的課程範本時，也參考了這套做法。</p>`)}
+      ${block('測試','退費辦法放在哪裡最清楚？',`
+        <p>2026 年第三季，我做了四輪 A/B 測試。效果最明顯的一次，是把「達到目標分數就能退費」的辦法移到頁首。訪客不用往下滑，就能先了解退費條件。</p>
+        <div style="overflow-x:auto"><table class="results">
+          <thead><tr><th>指標</th><th>原版</th><th>測試版本</th><th>提升</th><th>勝出機率</th></tr></thead>
+          <tbody>
+            <tr><td>開始結帳率<small>輔助指標</small></td><td>2.55%</td><td>3.49%</td><td class="lift">+37%</td><td>95%</td></tr>
+            <tr><td>購買率<small>主要指標</small></td><td>1.21%</td><td>1.64%</td><td class="lift">+35%</td><td>86%</td></tr>
+          </tbody>
+        </table></div>
+        <p>開始結帳率和購買率都比原版高，所以我們保留了頁首的退費說明。其他三輪分別調整區塊順序、程度分級卡和學員成績牆，都沒有看到明顯差異。</p>`)}
+      ${block('學到的事','哪些設計值得保留？',`
+        <p class="quote">我保留了同一套字體、配色和講師照片。即使廣告換了不同的優惠方案，學員還是能認出這堂課。</p>
+        <p>這堂課透過各個管道累計招收了 5,600 多位學員。</p>`)}
+
+      ${block('行銷','在廣告裡突顯課程方案',`
+        <p>比較方案、公布報名人數或推出節慶優惠時，我都沿用深藍色和圖書館場景，再用大標題說明這次的主打內容。</p>`)}
+      <div class="fig pair tall phones" style="align-items:start"><img src="${IMG}ad-toeic-1.jpg" alt="廣告：toeic-1" loading="lazy"><img src="${IMG}ad-toeic-2.jpg" alt="廣告：toeic-2" loading="lazy"><img src="${IMG}ad-toeic-3.jpg" alt="廣告：toeic-3" loading="lazy"><img src="${IMG}ad-toeic-4.jpg" alt="廣告：toeic-4" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>四組廣告分別呈現方案比較、報名突破 5,000 人、黑色星期五倒數和學員五星評價。</figcaption></figure>`};
+
+ZH_CASES.unity={title:'OpenHCI UNITY',kicker:'工作坊識別｜2023',h1:'OpenHCI 2023 工作坊識別設計',sum:'第 13 屆 OpenHCI 是由學生與 TAICHI 合辦的人機互動工作坊。我負責主視覺、配色和數位素材，用光線匯聚在晶體裡的畫面，詮釋這一屆的主題「UNITY」。',facts:[['年份','2023'],['範圍','主視覺、配色、橫幅'],['領域','平面設計、插畫、UI'],['性質','學生自辦工作坊']],body:()=>`<div class="fig pair"><img src="${IMG}unity-2.jpg" alt="疊在主視覺上的 UNITY 概念說明" loading="lazy"><img src="${IMG}unity-3.jpg" alt="UNITY 配色" loading="lazy"></div>
+      <figure class="fig"><img src="${IMG}unity-4.jpg" alt="UNITY 橫幅與網頁素材" loading="lazy"></figure>`};
+
+ZH_CASES.wool={title:'來去毛線店',kicker:'毛線店｜2022',h1:'用插畫畫出「來去毛線店」的日常',sum:'「來去毛線店」除了賣毛線，也提供編織體驗。我為想在下班後放鬆的年輕上班族畫了一群角色，把他們在店裡的日常做成海報、貼紙和周邊商品。',facts:[['年份','2022'],['範圍','品牌識別、角色、海報、周邊'],['領域','插畫、平面設計']],body:()=>`
+      ${block('需求','在毛線店過一個下午',`
+        <p>我想像有人下班後走進店裡，喝杯咖啡、學一種針法，再留下來聊聊天。畫面可以有童趣，也要讓大人覺得這裡適合自己。</p>`)}
+      <figure class="fig"><img src="${IMG}wool-04.jpg" alt="毛線種類圖示，以及從毛線發想的關聯圖：情侶、飾品、鉤針、咖啡、休閒、家庭" loading="lazy"><figcaption>從店裡可能出現的人物和活動開始畫草圖。</figcaption></figure>
+      ${block('識別','鈷藍色招牌和八種毛線色',`
+        <p>我用鈷藍色統一店裡的識別，再從毛線球挑出八種柔和的顏色，畫在角色和周邊商品上。標準字的筆畫做得厚實，邊緣保留手工剪裁的感覺。</p>`)}
+      <figure class="fig"><img src="${IMG}wool-05.jpg" alt="標準字、圓形徽章與八種毛線球配色" loading="lazy"><figcaption>標準字、圓形徽章和毛線球配色。</figcaption></figure>
+      ${block('海報','海報裡的常客',`
+        <p>每張海報都畫了一組客人。有專心編織的人、來約會的情侶、邊喝咖啡邊看書的讀者，還有一起做手作的親子。</p>`)}
+      <figure class="fig"><img src="${IMG}wool-07.jpg" alt="店內角色的系列海報" loading="lazy"><figcaption>系列海報。</figcaption></figure>
+      <div class="fig pair tall duo" style="align-items:start"><img src="${IMG}wool-09.jpg" alt="海報：喝咖啡看書的人，和在植物旁織毛線的人" loading="lazy"><img src="${IMG}wool-10.jpg" alt="黑底上的店內物件貼紙組" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>我把草稿裡的物件畫成小插圖，用在海報和貼紙上。</figcaption></figure>
+      ${block('周邊','從海報、周邊到工作坊預約介面',`
+        <p>我把這組插畫用在襪子、滑鼠墊、印章、員工識別證、文具和杯墊上，也延伸到預約工作坊的 App。</p>`)}
+      <figure class="fig"><img src="${IMG}wool-11.jpg" alt="全部角色，搭配襪子、滑鼠墊和印章" loading="lazy"><figcaption>全部角色，搭配襪子、滑鼠墊和印章。</figcaption></figure>
+      <div class="fig pair tall duo" style="align-items:start"><img src="${IMG}wool-12.jpg" alt="員工識別證、文具和杯墊" loading="lazy"><img src="${IMG}wool-13.jpg" alt="同風格的預約 App 畫面" loading="lazy"></div>
+      <figure class="fig" style="margin-top:12px"><figcaption>員工識別證、文具、杯墊和工作坊預約 App 都沿用了這組插畫。</figcaption></figure>`};
+
+/* ===== v2: multi-page navigation ===== */
+const META={
+  fitness:{head:'I replaced 23 images with a responsive sales page. In an A/B test, the add-to-cart rate rose from 3.37% to 9.23%.',tags:['Sales pages','A/B tested'],year:'2026',result:'Add-to-cart rate 3.37% → 9.23%',cover:'cover-fitness.jpg'},
+  thai:{head:'Fewer than one in five mobile visitors saw the pronunciation feature. I reviewed 65 recordings and moved it higher on the page.',tags:['Sales pages','A/B tested'],year:'2025–26',result:'NT$10M+ revenue',cover:'cover-thai.jpg'},
+  toeic:{head:'Students wanted proof of progress before paying a higher fee, so the page leads with before-and-after scores. Over 5,600 people enrolled.',tags:['Brand systems','Sales pages','A/B tested'],year:'2025',result:'NT$30M+ revenue',cover:'cover-toeic.jpg'},
+  gov:{head:'Six subject colours keep 43+ courses apart at a glance, and an AI tool turns a course outline into slides.',tags:['Brand systems','A/B tested','AI & ops'],year:'2024–25',result:'NT$20M+ revenue',cover:null},
+  launches:{head:'Four courses shared one sales page template. I gave each a distinct visual identity and started testing at launch.',tags:['Sales pages','A/B tested'],year:'2026',result:'4 launches',cover:'cover-launches.jpg'},
+  brand:{head:'Two brands, one set of visual guidelines, shaped with my manager and shared with the whole team.',tags:['Brand systems'],year:'2026',result:'Rolling out'},
+  blog:{head:'Readers can identify subjects by colour. Teachers can format and publish articles in the editor I designed.',tags:['Brand systems','AI & ops'],year:'2026',result:'Design approved'},
+  experiments:{head:'Across 21 A/B tests on 11 courses, I helped the team decide when we had enough evidence to change a page.',tags:['A/B tested'],year:'2026',result:'10 wins in 21 tests'},
+  designops:{head:'11 AI tools for three teams, plus how AI fits into images, working web pages and templates.',tags:['AI & ops','Brand systems'],year:'2026',result:'11 AI tools'},
+  onmay:{head:'Identity, wordmark and print for a sportswear label.',tags:['Early work'],year:'2023',result:'Identity'},
+  unity:{head:'Key visual and event identity for a student-run HCI workshop.',tags:['Early work'],year:'2023',result:'Event identity'},
+  wool:{head:'Characters, posters and goods for a slow-living yarn shop.',tags:['Early work'],year:'2022',result:'Illustration'},
+  sunshine:{head:'A mascot and packaging refresh for a fresh-juice shop.',tags:['Early work'],year:'2023',result:'Packaging'}
+};
+const FEATURED=['fitness','toeic','gov','thai','launches'];
+const FILTERS=['All','Brand systems','Sales pages','A/B tested','AI & ops','Early work'];
+const EMAIL='kelly8804@gmail.com';
+let workFilter='All', workView='grid';
+
+/* ---- language: EN / 中文 (home page only for now) ---- */
+let LANG=(()=>{const initialLang=new URLSearchParams(location.search).get("lang");if(initialLang==="zh"||initialLang==="en")return initialLang;try{return localStorage.getItem('kyLang')==='zh'?'zh':'en'}catch(e){return 'en'}})();
+const ZH=()=>LANG==='zh';
+const T=(en,zh)=>ZH()?zh:en;
+const ZH_TITLE={fitness:'策略式健身',thai:'泰會講',toeic:'多益旗艦課',gov:'公職課程品牌視覺',launches:'2026 年新課上線',brand:'WORD UP × KIAO 品牌系統',experiments:'A/B 測試計畫',designops:'AI 生圖與設計工具',blog:'部落格改版'};
+const ZH_TAG={'Brand systems':'品牌系統','Sales pages':'銷售頁','A/B tested':'A/B 測試','AI & ops':'AI 工具','Early work':'早期作品'};
+const ZH_LEDE={
+  fitness:'我把 23 張切圖改成響應式網頁。A/B 測試中，加入購物車率從 3.37% 提高到 9.23%。',
+  thai:'不到兩成的手機訪客看到發音回饋功能。我看了 65 段操作錄影，決定把這項功能移到頁面前段。',
+  toeic:'學費較高，考生報名前想知道上完課能進步多少。我在銷售頁放上學員前後測成績，讓考生有具體的比較依據。課程累計超過 5,600 人報名。',
+  gov:'43 堂以上的公職課共用六種科目色。我把規則寫進 AI 工具，讓課程同事輸入課綱就能做出簡報。',
+  launches:'越南語、多益、高中單字和體態課各有自己的主視覺。共用一套銷售頁範本，讓我們有時間在上線當天開始測試。'
+};
+const ZH_HEAD={
+  brand:'兩個品牌共用一套視覺規範，和主管一起討論方向，再整理成團隊都能用的守則。',
+  experiments:'我在 11 堂課做了 21 次 A/B 測試。當樣本數有限時，團隊怎麼判斷哪些改動值得保留？',
+  designops:'從提案生圖、製作網頁到開發 11 個團隊工具，這裡整理了我在專案中使用 AI 的方式。',
+  blog:'讀者從封面顏色就能分辨科目。老師也能在我設計的後台自行排版、預覽和發布文章。'
+};
+const cz=id=>ZH()&&typeof ZH_CASES!=='undefined'&&ZH_CASES[id]?Object.assign({},CASES[id],ZH_CASES[id]):CASES[id];
+const ttl=id=>ZH()&&ZH_TITLE[id]||cz(id).title;
+const ZH_EARLY={onmay:'運動服飾品牌的標準字、品牌識別和印刷品。',unity:'學生籌辦的人機互動工作坊，主視覺和活動識別。',wool:'毛線店的角色設計，延伸到海報和周邊商品。',sunshine:'果汁店的吉祥物，和換新的飲料包裝。'};
+const headOf=id=>ZH()?(ZH_HEAD[id]||ZH_LEDE[id]||ZH_EARLY[id]||META[id].head):META[id].head;
+const ZH_RESULT={fitness:'加入購物車率 3.37% → 9.23%',thai:'營收 NT$1,000 萬+',toeic:'營收 NT$3,000 萬+',gov:'營收 NT$2,000 萬+',launches:'4 堂新課',brand:'導入中',blog:'設計已確認',experiments:'新版勝出 10 次',designops:'11 個 AI 工具',onmay:'品牌識別',unity:'活動識別',wool:'插畫',sunshine:'包裝'};
+const ZH_OUTCOMES={
+  fitness:[[ '9.23%','新版加入購物車率，原版為 3.37%'],['2,563','人參加了為期兩週的 A/B 測試'],['23 → 0','原本的 23 張切圖，全部換成搜尋引擎讀得到的文字']],
+  thai:[['NT$1,000 萬+','課程營收'],['2,800+','位學員，322 則評價平均 4.92 分'],['A/B 測試','依據捲動熱圖調整手機版的內容順序']],
+  toeic:[['NT$3,000 萬+','課程營收'],['5,600+','位學員，437 則評價平均 4.93 分'],['+37%','後續測試的相對增幅，開始結帳率從 2.55% 升至 3.49%']],
+  launches:[['NT$1,900 萬+','四堂新課合計營收'],['6,700+','人報名這四堂課'],['4.9+','越南語和多益速成課的評分']],
+  gov:[['NT$2,000 萬+','公職課程總營收'],['43+','堂課共用一套識別'],['6','種顏色，分別代表六個科目']]
+};
+const tagZh=t=>ZH()?(ZH_TAG[t]||t):t;
+function setLang(l){
+  LANG=l==='zh'?'zh':'en';
+  try{localStorage.setItem('kyLang',LANG)}catch(e){}
+  document.documentElement.lang=ZH()?'zh-Hant':'en';
+  const nav={work:['Work','作品'],about:['About','關於'],contact:['Contact','聯絡']};
+  document.querySelectorAll('[data-nav]').forEach(a=>{const v=nav[a.dataset.nav];if(v)a.textContent=ZH()?v[1]:v[0];});
+  const b=document.getElementById('langBtn');
+  if(b){b.textContent=ZH()?'EN':'中文';b.lang=ZH()?'en':'zh-Hant';b.setAttribute('aria-label',ZH()?'Switch to English':'切換成中文');}
+  const f=document.getElementById('footPlace'); if(f) f.textContent=ZH()?'台北':'Taipei';
+}
+
+function lockPlate(id){
+  return `<div class="lockplate" style="--lockbg:url('${IMG}lock-${id}.jpg')"><strong>${ttl(id)}</strong><span class="lk" aria-hidden="true">🔒</span></div>`;
+}
+function thumbOf(id){
+  const c=CASES[id], m=META[id];
+  if(c.locked) return lockPlate(id);
+  if(id==='gov') return `<img src="${IMG}camp-hero.jpg" alt="${T('The teaching team for the civil service exam courses','公職課程主視覺：授課老師群像')}" loading="lazy">`;
+  const src=m.cover||c.cover;
+  return `<img src="${IMG}${src}" alt="${T(c.title+' cover',ttl(id)+'封面')}" loading="lazy">`;
+}
+function govMosaic(){
+  return `<div class="mosaic"><img src="${IMG}gov-kv-admin.jpg" alt=""><img src="${IMG}gov-kv-1618.jpg" alt=""><img src="${IMG}gov-kv-1752.jpg" alt=""><img src="${IMG}gov-kv-1355.jpg" alt=""></div>`;
+}
+function card(id){
+  const c=CASES[id], m=META[id];
+  return `<a class="card" href="#${id}" data-vt="${id}" aria-label="${c.title}: ${m.head}">
+    <div class="thumb">${thumbOf(id)}<span class="hint">${c.locked?'Read summary':'View case study'}</span></div>
+    <h3>${m.head} <span class="arrow">→</span></h3>
+    <p class="out">${c.locked?'Password protected':c.title} · ${m.year}</p>
+  </a>`;
+}
+
+const OUTCOMES={
+  fitness:[['9.23%','Add-to-cart rate on the new page, up from 3.37%'],['2,563','Users in the two-week GrowthBook test'],['23 → 0','Image slices replaced by live text search engines can read']],
+  thai:[['NT$10M+','Course revenue'],['2,800+','Students, rated 4.92 from 322 reviews'],['A/B tested','Mobile layout revised using Clarity scroll maps']],
+  toeic:[['NT$30M+','Course revenue'],['5,600+','Students enrolled, rated 4.93 from 437 reviews'],['+37%','Relative increase in the checkout start rate, from 2.55% to 3.49%']],
+  launches:[['NT$19M+','Revenue across the four launches'],['6,700+','Students enrolled across the four courses'],['4.9+','Rating on the Vietnamese and TOEIC fast-track courses']],
+  gov:[['NT$20M+','Revenue across the product line'],['43+','Courses running on one identity system'],['6','Subject colours that tell courses apart at a glance']]
+};
+const LEDE={
+  fitness:'I replaced 23 images with a responsive sales page. In an A/B test, the add-to-cart rate rose from 3.37% to 9.23%.',
+  thai:'Fewer than one in five mobile visitors saw the pronunciation feature. I reviewed 65 recordings and moved it higher on the page.',
+  toeic:'Students wanted proof of progress before paying a higher fee, so the page leads with before-and-after scores. Over 5,600 people enrolled.',
+  gov:'Six subject colours keep 43+ courses apart at a glance, and an AI tool turns a course outline into slides.',
+  launches:'Four courses shared one sales page template. I gave each a distinct visual identity and started testing at launch.'
+};
+function erow(id,i){
+  const c=CASES[id], m=META[id];
+  return `<a class="erow" href="#${id}" data-vt="${id}">
+    <div class="etxt"><span class="idx">${String(i+1).padStart(2,'0')}</span><h3>${ttl(id)} <span class="arrow" aria-hidden="true">→</span></h3><p>${ZH()?ZH_LEDE[id]:(LEDE[id]||m.head)}</p><span class="meta">${m.tags.filter(t=>t!=='A/B tested').slice(0,2).map(t=>ZH()?ZH_TAG[t]:t).join(ZH()?'、':', ')}${ZH()?'｜':' · '}${m.year}</span></div>
+    <div class="eimg reveal-img">${thumbOf(id)}<span class="hint" aria-hidden="true">${T('View case study','查看案例')}</span></div>
+  </a>`;
+}
+function irow(id){
+  const c=CASES[id], m=META[id];
+  return `<a class="irow" href="#${id}" data-peek="${id}"><span class="t">${ttl(id)} <span class="arrow" aria-hidden="true">→</span></span><span class="h">${headOf(id)}</span><span class="y">${m.year} <span aria-label="${T('Password protected','需要密碼')}">🔒</span></span></a>`;
+}
+function soonRow(){
+  return `<div class="irow soon" aria-disabled="true"><span class="t">${T('Learning Experience Redesign','學習介面改版')}</span><span class="h">${T('I redesigned the screens students use for lessons, practice and revision. I’ll share the case study after launch.','我重新設計了學員上課、練習和複習的介面。完整案例會在上線後公開。')}</span><span class="y">${T('Coming soon','即將上線')}</span></div>`;
+}
+function home(){return ZH()?homeZh():homeEn();}
+function homeEn(){
+  return `<div>
+  <section class="hero hero3"><div class="wrap">
+    <h1 class="split">I design brands and build AI tools.</h1>
+    <div class="hero-sub">
+      <div><p>I’m Kelly Yang, a Brand Growth Designer at WORD UP. I design course identities and sales pages, then run A/B tests to see what helps students decide to enrol. The courses I’ve worked on have generated over NT$90 million in sales.</p>
+      <p>I use AI to explore visual ideas and help write code. I’ve also built 11 AI tools for our marketing, course and video teams.<br><a class="link ai-more" href="#designops">How I use AI in my work <span aria-hidden="true">→</span></a></p></div>
+      <p class="meta here">Taipei, <span id="clock">--:--</span></p>
+    </div>
+  </div></section>
+
+  <section class="sel"><div class="wrap">
+    <div class="sec-head"><h2>Selected work</h2><a class="link" href="#work">All work <span class="arrow">→</span></a></div>
+    <div class="erows">${FEATURED.map(erow).join('')}</div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>Protected case studies</h2><span class="meta">You’ll find the password in my application email.</span></div>
+    <div class="irows">${['brand','experiments','designops','blog'].map(irow).join('')}${soonRow()}</div>
+  </div></section>
+
+  <section class="spirit" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>Design principles</h2></div>
+    <p class="spirit-lede">When I review a sales page, I ask a simple question. Can someone tell whether this course is right for them?</p>
+    <div class="prin">
+      <div class="row"><h3>Start with what feels familiar</h3><p>For exam prep, I looked at the law books candidates use every day. For a fitness course, I took my cues from the lighting in the gym where we shot the photos.</p></div>
+      <div class="row"><h3>Test the design I prefer</h3><p>A layout I liked once lost an A/B test. Now I use session recordings to spot where people leave, change that part of the page and compare the two versions against a metric the team agrees on in advance.</p></div>
+      <div class="row"><h3>Build tools for the people who use them</h3><p>A course coordinator used to need a designer to turn a course outline into a page. I built an AI tool that takes the outline, applies the right subject colours and creates a page the team can edit.</p></div>
+      <div class="row"><h3>Bring a recommendation to the team</h3><p>I used to start with the layout someone requested. Now I look at who the course is for and where potential students drop off. I bring the team a few options, explain the trade-offs and recommend one.</p></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <a class="strip" href="#about">
+      <img class="reveal-img" src="${IMG}kelly.jpg" alt="Portrait of Kelly Yang" loading="lazy">
+      <p>More about how I interview students, run experiments and work with the teams behind each course.</p>
+    </a>
+  </div></section>
+  </div>`;
+}
+
+function homeZh(){
+  return `<div>
+  <section class="hero hero3"><div class="wrap">
+    <h1 class="split" data-seg="我做|品牌|設計，||也開發| AI |工具">我做品牌設計，<br class="hbr">也開發 AI 工具</h1>
+    <div class="hero-sub">
+      <div><p>我是楊芷瑄（Kelly），在 WORD UP 擔任 Brand Growth Designer。我負責線上課程的品牌與銷售頁設計，也用 <span style="white-space:nowrap">A/B</span> 測試了解哪些資訊會影響學員報名。我參與設計的課程累計營收超過新台幣 9,000 萬元。</p>
+      <p>我用 AI 生成提案圖、協助寫網頁，也為行銷、課程和影音團隊開發了 11 個 AI 工具。<br><a class="link ai-more" href="#designops">看我怎麼用 AI 做專案 <span aria-hidden="true">→</span></a></p></div>
+      <p class="meta here">台北 <span id="clock">--:--</span></p>
+    </div>
+  </div></section>
+
+  <section class="sel"><div class="wrap">
+    <div class="sec-head"><h2>精選作品</h2><a class="link" href="#work">全部作品 <span class="arrow">→</span></a></div>
+    <div class="erows">${FEATURED.map(erow).join('')}</div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>完整案例</h2><span class="meta">密碼附在求職信中</span></div>
+    <div class="irows">${['brand','experiments','designops','blog'].map(irow).join('')}${soonRow()}</div>
+  </div></section>
+
+  <section class="spirit" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>設計原則</h2></div>
+    <p class="spirit-lede">每次檢查銷售頁，我都會問自己，看完這一頁，學員能不能判斷這堂課適不適合自己？</p>
+    <div class="prin">
+      <div class="row"><h3>從學員熟悉的事物找靈感</h3><p>做公職課程時，我翻了考生常讀的法律用書。設計健身課時，我到現場看過燈光，才決定把原本的米白底換成深灰色。</p></div>
+      <div class="row"><h3>喜歡的版本，也要拿去測試</h3><p>有一次，我最看好的版面在 A/B 測試裡輸了。現在我會先看操作錄影，找出訪客在哪裡離開，再針對那一段做改版。測試前，團隊會先講好用哪個指標判斷成效。</p></div>
+      <div class="row"><h3>從同事每天遇到的問題開始</h3><p>以前課程同事拿到課綱，得等設計師排好銷售頁。我把公職課的配色和版型寫進 AI 工具。現在同事輸入科目和課綱，就能自己做出第一版。</p></div>
+      <div class="row"><h3>提案時，說清楚我會怎麼選</h3><p>以前收到需求，我會直接開始排版。現在我會先確認這堂課想吸引誰、訪客又在哪裡離開。跟團隊討論時，我會把幾個做法的利弊攤開來談，也說明我最建議哪一個。</p></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <a class="strip" href="#about">
+      <img class="reveal-img" src="${IMG}kelly.jpg" alt="楊芷瑄的照片" loading="lazy">
+      <p>想多了解我的工作方式？這裡有我訪談學員、規劃測試，以及和其他團隊合作的經驗。</p>
+    </a>
+  </div></section>
+  </div>`;
+}
+
+function wk(id){
+  const c=CASES[id], m=META[id];
+  return `<a class="wk" href="#${id}" data-vt="${id}" aria-label="${ttl(id)}: ${headOf(id)}">
+    <div class="wk-img">${thumbOf(id)}</div>
+    <div class="wk-t"><h3>${ttl(id)}${c.locked?` <span aria-label="${T('Password protected','需要密碼')}">🔒</span>`:''}</h3><span class="yr">${m.year}</span><span class="hd">${headOf(id)}</span><span class="wgo">${c.locked?T('Read summary','查看摘要'):T('View case study','查看案例')} <span class="arrow" aria-hidden="true">→</span></span></div>
+  </a>`;
+}
+function workPage(){
+  return `<div>
+  <div class="wrap page-head"><h1>${T('Work','作品')}</h1><p>${T('Explore 13 projects from 2022 to 2026. You can filter by category or switch to list view.','這裡收錄了我從 2022 到 2026 年的 13 件作品。你可以依類型篩選，也可以切換成列表。')}</p></div>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter projects">${FILTERS.map(f=>`<button class="pill fb" type="button" data-f="${f}" aria-pressed="${f===workFilter}">${f==='All'?T('All','全部'):tagZh(f)}</button>`).join('')}</div>
+      <div class="view" role="group" aria-label="Layout"><button type="button" data-v="grid" aria-pressed="${workView==='grid'}">${T('Grid','網格')}</button><button type="button" data-v="list" aria-pressed="${workView==='list'}">${T('List','列表')}</button></div>
+    </div>
+    <div id="workItems"></div>
+  </div>
+  <section></section></div>`;
+}
+function renderWork(){
+  const ids=ORDER.filter(id=>workFilter==='All'||META[id].tags.includes(workFilter));
+  const box=document.getElementById('workItems'); if(!box) return;
+  if(!ids.length){box.innerHTML=`<p class="empty">${T('Nothing here yet.','這個分類還沒有作品。')}</p>`;return;}
+  box.innerHTML = workView==='grid'
+    ? `<div class="wks">${ids.map(wk).join('')}</div>`
+    : `<div class="list">${ids.map(id=>{const c=CASES[id],m=META[id];return `<a class="lrow" href="#${id}" data-peek="${id}"><span class="yr">${m.year}</span><span class="tn">${thumbOf(id)}</span><span><h3>${ttl(id)}${c.locked?' 🔒':''}</h3></span><span class="o">${headOf(id)}</span><span class="r">${ZH()?ZH_RESULT[id]||m.result:m.result}</span></a>`}).join('')}</div>`;
+}
+function bindWork(){
+  document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{workFilter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderWork();}));
+  document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{workView=b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderWork();}));
+  renderWork();
+}
+
+function aboutPage(){
+  if(ZH()) return aboutPageZh();
+  return `<div>
+  <div class="wrap page-head"><h1>About</h1></div>
+  <div class="wrap">
+    <div class="about-grid">
+      <figure class="photo"><img src="${IMG}kelly.jpg" alt="Portrait of Kelly Yang"></figure>
+      <div class="about-body">
+        <p class="lead">Once a page goes live, what I care about most is where students still get stuck.</p>
+        <p>Once, the layout I liked best lost an A/B test. Since then, I watch how students use a page before deciding what to change.</p>
+        <p>I’m Chih-Hsuan (Kelly) Yang <span lang="zh-Hant">楊芷瑄</span>, a Brand Growth Designer at WORD UP and KIAO. I lead the design for course launches, from the first visual concept to the sales page, emails and social posts.</p>
+        <p>For the WORD UP × KIAO rebrand, I worked out the direction with my manager and turned each round of feedback into clear changes. Afterwards I turned the rules into three resources for the team: brand guidelines for everyone, a visual system for designers and AI, and a Brand Center for finding assets.</p>
+        <p>Launch isn’t the finish line. I watch session recordings and run A/B tests to check that students understand the page and want to enrol. When marketing or video colleagues need new materials, they can use the AI tools I built to make them on brand.</p>
+        <p lang="zh-Hant" class="zh">我是楊芷瑄，在聰明學習（WORD UP／KIAO）負責線上課程的品牌和銷售頁設計。我也開發了 11 個 AI 工具，供行銷、課程和影音團隊使用。歡迎用中文或英文聯絡我。</p>
+        <div class="facts2" style="grid-template-columns:1fr">
+          <div><h4>Experience</h4><ul><li><strong style="font-weight:500">Brand Growth Designer</strong> · WORD UP / KIAO · 2024–</li><li style="color:var(--ink-2)">Brand systems, sales pages, campaigns and A/B testing across English, exam-prep and lifestyle courses</li><li style="margin-top:14px"><strong style="font-weight:500">Visual Design Intern</strong> · 知識衛星 · 2023–2024</li><li style="color:var(--ink-2)">Course visuals, teaching slides, website and social ads</li><li style="margin-top:14px"><strong style="font-weight:500">Visual Designer</strong> · OpenHCI Workshop · 2023</li><li style="color:var(--ink-2)">Brand identity, website and event visuals for the 13th workshop, “UNITY”</li></ul></div>
+        </div>
+        <div class="facts2">
+          <div><h4>Capabilities</h4><ul><li>Brand identity and design systems</li><li>Art direction and set styling</li><li>Sales pages and landing pages</li><li>Conversion design and A/B testing</li><li>User surveys and interviews</li><li>Freelance coordination and shoot planning</li><li>AI image generation and web development</li></ul></div>
+          <div><h4>Tools</h4><ul><li>Figma, Adobe Creative Cloud</li><li>Microsoft Clarity, GA4, BigQuery</li><li>GrowthBook</li><li>HTML, CSS, Claude</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section><div class="wrap">
+    <div class="sec-head"><h2>How I work</h2></div>
+    <div class="prin">
+      <div class="row"><h3>Choosing a visual direction</h3><p>I look at what students already recognise. Law books helped me choose type and colours for exam prep, while a visit to the gym changed the palette for a fitness course.</p></div>
+      <div class="row"><h3>Testing a page change</h3><p>I use scroll maps and recordings to see where people stop reading. Then I test a specific change, such as moving a key benefit higher up the page, and compare add-to-cart rates.</p></div>
+      <div class="row"><h3>Making course pages easier to find</h3><p>On older pages, the course description was part of an image. I rebuilt those pages with HTML headings, selectable text and image descriptions so search engines and screen readers could read them. Before switching over, I tested the new pages against the originals.</p></div>
+      <div class="row"><h3>Building AI tools for three teams</h3><p>I’ve built 11 AI tools for the marketing, course and video teams. For example, course coordinators can enter a subject and course outline to generate slides in the right colours and layout. <a class="link" href="#designops">See how the tools work →</a></p></div>
+    </div>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>How I work with others</h2></div>
+    <div class="prin">
+      <div class="row"><h3>Interviewing students</h3><p>I send surveys after purchase and tailor interview questions to each student. On one course, students were more worried about results than price, so we added scores from before and after the course. Another interview uncovered translation errors in the question bank, which I passed on to the content team.</p></div>
+      <div class="row"><h3>Working with freelance designers and photographers</h3><p>I write the brief, compare quotes and agree on deadlines, revisions and rights to source files before work begins. I collect feedback from everyone involved and send one set of notes. I also wrote our team’s guide to working with freelance designers.</p></div>
+      <div class="row"><h3>Agreeing on components with engineers</h3><p>The engineers and I agreed on spacing and components for the website and blog. We used their existing library and adapted the templates to the way editors, marketers and course teams publish content.</p></div>
+      <div class="row"><h3>Explaining test results</h3><p>At our weekly design sessions, I explain what we tested, what we learned and what I recommend doing next. I also wrote a short guide to A/B testing for colleagues who rarely work with statistics.</p></div>
+    </div>
+  </div></section></div>`;
+}
+
+function contactPage(){
+  if(ZH()) return contactPageZh();
+  return `<div><section class="contact"><div class="wrap">
+    <h1>I’m open to new roles.<br>Let’s talk.</h1>
+    <div class="cta"><a class="fb solid" href="mailto:${EMAIL}">Email me</a><a class="fb" href="kelly-yang-resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a></div>
+    <div class="lines">
+      <div><span class="meta">Email</span><span class="v" id="mail">${EMAIL}</span><button class="copy" data-copy="mail" type="button">Copy address</button></div>
+      <div><span class="meta">LinkedIn</span><a class="v link" href="https://www.linkedin.com/in/chihhsuanyang/" target="_blank" rel="noopener">chihhsuanyang</a></div>
+      <div><span class="meta">Based in</span><span class="v">Taipei · English and Mandarin</span></div>
+      <div><span class="meta">Résumé</span><a class="v link" href="kelly-yang-resume.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+    </div>
+    <div class="toss" id="toss"><p class="toss-say">What I work on</p></div>
+  </div></section></div>`;
+}
+
+function aboutPageZh(){
+  return `<div>
+  <div class="wrap page-head"><h1>關於</h1></div>
+  <div class="wrap">
+    <div class="about-grid">
+      <figure class="photo"><img src="${IMG}kelly.jpg" alt="楊芷瑄的照片"></figure>
+      <div class="about-body">
+        <p class="lead">頁面上線後，我最在意的是：學員看完還卡在哪裡？</p>
+        <p>有一次我最看好的版面在 A/B 測試輸了。從那之後，我會先看學員怎麼用，再決定怎麼改。</p>
+        <p>我是楊芷瑄 Kelly，在 WORD UP 和 KIAO 當 Brand Growth Designer。一堂課從品牌識別、主視覺，到銷售頁、電子報和社群素材，都是我在帶。</p>
+        <p>品牌改版時，我和主管一起討論方向，並把每輪意見整理成清楚的修改。改版後，我把規則整理成三份給團隊用：給所有人看的視覺規範、給設計師和 AI 看的 Visual System，還有隨時能找素材的 Brand Center。</p>
+        <p>頁面上線不代表做完。我會看學員的操作錄影、跑 A/B 測試，確認他們真的看懂、願意報名。行銷和影音同事要做素材時，也能直接用我開發的 AI 工具，照品牌規則產出。</p>
+        <div class="facts2" style="grid-template-columns:1fr">
+          <div><h4>經歷</h4><ul><li><strong style="font-weight:500">Brand Growth Designer</strong>｜WORD UP／KIAO｜2024–</li><li style="color:var(--ink-2)">負責英文、考試和生活類課程的品牌系統、銷售頁、活動與 A/B 測試</li><li style="margin-top:14px"><strong style="font-weight:500">視覺設計實習生</strong>｜知識衛星｜2023–2024</li><li style="color:var(--ink-2)">課程視覺、教學簡報、官網與社群廣告素材</li><li style="margin-top:14px"><strong style="font-weight:500">視覺設計師</strong>｜OpenHCI 人機互動工作坊｜2023</li><li style="color:var(--ink-2)">第 13 屆工作坊「UNITY」品牌識別、網站與活動視覺</li></ul></div>
+        </div>
+        <div class="facts2">
+          <div><h4>能力</h4><ul><li>品牌識別與設計系統</li><li>美術指導與場景佈置</li><li>銷售頁與活動頁</li><li>轉換設計與 A/B 測試</li><li>使用者問卷與訪談</li><li>外包協作與拍攝規劃</li><li>AI 生圖與網頁製作</li></ul></div>
+          <div><h4>工具</h4><ul><li>Figma、Adobe Creative Cloud</li><li>Microsoft Clarity、GA4、BigQuery</li><li>GrowthBook</li><li>HTML、CSS、Claude</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section><div class="wrap">
+    <div class="sec-head"><h2>我怎麼做設計</h2></div>
+    <div class="prin">
+      <div class="row"><h3>決定視覺方向</h3><p>我會看學員平常接觸哪些東西。公職課的字體和配色參考了法律用書，健身課則是看過拍攝場地的燈光後，才定下整頁的色調。</p></div>
+      <div class="row"><h3>驗證版面調整的效果</h3><p>我會對照捲動熱圖和操作錄影，找出訪客在哪一段離開，再試著調整內容順序，看看新版的加入購物車率有沒有改善。</p></div>
+      <div class="row"><h3>讓課程內容更容易被搜尋</h3><p>舊版銷售頁把課程介紹做成圖片。我改用 HTML 標題和文字，並為圖片補上替代文字，方便搜尋引擎和螢幕閱讀器讀取。正式換版前，我會先和舊版做 A/B 測試。</p></div>
+      <div class="row"><h3>為三個團隊開發 AI 工具</h3><p>我為行銷、課程和影音團隊做了 11 個 AI 工具。以公職課為例，課程同事輸入科目和課綱，就能產生套用正確配色和版型的簡報。<a class="link" href="#designops">看看實際做法 →</a></p></div>
+    </div>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>我怎麼和團隊合作</h2></div>
+    <div class="prin">
+      <div class="row"><h3>訪談已報名的學員</h3><p>除了購課後問卷，我也會依照每位學員的回答準備訪談題目。有一堂課，學員最擔心的是學完有沒有效，價格反倒其次。下一版銷售頁就補上了學員上課前後的成績。另一次訪談中，學員提到題庫翻譯有誤，我也轉交內容團隊處理。</p></div>
+      <div class="row"><h3>和外部設計師、攝影師合作</h3><p>我會整理需求、比較報價，事先確認交期、修改次數和原始檔的使用權。收到初稿後，我會彙整各方意見再一起回覆。團隊和外部設計師合作的指南也是我寫的。</p></div>
+      <div class="row"><h3>和工程師一起訂元件規格</h3><p>我和工程師沿用團隊現有的元件庫，統一官網與部落格的間距和元件規格，再依編輯、行銷和課程團隊的發文流程調整範本。</p></div>
+      <div class="row"><h3>讓不同背景的同事看懂測試結果</h3><p>每週的設計分享，我會說明這次測了什麼、結果能告訴我們什麼，以及我建議下一步怎麼做。我也為不常接觸統計的同事寫了一份 A/B 測試入門指南。</p></div>
+    </div>
+  </div></section></div>`;
+}
+function contactPageZh(){
+  return `<div><section class="contact"><div class="wrap">
+    <h1>正在找新工作，<br>歡迎來信聊聊。</h1>
+    <div class="cta"><a class="fb solid" href="mailto:${EMAIL}">寄信給我</a><a class="fb" href="kelly-yang-resume-zh.pdf" target="_blank" rel="noopener">履歷 <span aria-hidden="true">↗</span></a></div>
+    <div class="lines">
+      <div><span class="meta">Email</span><span class="v" id="mail">${EMAIL}</span><button class="copy" data-copy="mail" type="button">複製信箱地址</button></div>
+      <div><span class="meta">LinkedIn</span><a class="v link" href="https://www.linkedin.com/in/chihhsuanyang/" target="_blank" rel="noopener">chihhsuanyang</a></div>
+      <div><span class="meta">所在地</span><span class="v">台北｜英文、中文</span></div>
+      <div><span class="meta">履歷</span><a class="v link" href="kelly-yang-resume-zh.pdf" target="_blank" rel="noopener">下載 PDF</a></div>
+    </div>
+    <div class="toss" id="toss"><p class="toss-say">我的專長</p></div>
+  </div></section></div>`;
+}
+
+function slug(s){return 'ch-'+s.toLowerCase().replace(/[^a-z0-9]+/g,'-')}
+function aiExamples(){
+ const zh=ZH();
+ const rows = zh ? [
+  ['提案生圖','先用圖討論，再決定怎麼拍','<p><b>任務</b>新課程要拍主視覺，但「專業感」每個人想像的畫面都不一樣。</p><p><b>我的決定</b>拍攝前先用 AI 生成幾版構圖，讓團隊直接比較人物位置、光線和標題留白，而不是看文字描述各自想像。</p><p><b>交付</b>一組可以並排比較的提案圖，讓團隊在拍攝前先選定方向。</p>'+'<figure class="fig"><img src="'+IMG+'ai-hq-scenes.jpg" alt="好奇先生單字課的四張學習情境圖" loading="lazy"><figcaption>好奇先生單字課的情境圖：拆字根、通勤時背、沙發上用 App、國高中都適用。</figcaption></figure>'+'<figure class="fig"><img src="'+IMG+'ai-gemini-props.jpg" alt="四張用 Gemini 生成的老師形象提案" loading="lazy"><figcaption>用 Gemini 做的老師形象提案：拍攝前先對齊服裝、場景和光線。</figcaption></figure>'],
+  ['網頁製作','把設計做成真的能操作的頁面','<p><b>任務</b>公職課有單科和套組兩種銷售頁，要能一直複製到新科目。</p><p><b>我的決定</b>用 AI 協助寫 HTML 和 CSS，再親自在手機上檢查文字換行、圖片裁切和分頁互動。單科和套組共用同一套設計規則，只換科目內容。</p><p><b>交付</b>可以直接貼進商城後台的銷售頁範本。</p>'+'<figure class="fig"><img src="'+IMG+'gov-ai-pages.jpg" alt="公職課的套組頁和單科頁，共用同一套設計規則"><figcaption>左：公職套組頁。中、右：單科頁。兩種頁面共用同一套設計規則。</figcaption></figure>','gov','看公職課的銷售頁'],
+  ['團隊工具','讓同事自己做出下一份素材','<p><b>任務</b>行銷、課程和影音團隊每天都要做素材，以前都要等設計。</p><p><b>我的決定</b>把配色、版型和圖片規格寫進工具。以公職課為例，課程同事輸入科目和課綱，工具就套用該科目的顏色和簡報版型。</p><p><b>交付</b>11 個 AI 工具，涵蓋社群圖、影片字卡和簡報。部落格的封面和內文配圖規格也整理成工具，部落格目前設計已確認、待開發。</p>','blog','看部落格改版']
+ ] : [
+  ['Image generation','Agree on the picture before the shoot','<p><b>Task</b>A new course needed a key visual, and “professional” meant something different to everyone.</p><p><b>My call</b>Before the shoot, I generated a few compositions with AI so the team could compare where the teacher sits, the lighting and the space for the headline, instead of picturing it from a written brief.</p><p><b>Delivered</b>A set of side-by-side proposal images, so the team could pick a direction before the shoot.</p>'+'<figure class="fig"><img src="'+IMG+'ai-hq-scenes.jpg" alt="Four study scenes for the Mr. Curious vocabulary course" loading="lazy"><figcaption>Scenes for the Mr. Curious vocabulary course: word roots, studying on the go, the app on the couch, for both junior and senior high.</figcaption></figure>'+'<figure class="fig"><img src="'+IMG+'ai-gemini-props.jpg" alt="Four Gemini-generated teacher portrait proposals" loading="lazy"><figcaption>Teacher portrait proposals made with Gemini, to agree on outfit, setting and light before the shoot.</figcaption></figure>'],
+  ['Web development','Turn the design into a page people can use','<p><b>Task</b>The civil service courses need two kinds of sales page, individual courses and bundles, that keep scaling to new subjects.</p><p><b>My call</b>I used AI to help write the HTML and CSS, then checked line breaks, image crops and tab interactions on a phone myself. Both page types share one set of design rules; only the subject content changes.</p><p><b>Delivered</b>Sales page templates ready to paste into the storefront.</p>'+'<figure class="fig"><img src="'+IMG+'gov-ai-pages.jpg" alt="A civil service bundle page and single-course pages sharing one set of design rules"><figcaption>Left: a civil service bundle page. Middle and right: a single-course page. Both share one set of design rules.</figcaption></figure>','gov','See the civil service course pages'],
+  ['Team tools','Let colleagues make the next piece themselves','<p><b>Task</b>Marketing, course and video teams make materials every day, and all of it used to wait for a designer.</p><p><b>My call</b>I built the colour, layout and image rules into tools. For the civil service courses, a course coordinator enters the subject and course outline, and the tool applies that subject’s colour and slide layout.</p><p><b>Delivered</b>11 AI tools covering social posts, video captions and slides. I also turned the blog’s cover and inline image specs into a tool; the blog design is approved and waiting for development.</p>','blog','Explore the blog redesign']
+ ];
+ return '<div class="ai-intro">'+rows.map(([label,h,body,id,link])=>block(label,h,body+(id?'<div><a class="link" href="#'+id+'">'+link+' →</a></div>':''))).join('')+'</div>';
+}
+
+function caseView(id){
+  const c=cz(id), m=META[id];
+  const i=ORDER.indexOf(id), nid=ORDER[(i+1)%ORDER.length];
+  const open=!c.locked||(UNLOCKED&&UNLOCKED[id]);
+  const body=c.locked?(open?(ZH()&&UNLOCKED[id+'_zh']||UNLOCKED[id]):lockBox(id)):c.body();
+  const OUT=ZH()?ZH_OUTCOMES:OUTCOMES;
+  const cover=c.locked?'':(id==='gov'?`<figure class="cover"><img src="${IMG}camp-hero.jpg" alt="${T('The teaching team for the civil service exam courses','公職課程主視覺：授課老師群像')}" style="view-transition-name:vt-${id}"></figure>`:`<figure class="cover"><img src="${IMG}${c.cover}" alt="${T(c.title+' cover image',ttl(id)+'封面')}" style="view-transition-name:vt-${id}"></figure>`);
+  return `<article>
+    <div class="wrap cs-hero">
+      <nav class="crumb" aria-label="${T('Breadcrumb','導覽路徑')}"><a href="#work">${T('Work','作品')}</a><span>/</span><span>${ttl(id)}</span></nav>
+      <div class="meta kicker">${c.kicker}${c.locked?T(' · Password required for full case study',' · 完整案例需密碼'):''}</div>
+      <h1 class="split">${c.h1}</h1>
+      <p class="sum">${c.sum}</p>
+      <div class="facts-row">${c.facts.filter(f=>f[0]!=='Outcome').map(f=>`<div><span class="meta">${f[0]}</span><span class="v">${f[1]}</span></div>`).join('')}</div>
+      ${OUT[id]?`<div class="outcomes" aria-label="${T('Outcomes','成果')}">${OUT[id].map(o=>`<div><b>${o[0]}</b><span>${o[1]}</span></div>`).join('')}</div>`:''}
+    </div>
+    <div class="wrap">${cover}
+      <div class="cs-layout">
+        <aside class="rail" id="rail" aria-label="${T('Sections','段落')}"></aside>
+        <div class="cs-main" id="csmain">${id==="designops"?aiExamples():""}${body}</div>
+      </div>
+      <div class="endnav">
+        <a href="#${nid}"><div class="thumb">${thumbOf(nid)}</div><span class="meta">${T('Next','下一個')}</span><h3>${ttl(nid)} <span class="arrow">→</span></h3></a>
+        <a class="mag fb solid" href="#${nid}" aria-label="${T('Next case','下一個案例')}: ${ttl(nid)}"><span class="mag-t">${T('Next case','下一個案例')}</span></a>
+      </div>
+    </div>
+  </article>`;
+}
+function lockBox(id){
+  if(ZH()) return `<form class="lockbox" id="lockform" autocomplete="off">
+    <h2>輸入密碼查看完整案例</h2>
+    <p>案例包含公司內部資料，密碼附在我的求職信中。</p>
+    <div class="row"><input id="pw" type="password" placeholder="密碼" aria-label="密碼" required><button class="unlock fb solid" type="submit">解鎖</button></div>
+    <p class="err" id="pwerr" hidden>密碼有誤，請再試一次。</p>
+    <p class="req">沒有密碼？寄信到 <strong style="color:var(--ink);font-weight:500" id="reqmail">${EMAIL}</strong> <button class="copy" type="button" data-copy="reqmail">複製</button></p>
+  </form>`;
+  return `<form class="lockbox" id="lockform" autocomplete="off">
+    <h2>Enter the password to read the full case study</h2>
+    <p>This case study includes internal data. You’ll find the password in my application email.</p>
+    <div class="row"><input id="pw" type="password" placeholder="Password" aria-label="Password" required><button class="unlock fb solid" type="submit">Unlock</button></div>
+    <p class="err" id="pwerr" hidden>Incorrect password. Please try again.</p>
+    <p class="req">No password? Email <strong style="color:var(--ink);font-weight:500" id="reqmail">${EMAIL}</strong> <button class="copy" type="button" data-copy="reqmail">Copy</button></p>
+  </form>`;
+}
+function buildRail(){
+  const rail=document.getElementById('rail'), main=document.getElementById('csmain');
+  if(!rail||!main) return;
+  const blocks=[...main.querySelectorAll('.block')];
+  if(blocks.length<2){rail.innerHTML='';return;}
+  blocks.forEach((b,i)=>{const l=b.querySelector('.lab');if(l)b.id='sec-'+(i+1);});
+  rail.innerHTML=`<span class="meta">${T('On this page','本頁內容')}</span>${blocks.map(b=>`<a href="javascript:void 0" data-to="${b.id}">${b.querySelector('.lab').textContent}</a>`).join('')}<a class="all" href="#work">${T('← All work','← 全部作品')}</a>`;
+  rail.querySelectorAll('[data-to]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}));
+  const links=[...rail.querySelectorAll('[data-to]')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.dataset.to===e.target.id));}});},{rootMargin:'-30% 0px -60% 0px'});
+  blocks.forEach(b=>io.observe(b));
+}
+function bindLightbox(){
+  document.querySelectorAll('.cs-main .fig img, .cs-main figure img').forEach(img=>{
+    if(img.closest('.hl')) return;
+    img.addEventListener('click',()=>{
+      const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label',T('Image preview','圖片預覽'));
+      lb.innerHTML=`<img src="${img.src}" alt="${img.alt||''}"><button type="button">${T('Close','關閉')}</button>`;
+      const close=()=>{lb.remove();document.removeEventListener('keydown',esc)};
+      const esc=e=>{if(e.key==='Escape')close()};
+      lb.addEventListener('click',close);document.addEventListener('keydown',esc);document.body.appendChild(lb);
+    });
+  });
+}
+function bindCopy(){
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>{
+    e.preventDefault();const el=document.getElementById(b.dataset.copy),t=el.textContent,orig=b.textContent;
+    const done=()=>{b.textContent=T('Copied','已複製');setTimeout(()=>b.textContent=orig,1600)};
+    try{navigator.clipboard.writeText(t).then(done,()=>sel(el));}catch(x){sel(el)}
+  }));
+}
+function sel(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+function bindLock(){
+  const f=document.getElementById('lockform'); if(!f) return;
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const pw=document.getElementById('pw').value, err=document.getElementById('pwerr'), btn=f.querySelector('button[type=submit]');
+    err.hidden=true;btn.disabled=true;btn.textContent=T('Unlocking…','解鎖中…');
+    try{await unlock(pw);current=null;route();}
+    catch(x){err.textContent=x.message==='load'?T('The protected content didn’t load. Refresh and try again.','內容沒有載入成功，請重新整理再試一次。'):T('Incorrect password. Please try again.','密碼有誤，請再試一次。');err.hidden=false;btn.disabled=false;btn.textContent=T('Unlock','解鎖');}
+  });
+}
+
+// rising-fill buttons: fill rises on enter, keeps going up on leave
+if(matchMedia('(hover:hover)').matches){
+  document.addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('.fb');if(!b||b.contains(e.relatedTarget))return;b.classList.remove('out','reset');b.classList.add('on')});
+  document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.closest('.fb');if(!b||b.contains(e.relatedTarget))return;b.classList.remove('on');b.classList.add('out');clearTimeout(b._t);b._t=setTimeout(()=>{if(b.classList.contains('on'))return;b.classList.add('reset');b.classList.remove('out');void b.offsetWidth;b.classList.remove('reset')},560)});
+}
+// cursor preview: image card for list rows, "View" ball over images
+const HOVER=matchMedia('(hover:hover)').matches;
+function peekSrc(id){const c=CASES[id],m=META[id];if(c.locked)return IMG+'lock-'+id+'.jpg';if(id==='gov')return IMG+'camp-hero.jpg';return IMG+(m.cover||c.cover);}
+const PK=(()=>{
+  if(!HOVER) return {hide(){}};
+  const card=document.createElement('div');card.className='pk pk-card';card.innerHTML='<div class="in"><img alt=""></div>';
+  const ball=document.createElement('div');ball.className='pk pk-ball';ball.innerHTML='<div class="in">View</div>';
+  document.body.append(card,ball);
+  const img=card.querySelector('img');
+  let mx=0,my=0,cx=0,cy=0,bx=0,by=0,raf=0,cur='';
+  const loop=()=>{cx+=(mx-cx)*.14;cy+=(my-cy)*.14;bx+=(mx-bx)*.32;by+=(my-by)*.32;
+    card.style.transform=`translate3d(${cx}px,${cy}px,0)`;ball.style.transform=`translate3d(${bx}px,${by}px,0)`;
+    raf=(Math.abs(mx-cx)+Math.abs(my-cy)>.3)?requestAnimationFrame(loop):0;};
+  function update(t){
+    const row=t&&t.closest&&t.closest('[data-peek]');
+    const pic=t&&t.closest&&t.closest('.eimg,.card .thumb');
+    if(row){const id=row.dataset.peek;if(id!==cur){cur=id;img.src=peekSrc(id);}}
+    if(row||pic) ball.firstChild.textContent=T('View','查看');
+    card.classList.toggle('show',!!row);ball.classList.toggle('show',!!(row||pic));
+    document.body.classList.toggle('pk-on',!!(row||pic));
+  }
+  document.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
+    const first=!document.body.classList.contains('pk-on');
+    mx=e.clientX;my=e.clientY;update(e.target);
+    if(first){cx=bx=mx;cy=by=my;}
+    if(!raf)raf=requestAnimationFrame(loop);
+  },{passive:true});
+  document.addEventListener('pointerleave',()=>update(null));
+  window.addEventListener('scroll',()=>{const t=document.elementFromPoint(mx,my);update(t);},{passive:true});
+  return {hide(){update(null)}};
+})();
+
+// page curtain: covers, swaps the page, lifts away
+const curtain=document.createElement('div');curtain.className='curtain';curtain.setAttribute('aria-hidden','true');curtain.innerHTML='<span class="lab"></span>';
+document.body.append(curtain);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let busy=false;
+async function withCurtain(label,fn){
+  if(busy){fn();return;} busy=true;
+  curtain.querySelector('.lab').textContent=label;
+  curtain.classList.remove('out');void curtain.offsetWidth;curtain.classList.add('in');
+  await wait(650);
+  fn();
+  await wait(200);
+  curtain.classList.add('out');curtain.classList.remove('in');
+  await wait(780);
+  curtain.classList.remove('out');busy=false;
+}
+// shared-element flight: the clicked thumbnail flies into the case cover
+let flyFrom=null;
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="#"]');flyFrom=null;
+  if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+  const id=a.getAttribute('href').slice(1), c=CASES[id];
+  if(!c||c.locked)return;
+  const img=a.querySelector('.eimg img,.wk-img img,.thumb img');
+  if(!img)return;
+  const r=img.parentElement.getBoundingClientRect();
+  if(r.bottom<0||r.top>innerHeight)return;
+  flyFrom={id,src:img.currentSrc||img.src,r};
+},true);
+const EASE_FLY='cubic-bezier(.65,0,.15,1)';
+async function flyTo(h,page){
+  busy=true;
+  const from=flyFrom;flyFrom=null;
+  const f=document.createElement('div');f.className='fly';f.setAttribute('aria-hidden','true');
+  f.style.cssText=`left:${from.r.left}px;top:${from.r.top}px;width:${from.r.width}px;height:${from.r.height}px`;
+  f.innerHTML=`<img src="${from.src}" alt="">`;
+  document.body.appendChild(f);
+  const out=app.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease',fill:'forwards'});
+  await out.finished;
+  render(h,page);
+  const cov=app.querySelector('.cover img');
+  if(!cov){out.cancel();f.remove();busy=false;return;}
+  cov.style.visibility='hidden';
+  if(cov.src!==from.src){const b=new Image();b.src=cov.src;b.alt='';b.className='b';f.appendChild(b);b.animate([{opacity:0},{opacity:1}],{duration:500,delay:250,fill:'forwards'});}
+  // keep the landing spot on screen: if the cover sits low, bring the page up so the bottom quarter shows it
+  const top0=cov.getBoundingClientRect().top, lim=innerHeight*.74;
+  if(top0>lim){const y=Math.round(top0-lim);if(window.__lenis)window.__lenis.scrollTo(y,{immediate:true,force:true});window.scrollTo(0,y);}
+  const t=cov.getBoundingClientRect(), d=900;
+  const fl=f.animate([{left:from.r.left+'px',top:from.r.top+'px',width:from.r.width+'px',height:from.r.height+'px'},{left:t.left+'px',top:t.top+'px',width:t.width+'px',height:t.height+'px'}],{duration:d,easing:EASE_FLY,fill:'forwards'});
+  out.cancel();
+  app.animate([{opacity:0,transform:'translate3d(0,16px,0)'},{opacity:1,transform:'none'}],{duration:600,delay:d*.45,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+  await fl.finished;
+  cov.style.visibility='';
+  f.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'}).onfinish=()=>f.remove();
+  busy=false;
+}
+// magnetic round button: pulled toward the cursor when it comes near
+if(HOVER&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let magEl=null;
+  document.addEventListener('pointermove',e=>{
+    const m=document.querySelector('.mag'); if(!m){magEl=null;return;}
+    const r=m.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, dx=e.clientX-cx, dy=e.clientY-cy;
+    const near=Math.hypot(dx,dy)<r.width*0.95;
+    const t=m.querySelector('.mag-t');
+    if(near){magEl=m;m.classList.add('pull');m.style.transform=`translate3d(${dx*.35}px,${dy*.35}px,0)`;t.style.transform=`translate3d(${dx*.18}px,${dy*.18}px,0)`;}
+    else if(magEl===m){magEl=null;m.classList.remove('pull');m.style.transform='';t.style.transform='';}
+  },{passive:true});
+}
+const app=document.getElementById('app'), bar=document.getElementById('progress');
+const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let current=null;
+function render(h,page){
+  if(page==='case'){app.innerHTML=caseView(h);buildRail();bindLightbox();bindLock();bindCopy();document.title=ttl(h)+T(' · Kelly Yang','｜楊芷瑄 Kelly Yang');}
+  else if(page==='work'){app.innerHTML=workPage();bindWork();document.title=T('Work · Kelly Yang','作品｜楊芷瑄 Kelly Yang');}
+  else if(page==='about'){app.innerHTML=aboutPage();document.title=T('About · Kelly Yang','關於｜楊芷瑄 Kelly Yang');}
+  else if(page==='contact'){app.innerHTML=contactPage();bindCopy();document.title=T('Contact · Kelly Yang','聯絡｜楊芷瑄 Kelly Yang');}
+  else{app.innerHTML=home();document.title=T('Kelly Yang Portfolio','楊芷瑄 Kelly Yang｜作品集');}
+  if(window.__lenis)window.__lenis.scrollTo(0,{immediate:true,force:true});
+  window.scrollTo(0,0);
+  afterRender();
+}
+function route(){
+  let h=(location.hash||'').slice(1)||'home';
+  if(h==='zh'||h==='en'){if(LANG!==h)setLang(h);h='home';}
+  const page=CASES[h]?'case':(['work','about','contact'].includes(h)?h:'home');
+  const key=h+'|'+LANG;
+  if(current!==key){
+    const first=current===null; current=key;
+    // shared-element morph: the clicked thumbnail becomes the case cover
+    PK.hide();
+    const label=page==='case'?ttl(h):({work:T('Work','作品'),about:T('About','關於'),contact:T('Contact','聯絡')}[page]||T('Home','首頁'));
+    if(!first&&!CALM&&page==='case'&&flyFrom&&flyFrom.id===h&&!busy) flyTo(h,page);
+    else if(!first&&!CALM) withCurtain(label,()=>render(h,page));
+    else render(h,page);
+  }
+  document.querySelectorAll('[data-nav]').forEach(a=>a.setAttribute('aria-current',(a.dataset.nav===page||(page==='case'&&a.dataset.nav==='work'))?'page':'false'));
+  bar.hidden=page!=='case';
+}
+
+/* ---- motion kit: heading word reveal, image reveal, Taipei clock ---- */
+function splitHeading(el){
+  if(el.dataset.split) return; el.dataset.split='1';
+  const text=el.textContent.trim(); el.setAttribute('aria-label',text);
+  if(el.dataset.seg){let i=0;el.innerHTML=el.dataset.seg.split('|').map(w=>w?`<span class="w${/AI|工具/.test(w)?' acc':''}" aria-hidden="true"><span style="--i:${i++}">${w}</span></span>`:'<br class="hbr">').join('');return;}
+  const dot=!!el.closest('.hero3');
+  /* CJK: split into words (Intl.Segmenter, per-character fallback) so long Chinese runs wrap between words; punctuation sticks to the word before; Latin words and numbers stay whole */
+  const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('zh-Hant',{granularity:'word'}):null;
+  const cjk=w=>seg?[...seg.segment(w)].map(x=>x.segment).reduce((a,x)=>{if(a.length&&(/^[，。、！？：；」）]+$/.test(x)||/^[\u3400-\u9fff]$/.test(x)&&/[\u3400-\u9fff]$/.test(a[a.length-1])))a[a.length-1]+=x;else a.push(x);return a;},[]):(w.match(/[\u3400-\u9fff][，。、！？：；」）]*|[^\u3400-\u9fff]+/g)||[w]);
+  let toks=text.split(/\s+/).flatMap((w,k)=>{const t=/[\u3400-\u9fff]/.test(w)?cjk(w):[w];return k?[' ',...t]:t;});
+  const L=toks.length;
+  if(L>2&&toks[L-2]!==' '&&/^[\u3400-\u9fff]$/.test(toks[L-1].replace(/[，。、！？：；」）]/g,'')))toks.splice(L-2,2,toks[L-2]+toks[L-1]);
+  let i=0;
+  el.innerHTML=toks.map(w=>w===' '?' ':`<span class="w${el.closest('.hero3')&&/^(AI|tools\.?)$/.test(w)?' acc':''}" aria-hidden="true"><span style="--i:${Math.min(i++,30)}">${dot?w.replace(/\.$/,'<i class="dot">.</i>'):w}</span></span>`).join('');
+}
+let revealIO=null;
+// keep the last two words together so no line ends with a lone word
+function noOrphans(root){
+  root.querySelectorAll('h1:not(.split),h2,h3,p,figcaption,li span,.sum,.irow .h').forEach(el=>{
+    const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let last=null,n;
+    while(n=tw.nextNode()){if(n.textContent.trim())last=n;}
+    if(!last)return;
+    if(ZH()){const m=last.textContent.match(/([\u4e00-\u9fff])([\u4e00-\u9fff][，。、！？：；）」]*\s*)$/);if(m)last.textContent=last.textContent.slice(0,m.index)+m[1]+'\u2060'+m[2];return;}
+    const t=last.textContent.replace(/\s+$/,''), i=t.lastIndexOf(' ');
+    if(i<1)return;
+    const tail=t.slice(i+1), prev=t.slice(0,i).split(' ').pop();
+    if(tail.length>14||prev.length>14)return;
+    last.textContent=t.slice(0,i)+'\u00a0'+tail+last.textContent.slice(t.length);
+  });
+}
+function afterRender(){
+  noOrphans(app);
+  if(!CALM){
+    document.querySelectorAll('h1.split').forEach(splitHeading);
+  }
+  TOSS.mount(); BLUR.mount();
+  tick();
+}
+function tick(){
+  const el=document.getElementById('clock'); if(!el) return;
+  el.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Taipei'}).format(new Date());
+}
+setInterval(tick,20000);
+function onScroll(){
+  if(bar.hidden) return;
+  const d=document.documentElement, max=d.scrollHeight-innerHeight;
+  bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';
+}
+
+/* ---- motion pass 2026-12-02: D blue wipe, A headline weight, C scroll marquee, F toss ---- */
+let wipeIO=null;
+function armWipes(root){
+  return; /* 2026-12-18: card image wipe removed */
+  if(!wipeIO) wipeIO=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return; const el=e.target; wipeIO.unobserve(el);
+    requestAnimationFrame(()=>{el.classList.add('in');setTimeout(()=>el.classList.remove('armed','in'),2100);});
+  }),{rootMargin:'0px 0px -4% 0px'});
+  root.querySelectorAll('.wipe:not(.armed)').forEach(el=>{el.classList.add('armed');wipeIO.observe(el);});
+}
+/* 2026-12-07: per-letter weight/colour motion on the hero headline removed (felt jumpy and lagged on phones) */
+const MQ=(()=>{
+  let r1,r2,o1=0,o2=0,w1=1,w2=1,vel=0,lastY=scrollY,skew=0,raf=0,vis=false,io=null;
+  addEventListener('scroll',()=>{vel+=scrollY-lastY;lastY=scrollY;},{passive:true});
+  function loop(){
+    raf=0; if(!r1||!r1.isConnected||!vis) return;
+    vel*=.9; const v=Math.max(-60,Math.min(60,vel));
+    skew+=(Math.max(-12,Math.min(12,v*.22))-skew)*.12;
+    const step=.55+Math.abs(v)*.3;
+    o1-=step; o2+=step; if(-o1>=w1)o1+=w1; if(o2>=0)o2-=w2;
+    r1.style.transform=`translate3d(${o1}px,0,0) skewX(${(-skew).toFixed(2)}deg)`;
+    r2.style.transform=`translate3d(${o2}px,0,0) skewX(${(-skew).toFixed(2)}deg)`;
+    raf=requestAnimationFrame(loop);
+  }
+  function mount(){
+    io&&io.disconnect(); cancelAnimationFrame(raf); raf=0;
+    r1=document.getElementById('mq1'); r2=document.getElementById('mq2'); if(!r1) return;
+    r1.innerHTML='<span>Brand <span class="a">Growth</span> Designer</span>'.repeat(5);
+    const names=FEATURED.concat(['wool','onmay','unity']).map(id=>`<span class="t">${CASES[id].title}</span>`).join('');
+    r2.innerHTML=`<span>${names}</span>`.repeat(3);
+    const measure=()=>{w1=r1.firstElementChild.offsetWidth||1;w2=r2.firstElementChild.offsetWidth||1;o2=-w2;};
+    measure(); document.fonts&&document.fonts.ready.then(measure);
+    if(CALM) return;
+    io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop);});
+    io.observe(r1.parentElement);
+  }
+  return {mount};
+})();
+const TOSS=(()=>{
+  const WORDS_EN=['Brand identity','Key visuals','Sales pages','A/B testing','Figma','HTML/CSS','AI image generation','AI tools','Art direction','Clarity','GA4','Ad creative','Set styling','Moodboards','User interviews','Design systems'];
+  const WORDS_ZH=['品牌識別','主視覺','銷售頁','A/B 測試','Figma','HTML/CSS','AI 生圖','AI 工具開發','美術指導','Clarity','GA4','廣告素材','場景佈置','情緒板','使用者訪談','設計系統'];
+  let st=null,eng=null,runner=null,bodies=[],els=[],raf=0,io=null;
+  function load(cb){
+    if(window.Matter) return cb();
+    let s=document.getElementById('mjs');
+    if(!s){s=document.createElement('script');s.id='mjs';s.src='https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js';document.head.appendChild(s);}
+    s.addEventListener('load',cb,{once:true});
+  }
+  function teardown(){
+    if(runner){Matter.Runner.stop(runner);Matter.World.clear(eng.world,false);Matter.Engine.clear(eng);}
+    cancelAnimationFrame(raf); raf=0; els.forEach(e=>e.remove()); bodies=[];els=[];eng=null;runner=null;
+  }
+  function sync(){
+    if(!st||!st.isConnected){teardown();return;}
+    for(let i=0;i<bodies.length;i++){const b=bodies[i];els[i].style.transform=`translate3d(${b.position.x-b._w/2}px,${b.position.y-b._h/2}px,0) rotate(${b.angle}rad)`;}
+    raf=requestAnimationFrame(sync);
+  }
+  function build(drop){
+    teardown(); if(!st||!st.isConnected) return;
+    const M=Matter, W=st.clientWidth, H=st.clientHeight, T=400;
+    eng=M.Engine.create(); eng.gravity.y=1.1;
+    M.Composite.add(eng.world,[M.Bodies.rectangle(W/2,H+T/2,W*3,T,{isStatic:true}),M.Bodies.rectangle(-T/2,H/2,T,H*5,{isStatic:true}),M.Bodies.rectangle(W+T/2,H/2,T,H*5,{isStatic:true})]);
+    const WORDS=ZH()?WORDS_ZH:WORDS_EN;
+    const list=W<640?WORDS.slice(0,11):WORDS;
+    list.forEach((w,i)=>{
+      const el=document.createElement('div'); el.className='chip'+(i%4===0?' f':''); el.textContent=w; el.setAttribute('aria-hidden','true'); st.appendChild(el);
+      const bw=el.offsetWidth,bh=el.offsetHeight, span=Math.max(1,W-bw);
+      const x=drop?bw/2+Math.random()*span:bw/2+((i*173)%span), y=drop?-60-i*45:H-bh*(1+(i%3));
+      const b=M.Bodies.rectangle(x,y,bw,bh,{chamfer:{radius:bh/2-1},restitution:.35,friction:.12,frictionAir:.012,angle:(Math.random()-.5)*.24});
+      Matter.Body.setInertia(b,Infinity);
+      b._w=bw;b._h=bh;bodies.push(b);els.push(el);
+    });
+    M.Composite.add(eng.world,bodies);
+    if(!drop) for(let k=0;k<240;k++) M.Engine.update(eng,1000/60);
+    runner=M.Runner.create(); M.Runner.run(runner,eng); raf=requestAnimationFrame(sync);
+  }
+  function mount(){
+    io&&io.disconnect();
+    const next=document.getElementById('toss');
+    if(next!==st) teardown();
+    st=next; if(!st) return;
+    load(()=>{
+      if(!st||!st.isConnected) return;
+      build(false);
+      if(CALM) return;
+      io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();build(true);}},{threshold:.45});
+      io.observe(st);
+    });
+  }
+  let rw=innerWidth,rt=0;
+  addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(innerWidth-rw)>40&&st&&st.isConnected&&window.Matter){rw=innerWidth;build(false);}},250);});
+  return {mount};
+})();
+/* ---- blur-to-sharp text: plain-text lines resolve word by word ---- */
+const BLUR=(()=>{
+  let io=null;
+  const SEL='.sec-head h2,.page-head p,.cs-hero .sum,.cs-main h2,.strip p,.hero-sub p:not(.meta),.spirit-lede,.spirit .prin p';
+  function split(el){
+    if(el.dataset.bw||el.children.length)return false; el.dataset.bw='1';
+    const esc=w=>w.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    el.setAttribute('aria-label',el.textContent.trim().replace(/\u2060/g,''));
+    if(ZH()&&window.Intl&&Intl.Segmenter){
+      let segs=[...new Intl.Segmenter('zh-Hant',{granularity:'word'}).segment(el.textContent.trim())].map(x=>x.segment);
+      // punctuation and the last two pieces stay attached so no line starts with 、or ends with one character
+      const out=[];segs.forEach(g=>{if(out.length&&/^[，。、！？：；）」\u2060]+$/.test(g))out[out.length-1]+=g;else out.push(g);});
+      if(out.length>2){const z=out.pop();out[out.length-1]+=z;}
+      let i=0;el.innerHTML=out.map(g=>/^\s+$/.test(g)?' ':(/^\s/.test(g)?' ':'')+`<span class="bw" aria-hidden="true" style="--i:${Math.min(i++,24)}">${esc(g.trim())}</span>`+(/\s$/.test(g)?' ':'')).join('');
+      return true;
+    }
+    const words=el.textContent.trim().split(/ +/);
+    el.innerHTML=words.map((w,i)=>`<span class="bw" aria-hidden="true" style="--i:${Math.min(i,24)}">${esc(w)}</span>`).join(' ');
+    return true;
+  }
+  function mount(){
+    io&&io.disconnect(); return; /* 2026-12-18: blur-to-sharp removed */
+    io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('bw-in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -12% 0px'});
+    app.querySelectorAll(SEL).forEach(el=>{if(split(el)){el.classList.add('bw-on');io.observe(el);}});
+  }
+  return {mount};
+})();
+/* ---- smooth scroll (Lenis), wheel only; touch stays native ---- */
+(function(){
+  if(CALM||!HOVER)return;
+  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js';
+  s.onload=()=>{
+    if(!window.Lenis)return;
+    const l=new Lenis({lerp:.09,smoothWheel:true,prevent:n=>!!(n.closest&&n.closest('.lb,[data-lenis-prevent]'))});
+    window.__lenis=l;
+    const loop=t=>{l.raf(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+    l.on('scroll',onScroll);
+  };
+  document.head.appendChild(s);
+})();
+document.getElementById('langBtn').addEventListener('click',()=>{
+  const next=ZH()?'en':'zh', h=(location.hash||'').slice(1);
+  if(h==='zh'||h==='en')history.replaceState(null,'','#'+next);
+  setLang(next); route();
+});
+setLang(LANG);
+window.addEventListener('hashchange',route);
+window.addEventListener('scroll',onScroll,{passive:true});
+route();
+</script>
