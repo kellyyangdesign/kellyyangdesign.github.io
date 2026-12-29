@@ -1208,6 +1208,10 @@ footer.foot4 .wrap{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4
 @media (min-width:360px){html[lang="zh-Hant"] .s4 .cta4 .c4{word-break:keep-all;overflow-wrap:anywhere}}
 @media (max-width:900px){.s4 .cta4{padding-block:150px 170px}.s4 .cta4::before,.s4 .cta4::after{height:auto;width:46%;top:0}.s4 .cta4::before{transform:translate(-22%,-62%)}.s4 .cta4::after{top:auto;bottom:0;transform:translate(22%,60%)}}
 /* v21 */
+.ph21{display:block;position:relative;overflow:hidden}
+.v2-tag{justify-content:flex-start;gap:16px}.kind21{font-size:14px;line-height:1.3}.kind21 strong{display:block;font-size:18px;font-weight:600}.v2-rate{margin-left:auto}
+@media (max-width:1100px){.v2-tag{flex-wrap:wrap;align-content:center;height:auto;min-height:92px;padding-block:16px;gap:8px 14px}}
+@media (max-width:900px){.v2-tag{padding:12px 13px;min-height:66px;gap:8px 10px}.kind21{font-size:12px}.kind21 strong{font-size:15px}.v2-rate:not([hidden]){margin-left:0;flex-basis:100%;text-align:left}}
 /* Chinese display type: one weight only, so never fake a bold */
 html[lang="zh-Hant"] :is(h1,h2,.say4,.a21>p:first-child),html[lang="zh-Hant"] :is(h1,h2,.say4,.a21>p:first-child) :is(span,b,em,strong){font-family:"Figtree","Chocolate Classical Sans","Noto Sans TC",sans-serif!important;font-synthesis:none;font-synthesis-weight:none}
 /* the projects peek into the opening screen */
@@ -2093,7 +2097,7 @@ function home(){
   const rib=[...words,...words,...words].map(w=>`<span>${w}</span>`).join('<i>//</i>');
   const h1=ZH()?`<h1 aria-label="嗨，我是芷瑄，品牌與成長設計師">${g4('嗨',1)}<span class="me4 hd10" aria-hidden="true"><i></i></span>${g4('我是芷瑄')}<br>${g4('品牌與成長',1)}${g4('設計師')}</h1>`
     :`<h1 aria-label="Hello, I’m Kelly, Brand &amp; Growth Designer">${g4('Hello',1)} <span class="me4 hd10" aria-hidden="true"><i></i></span> ${g4('I’m Kelly')}<br>${g4('Brand &amp; Growth',1)} ${g4('Designer')}</h1>`;
-  const pick=(x,img,alt,rate)=>`<button type="button" class="v2-pick" data-pick="${x}"><img src="${IMG}${img}" alt="${alt}"><span class="v2-tag"><b>${x}</b><span class="v2-rate" hidden><strong>${rate}</strong><span>${T('added to cart','加入購物車率')}</span></span></span></button>`;
+  const pick=(x,img,alt,rate)=>`<button type="button" class="v2-pick" data-pick="${x}"><span class="ph21 is${x}"><img src="${IMG}${img}" alt="${alt}"></span><span class="v2-tag"><b>${x}</b><span class="kind21"><strong>${x==="A"?T("Images","圖片"):T("Web page","網頁")}</strong><span>${x==="A"?T("23 JPGs","23 張 JPG"):"HTML + CSS"}</span></span><span class="v2-rate" hidden><strong>${rate}</strong><span>${T('added to cart','加入購物車率')}</span></span></span></button>`;
   return `<div class="s4">
   <section class="o9"><div class="pin9"><div class="stage9"><div class="ven9" aria-hidden="true"><div class="c9 l"></div><div class="c9 r"></div><div class="c9 m"></div></div><div class="pop13" aria-hidden="true"><div><img src="${IMG}me/wave.webp" alt=""></div></div><canvas class="art11" aria-hidden="true"></canvas><p class="cap12">${T('<span><b class="g">Blue</b> is growth, <b class="o">orange</b> is brand.</span> <span>I work where they meet.</span>','<span><b class="g">藍色</b>是成長，<b class="o">橘色</b>是品牌，</span><span>中間是我</span>')}</p><button type="button" class="go9" aria-label="${T('See my work','看作品')}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
     <div class="in9"><section class="hero4"><div class="wrap">${h1}
@@ -2109,8 +2113,8 @@ function home(){
     <div class="serv4 s21">${serv.map((s,i)=>`<a href="#${['gov','toeic','fitness','designops'][i]}"><div class="top4"><svg viewBox="0 0 24 24" aria-hidden="true">${IC4[i]}</svg><span>${s[0][k]}</span></div><h3>${s[1][k]}</h3><p>${s[2][k]}</p></a>`).join('')}</div></div></section>
 
   <section class="sec4" id="quiz"><div class="wrap"><p class="lab4">${T('A real A/B test','真實的 A/B 測試')}</p><h2>${T('Which one <b>won?</b>','猜猜看，<b>哪一版贏了？</b>')}</h2>
-    <div class="quiz4"><div class="ask4"><div class="q4"><strong>A / B</strong><p>${T('One fitness course, two sales pages. Here is the same section from each. Which page got more people to add the course to their cart?','同一堂健身課，兩個版本的銷售頁，這裡各放一段。你覺得哪一頁讓更多人加入購物車？點一個看答案。')}</p></div><div id="quizAns" tabindex="-1" aria-live="polite"></div></div>
-    ${pick('A','ab-a.jpg',T('Version A: orange heading bar, four framed photos on a light grey background','A 版：橘色標題列，淺灰底上有四張白框照片'),'3.37%')}${pick('B','ab-b.jpg',T('Version B: bright green heading box, larger photos with short captions','B 版：亮綠色標題框，照片比較大，搭配簡短說明'),'9.23%')}</div></div></section>
+    <div class="quiz4"><div class="ask4"><div class="q4"><strong>A / B</strong><p>${T('One fitness course, two sales pages. A is 23 images stacked together. B is a web page with real text. Which got more people to add the course to their cart?','同一堂健身課，兩個版本的銷售頁。A 是 23 張圖片拼成的，B 是文字可以選取的網頁。你覺得哪一版讓更多人加入購物車？點一個看答案。')}</p></div><div id="quizAns" tabindex="-1" aria-live="polite"></div></div>
+    ${pick('A','ab-images.jpg',T('Version A: the sales page as separate picture files, each one selected as an image','A 版：銷售頁由一張張圖片組成，每張都是選取圖片的狀態'),'3.37%')}${pick('B','ab-web.jpg',T('Version B: the sales page in a browser window, with its heading text selected','B 版：銷售頁在瀏覽器視窗裡，標題文字正被反白選取'),'9.23%')}</div></div></section>
 
   <div class="ribs4" aria-hidden="true"><div class="rib4 a"><div class="run21"><span>${rib}<i>//</i></span><span>${rib}<i>//</i></span></div></div><div class="rib4 b"><div class="run21"><span>${rib}<i>//</i></span><span>${rib}<i>//</i></span></div></div></div>
 
