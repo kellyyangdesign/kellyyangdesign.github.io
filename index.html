@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 
@@ -17,7 +17,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..800&family=Noto+Sans+TC:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..800&family=Noto+Sans+TC:wght@400..700&family=Chocolate+Classical+Sans&display=swap">
 <style>
 /* Layout: a real multi-page site. Home = statement + work grid above the fold; Work = filterable index; case = sticky chapter rail + reading column. Container 1200 / gutter 24 (16) / section 72 (40). */
 :root{
@@ -661,6 +661,594 @@ html[lang="zh-Hant"] .cs-hero h1.split .w>span{text-wrap:balance}
 .fb[aria-pressed="true"],.fb.solid{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
 .outcomes b{color:var(--accent)}
 .cs-hero .kicker{color:var(--accent)}
+/* 2026-12-29: homepage row titles are full sentences now, so they step down a size to stay on two lines */
+.etxt h3{font-size:clamp(24px,2.2vw,28px);line-height:1.2}
+html[lang="zh-Hant"] .erow .etxt h3{letter-spacing:.02em;line-height:1.4;word-break:keep-all}
+@media (max-width:360px){html[lang="zh-Hant"] .erow .etxt h3{font-size:22px}}
+/* ==== version 3 trial: navy / cyan, 24-28px corners, pills. Tokens measured from the reference site ==== */
+:root,:root[data-theme="light"]{--paper:#fff;--ink:#0B0C14;--ink-2:#5E5E66;--ink-3:#6C6C73;--rule:#E4E6EC;--accent:#010E80;--on-accent:#fff;--plate:#F4F4F5;--card:#fff;--blue:#0214B4;--cyan:#00B8FF;--sky:#B0DBF1;--container:1360px}
+body{margin:0;background:#fff}
+body::after{display:none}
+.wrap{width:auto}
+main img{border-radius:inherit}
+html[lang="zh-Hant"] main :is(h1,h2,h3){letter-spacing:.01em!important;word-break:keep-all}
+/* header */
+.top{position:absolute;left:0;right:0;top:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;z-index:19}
+main{padding-top:118px}main:has(.s4){padding-top:0}
+.top .wrap{height:118px;display:grid;grid-template-columns:1fr auto 1fr}
+.top .brand{justify-self:start}.top .brand>span{display:none}
+.top .nav{gap:4px;padding:6px;border-radius:999px;background:rgba(2,25,139,.08)}
+.top .nav a{padding:8px 18px;border-radius:999px;font-size:15px;color:var(--accent);border:0;text-decoration:none}
+.top .nav a::after,.top .nav a::before{display:none}
+.top .nav a[aria-current="page"]{background:#fff;color:var(--accent);box-shadow:none}
+.top .end4{justify-self:end;display:flex;align-items:center;gap:14px}
+.top .lang{border:0;margin:0;padding:8px;font-size:15px;color:var(--accent);background:none;cursor:pointer}
+.top .hi4{height:44px;padding:0 24px;border-radius:999px;background:var(--accent);color:#fff;font-size:15px;font-weight:500;display:inline-flex;align-items:center}
+.top .mk{background:var(--accent)}
+body:has(.s4) .top :is(.brand,.brand b,.brand i,.nav a,.lang){color:#fff}
+body:has(.s4) .top .mk{background:#fff}
+body:has(.s4) .top .nav{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+body:has(.s4) .top .hi4{background:#fff;color:var(--accent)}
+body:has(.s4) .top :focus-visible{outline-color:#fff}
+/* shared bits */
+.s4 section{padding:0}
+.s4 .sec4{padding:72px 0}
+.s4 .lab4{font-size:14px;color:#293133;margin-bottom:6px}
+.s4 h2{font-size:clamp(34px,4.45vw,64px);font-weight:600;line-height:1.15;letter-spacing:-.025em;color:var(--ink)}
+.s4 h2 b,.s4 .say4 b{font-weight:600;color:var(--blue)}
+.b4{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 26px;border-radius:999px;font-size:16px;font-weight:500;line-height:1.2;transition:background .2s,color .2s}
+.b4.w{background:#fff;color:var(--accent)}.b4.o{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}.b4.l{color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+@media (hover:hover){.b4.w:hover{background:var(--sky)}.b4.o:hover{background:rgba(255,255,255,.14)}.b4.l:hover{background:var(--accent);color:#fff}}
+.av4{width:28px;height:28px;border-radius:50%!important;object-fit:cover;object-position:50% 30%}
+.btns4{display:flex;flex-wrap:wrap;gap:14px}
+.me4{display:inline-block;width:1.72em;height:.77em;border-radius:99px!important;object-fit:cover;object-position:50% 40%;vertical-align:-.07em;margin:0 .13em}
+/* hero */
+.s4 .hero4{position:relative;background:var(--accent);color:#fff;padding:152px 0 150px}
+.s4 h1{font-size:clamp(40px,8.6vw,128px);font-weight:600;line-height:1.1;letter-spacing:-.03em;text-wrap:initial}
+html[lang="zh-Hant"] .s4 h1{font-size:clamp(40px,8.1vw,120px);line-height:1.17}
+.g4{display:inline-block;background:linear-gradient(90deg,#fff 0%,#00B8FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em;margin-bottom:-.08em}
+.s4 .sub4{font-size:clamp(17px,1.45vw,21px);line-height:1.6;max-width:44em;margin-top:22px;color:#fff}
+.act4{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:28px}
+.stat4{padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:14px;color:#E3EBFF}
+.rip4{position:absolute;left:0;bottom:-1px;width:100%;height:62px;display:block}
+.foot4 .rip4{bottom:auto;top:-1px;transform:scaleY(-1)}
+/* rows */
+.rows4{margin-top:32px;display:grid;gap:48px}
+.row4{display:grid;grid-template-columns:minmax(0,464fr) minmax(0,716fr);gap:7.6%;align-items:center;color:var(--ink)}
+.pic4{aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:var(--plate)}
+.pic4>*{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pic4.four{background:#14110E;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:10px;padding:26px}
+.pic4.four img{aspect-ratio:16/9;height:auto;border-radius:12px}
+.pic4 .fit4{object-fit:contain;background:#EDEEF2}
+html[lang="en"] .foot4 b i:last-child,html:not([lang="en"]) .foot4 b i:first-child{display:none}.foot4 b i{font-style:normal}
+.pic4 .lockplate strong{font-weight:600}
+@media (hover:hover){.row4:hover .pic4:not(.four)>*{transform:scale(1.025)}.row4:hover .go4{background-size:100% 1px}}
+.row4 h3{font-size:clamp(24px,2.25vw,32px);font-weight:600;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.row4 .sum4{font-size:16px;line-height:1.7;color:var(--ink-3);margin-top:12px}
+.tags4{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags4 span{padding:6px 14px;border-radius:999px;background:#F5F7FB;box-shadow:inset 0 0 0 1px #E6EAF3;font-size:14px;color:var(--ink)}
+.row4 dl{display:grid;grid-template-columns:1.25fr 1.25fr .8fr;gap:16px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--rule)}
+.row4 dt{font-size:14px;color:var(--ink-3)}.row4 dd{margin:4px 0 0;font-size:15px;font-weight:500;line-height:1.45}
+.go4{display:inline-block;margin-top:18px;font-size:16px;font-weight:500;color:var(--accent);background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 1px no-repeat;transition:background-size .25s;padding-bottom:3px}
+.mid4{display:flex;justify-content:center;margin-top:48px}
+/* services */
+.serv4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
+.serv4>div{border:1px solid var(--rule);border-radius:28px;padding:26px}
+.top4{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink)}
+.top4 svg{width:32px;height:32px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.serv4 h3{font-size:21px;font-weight:600;line-height:1.35;margin:18px 0 10px;letter-spacing:-.01em}
+.serv4 p{font-size:16px;line-height:1.65;color:var(--ink-3)}
+/* quiz */
+.quiz4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
+.ask4{border-radius:28px;background:#0B0C14;color:#fff;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.q4{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.ask4 strong{font-size:clamp(52px,6.2vw,88px);font-weight:600;line-height:1;letter-spacing:-.04em}
+.ask4 p{font-size:16px;line-height:1.7;color:#fff}
+.done .q4{display:none}
+#quizAns{outline:0}#quizAns:empty{display:none}.done #quizAns{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+#quizAns h3{font-size:clamp(28px,2.9vw,42px);font-weight:600;line-height:1.2;color:var(--cyan)}
+#quizAns .link{color:#fff;border-color:rgba(255,255,255,.5);align-self:flex-start}
+.v2-pick{padding:0;border:0;background:#F4F4F5;color:var(--ink);font:inherit;text-align:left;cursor:pointer;border-radius:24px;overflow:hidden;transition:background .3s,color .3s,box-shadow .2s}
+.v2-pick img{width:100%;aspect-ratio:1439/1372;object-fit:cover;border-radius:0;display:block}
+.v2-tag{display:flex;align-items:center;justify-content:space-between;gap:10px;height:92px;padding:0 26px}
+.v2-tag b{font-size:44px;font-weight:600;line-height:1}
+.v2-rate{text-align:right;font-size:14px;line-height:1.25}.v2-rate strong{display:block;font-size:34px;font-weight:600;letter-spacing:-.03em}
+.v2-pick:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:24px}
+@media (hover:hover){#quiz:not(.done) .v2-pick:hover{box-shadow:0 0 0 3px var(--accent)}}
+.done .v2-pick{cursor:default}.done .v2-pick:not(.won) img{opacity:.45}.done .won{background:var(--accent);color:#fff}
+/* ribbons: still on purpose, no marquee */
+.ribs4{position:relative;height:clamp(150px,17vw,250px);overflow:hidden;margin:8px 0 0}
+.rib4{position:absolute;left:-4%;top:50%;width:108%;display:flex;align-items:center;gap:1.3em;overflow:hidden;white-space:nowrap;height:2.1em;margin-top:-1.05em;font-size:clamp(22px,2.7vw,38px);font-weight:600;background:var(--blue);color:#fff;transform:rotate(4deg)}
+.rib4 i{font-style:normal;opacity:.7}
+.rib4.b{background:var(--sky);color:var(--accent);transform:rotate(-3deg);justify-content:flex-end}
+/* process */
+.proc4{display:flex;gap:32px;margin-top:40px}
+.step4{flex:1 1 0;min-width:0;display:flex;align-items:flex-start;gap:36px;text-align:left;background:none;border:0;border-top:2px solid var(--rule);padding:28px 0 0;font:inherit;color:var(--ink);cursor:pointer;transition:flex-grow .45s cubic-bezier(.3,.7,.2,1),border-color .3s;overflow:hidden}
+.n4{font-size:clamp(120px,18vw,260px);font-weight:600;line-height:.86;letter-spacing:-.05em;color:#CBCBCF;transition:color .3s;padding-right:.05em}
+.d4{display:none;width:280px;flex:none;flex-direction:column;gap:8px;align-items:flex-start;font-size:16px;line-height:1.6;color:var(--ink-3)}
+.d4 strong{font-size:21px;font-weight:600;color:var(--ink)}
+.d4 em{font-style:normal;font-size:14px;color:var(--ink);padding:4px 12px;border-radius:999px;background:#F4F3EF;box-shadow:inset 0 0 0 1px #E2E0D8}
+.step4[aria-expanded="true"]{flex-grow:3.1;border-top-color:var(--accent)}
+.step4[aria-expanded="true"] .n4{color:var(--accent)}.step4[aria-expanded="true"] .d4{display:flex}
+/* about + numbers */
+.about4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9%;align-items:center}
+.say4{font-size:clamp(25px,2.75vw,39px);line-height:1.42;font-weight:400;color:var(--ink);margin:8px 0 28px;letter-spacing:-.01em}
+.nums4{display:grid;grid-template-columns:1fr 1fr}
+.nums4>div{padding:36px 12px;text-align:center}
+.nums4>div:nth-child(odd){border-right:1px solid var(--rule)}.nums4>div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+.nums4 strong{display:block;font-size:clamp(40px,4.2vw,60px);font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.nums4 span{font-size:15px;color:var(--ink-3)}
+/* faq */
+.faq4{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:6%}
+.faq4 details{border-bottom:1px solid var(--rule)}.faq4 details:first-child{border-top:1px solid var(--rule)}
+.faq4 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:26px 4px;font-size:20px;font-weight:500;line-height:1.4}
+.faq4 summary::-webkit-details-marker{display:none}
+.faq4 summary::after{content:"+";font-weight:400;color:var(--ink-3);font-size:24px;line-height:1.1}
+.faq4 details[open] summary::after{content:"−"}
+.faq4 details p{padding:0 40px 26px 4px;font-size:16px;line-height:1.7;color:var(--ink-3)}
+/* call to action + footer */
+.cta4{border-radius:28px;padding:88px 24px;text-align:center;color:#fff;background:radial-gradient(60% 90% at 100% 100%,rgba(0,184,255,.38),transparent 70%),radial-gradient(75% 130% at 0 40%,#010E80 0%,rgba(1,14,128,.75) 45%,transparent 100%),#0B0C14}
+.cta4>p:first-child{font-size:15px;color:#4CCBFF}
+.s4 .cta4 h2{color:#fff;font-size:clamp(52px,8vw,118px);line-height:1.2;margin:10px 0 14px}
+.cta4 .c4{font-size:19px;line-height:1.6;margin-bottom:30px}.cta4 .btns4{justify-content:center}
+.s4 .last4{padding-bottom:110px}
+footer.foot4{position:relative;background:var(--accent);color:#fff;padding:120px 0 40px;margin-top:88px}
+main:has(.s4)+footer.foot4{margin-top:0}
+footer.foot4 .wrap{display:grid;grid-template-columns:1fr auto 1fr;border:0;gap:40px;align-items:start;color:#fff;font-size:15px;padding-top:0}
+.foot4 .col4{display:flex;gap:64px}.foot4 .col4:last-of-type{justify-self:end}
+.foot4 .col4 div{display:flex;flex-direction:column;gap:12px}.foot4 .col4 b{color:#4CCBFF;font-weight:500}
+.foot4 a:hover{text-decoration:underline;text-underline-offset:.25em}
+.foot4 .big4{width:190px;height:112px;background:#fff;clip-path:polygon(27% 0,100% 0,73% 100%,0 100%)}
+.foot4 .copy4{grid-column:1/-1;font-size:14px;margin-top:20px}
+.foot4 :focus-visible{outline-color:#fff}
+.curtain{background:var(--accent)}
+/* inner pages */
+.page-head{padding-top:24px}
+.page-head h1,.cs-hero h1,.contact h1{font-size:clamp(38px,7vw,104px)!important;font-weight:600!important;line-height:1.1!important;letter-spacing:-.03em;color:#293133;max-width:none!important}
+.cs-hero h1{font-size:clamp(34px,5.7vw,84px)!important}
+html[lang="zh-Hant"] :is(.page-head,.cs-hero,.contact) h1{line-height:1.25!important}
+.page-head p{font-size:19px;color:var(--ink-3)}
+.toolbar{position:static;margin-bottom:24px}
+.pill.fb{height:42px;padding:0 20px;border:1px solid var(--rule);border-radius:999px;font-size:15px;background:#fff}
+.view{padding:5px;border-radius:999px;background:rgba(2,25,139,.08);gap:0}
+.view button{padding:0 16px;border-radius:999px;color:var(--accent)}
+.view button[aria-pressed="true"]{background:#fff;color:var(--accent);box-shadow:none}
+.lrow .tn{border-radius:12px;overflow:hidden}
+.sec-head h2{font-size:clamp(30px,3.6vw,52px);font-weight:600;line-height:1.2}
+.about-grid .photo{border-radius:28px;top:32px}
+.about-body .lead{font-size:clamp(22px,2vw,28px);font-weight:600;line-height:1.45;color:var(--ink)}
+.about-page h1 .me4{background:var(--sky)}
+.prin{border-top:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.prin .row{display:block;border:1px solid var(--rule);border-radius:28px;padding:30px}
+.prin h3{font-size:22px;font-weight:600;margin-bottom:10px}
+.prin p{color:var(--ink-3)}
+.cs-hero{padding-top:8px;padding-bottom:28px}
+.crumb{margin-bottom:14px}
+.cs-hero .kicker{display:inline-block;padding:7px 16px;border-radius:999px;background:#F5F7FB;box-shadow:inset 0 0 0 1px #E6EAF3;color:var(--accent)}
+.cover,.fig img,.cs-main img,.endnav .thumb{border-radius:24px;overflow:hidden}
+.cover img{border-radius:24px;width:100%}
+.cs-info{padding-top:40px;padding-bottom:0}
+.cs-info .sum{margin-top:0;font-size:clamp(19px,1.75vw,25px);line-height:1.65;color:var(--ink);max-width:40em}
+.facts-row{margin-top:32px}.facts-row .v{font-size:17px;font-weight:500}
+.outcomes{border:1px solid var(--rule);border-radius:28px;padding:0;gap:0;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px}
+.outcomes div{padding:30px 26px;text-align:center;align-items:center}
+.outcomes div+div{border-left:1px solid var(--rule)}
+.outcomes b{font-size:clamp(32px,3.7vw,54px);font-weight:600;color:var(--ink)}
+.outcomes span{font-size:15px;color:var(--ink-3)}
+.cs-main h2{font-size:clamp(26px,2.9vw,42px);font-weight:600;line-height:1.25;color:var(--ink)}
+.rail a{border-left:0;padding:8px 16px;border-radius:999px;align-self:flex-start}
+.rail a.on{background:rgba(2,25,139,.08);color:var(--accent)}
+.rail .all{padding-left:16px}
+.swatches{border-radius:24px;overflow:hidden}
+.lockbox{border:1px solid var(--rule);border-radius:28px;padding:32px}
+.lockbox input{border-radius:999px;padding-left:22px;padding-right:22px;border:1px solid var(--rule)}
+.endnav{max-width:none;grid-template-columns:minmax(0,1fr);border-radius:28px;background:#F4F3EF;padding:28px;margin-top:88px}
+.endnav>a:first-child{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:4px 32px;align-items:center;grid-template-rows:1fr auto auto 1fr}
+.endnav .thumb{grid-row:1/5;border-radius:16px}.endnav .meta{grid-row:2}.endnav h3{grid-row:3;font-weight:600}
+.endnav .thumb .lockplate strong{font-size:20px}
+.mag.fb{position:absolute;left:auto;right:28px;top:50%;width:auto;height:54px;margin-top:-27px;padding:0 28px;border-radius:999px;font-size:16px}
+.contact{padding-top:0}
+.contact>.wrap{max-width:var(--container)}
+.box4{border-radius:28px;padding:72px clamp(22px,5vw,72px) 0;color:#fff;overflow:hidden;background:radial-gradient(60% 90% at 100% 100%,rgba(0,184,255,.38),transparent 70%),radial-gradient(75% 130% at 0 40%,#010E80 0%,rgba(1,14,128,.75) 45%,transparent 100%),#0B0C14}
+.contact .box4 h1{color:#fff;font-size:clamp(36px,6vw,88px)!important}
+.box4 .meta,.box4 .toss-say{color:#B3C4FF}.box4 .link,.box4 .copy{color:#fff!important;border-color:rgba(255,255,255,.5)}
+.box4 .cta .fb,.box4 .cta .fb.solid{box-shadow:none;transform:none!important;border-color:rgba(255,255,255,.55)!important;background:transparent!important;color:#fff!important}
+.box4 .cta .fb.solid{background:#fff!important;color:var(--accent)!important}
+.box4 .toss{border-bottom:0}
+.box4 .chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}.box4 .chip.f{background:var(--sky);border-color:var(--sky);color:var(--accent)}
+@media (max-width:999px){
+  .top .wrap{height:88px}main{padding-top:88px}
+  .s4 .hero4{padding:112px 0 112px}
+  .row4{grid-template-columns:minmax(0,1fr);gap:22px}.pic4{order:-1}
+  .serv4{grid-template-columns:1fr 1fr}
+  .quiz4{grid-template-columns:1fr 1fr}.ask4{grid-column:1/-1;min-height:260px}
+  .proc4{gap:14px}.step4{gap:18px}.d4{width:200px}.n4{font-size:clamp(90px,14vw,130px)}
+  .about4,.faq4{grid-template-columns:minmax(0,1fr);gap:28px}
+  .prin{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .top .wrap{height:76px;gap:8px;grid-template-columns:auto auto 1fr}main{padding-top:80px}
+  .top .brand b{display:none}.top .nav{padding:4px}.top .nav a{padding:7px 13px;font-size:14px}
+  .top .hi4{height:38px;padding:0 16px;font-size:14px}.top .end4{gap:4px}.top .lang{font-size:14px}
+  .s4 .hero4{padding:104px 0 84px}
+  .s4 h1{font-size:clamp(32px,10.6vw,56px)}html[lang="zh-Hant"] .s4 h1{font-size:clamp(36px,11.6vw,56px);line-height:1.25}
+  .me4{width:1.45em;margin:0 .1em}
+  .act4 .btns4{width:100%}.act4 .b4{flex:1;padding:0 14px}
+  .rip4{height:30px}
+  .s4 .sec4{padding:48px 0}.rows4{gap:52px}
+  .row4 dl{grid-template-columns:1.35fr 1.35fr .8fr;gap:12px}.row4 dd{font-size:14px}.pic4{border-radius:20px}.pic4.four{padding:14px;gap:6px}.pic4.four img{border-radius:8px}
+  .serv4{grid-template-columns:minmax(0,1fr);gap:14px}
+  .quiz4{gap:12px}.ask4{padding:24px;min-height:230px}.v2-pick{border-radius:18px}
+  .v2-tag{height:66px;padding:0 13px}.v2-tag b{font-size:28px}.v2-rate{font-size:12px}.v2-rate strong{font-size:21px}
+  .proc4{flex-direction:column;gap:0}.step4{flex:none;padding:16px 0;align-items:center;gap:22px;border-top-width:1px}.n4{font-size:84px;min-width:60px}
+  .d4{display:flex;width:auto;flex:1}.step4 .n4{color:var(--accent)}
+  .nums4>div{padding:24px 8px}
+  .faq4 summary{font-size:18px;padding:20px 0}.faq4 details p{padding:0 20px 20px 0}
+  .cta4{padding:56px 16px}.cta4 .c4{font-size:17px}.cta4 .b4{width:100%}.s4 .last4{padding-bottom:72px}
+  footer.foot4{padding-top:76px;margin-top:56px}footer.foot4 .wrap{grid-template-columns:minmax(0,1fr);gap:32px}.foot4 .big4{order:-1;width:120px;height:71px}.foot4 .col4:last-of-type{justify-self:start}.foot4 .col4{gap:40px}
+  .cs-hero h1{font-size:clamp(32px,9.4vw,44px)!important}.page-head h1,.contact .box4 h1{font-size:clamp(34px,10.4vw,52px)!important}
+  .outcomes{grid-template-columns:minmax(0,1fr)}.outcomes div{padding:20px}.outcomes div+div{border-left:0;border-top:1px solid var(--rule)}
+  .cover,.cover img,.fig img,.cs-main img{border-radius:16px}
+  .prin .row{padding:22px;border-radius:22px}.box4{padding-top:40px;border-radius:22px}
+  .endnav{padding:16px;border-radius:22px}.endnav>a:first-child{display:flex;gap:10px}.mag.fb{position:static;margin:6px 0 0;width:100%;height:48px}
+  .lockbox{padding:22px}
+}
+.cs-main blockquote,.cs-main .pull,.cs-main .quote{border-left:0;padding-left:0;font-size:clamp(20px,2vw,27px);font-weight:600;color:var(--blue)}
+/* ==== v5: Kelly's own version of v4 — slanted cut from her logo, white title + one highlight, electric blue accents, real scroll data ==== */
+:root,:root[data-theme="light"]{--blue:#2142F5;--cyan:#FFE08A;--sky:#D6E2FF}
+.g4{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;padding:0;margin:0}
+.g4.hi{color:#FFE08A}
+/* the cut: same slope as the logo mark (51 across for 112 down) */
+.cut4{--h:64px;--dx:29px;position:absolute;left:0;bottom:-1px;width:100%;height:var(--h);background:#fff;clip-path:polygon(calc(62% + var(--dx)) 0,100% 0,100% 100%,0 100%,0 calc(100% - 1px),62% calc(100% - 1px))}
+.foot4 .cut4{top:-1px;bottom:auto;clip-path:polygon(0 0,100% 0,100% 1px,calc(38% + var(--dx)) 1px,38% 100%,0 100%)}
+.stat4{color:#fff}
+.cta4,.box4{background:radial-gradient(70% 110% at 100% 100%,rgba(33,66,245,.75),transparent 72%),#010E80}
+.cta4>p:first-child,.foot4 .col4 b{color:#FFE08A}
+.done .won{background:var(--blue)}
+/* scroll data section */
+.find4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:32px}
+.reach4{margin:0;border-radius:28px;background:#F3F6FF;padding:34px}
+.reach4 figcaption{font-size:20px;font-weight:600;line-height:1.4;margin-bottom:22px;color:var(--ink)}
+.reach4 ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.reach4 li{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:12px;align-items:center;font-size:15px;line-height:1.35;color:var(--ink-2)}
+.reach4 li i{display:block;height:16px;border-radius:0 4px 4px 0;background:#B3C4FF;width:var(--v)}
+.reach4 li b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.reach4 li.hot{color:var(--ink);font-weight:600}.reach4 li.hot i{background:var(--blue)}.reach4 li.hot b{font-weight:600}
+.reach4 small{display:block;margin-top:22px;font-size:14px;line-height:1.5;color:var(--ink-3)}
+.tale4{display:flex;flex-direction:column;justify-content:space-between}
+.tale4>div{padding:26px 4px;border-bottom:1px solid var(--rule);flex:1;display:flex;flex-direction:column;justify-content:center}
+.tale4>div:first-child{border-top:1px solid var(--rule)}
+.tale4 h3{font-size:clamp(21px,1.9vw,27px);font-weight:600;line-height:1.35;margin-bottom:8px}
+.tale4 p{font-size:16px;line-height:1.7;color:var(--ink-3)}
+.tale4 .go4{align-self:flex-start;margin-top:24px}
+@media (hover:hover){.tale4 .go4:hover{background-size:100% 1px}}
+@media (max-width:999px){.find4{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.cut4{--h:32px;--dx:14.5px}.reach4{padding:22px 18px;border-radius:22px}.reach4 li{grid-template-columns:7.4em minmax(0,1fr) 3.2em;gap:8px;font-size:14px}.tale4>div{padding:20px 0}}
+@media (max-width:640px){html[lang="zh-Hant"] .s4 .sec4:not(.last4) h2{font-size:clamp(25px,8.1vw,34px)}}
+/* ==== v7: lighter, smaller Chinese type; soft gradient; work sooner; real pages move inside their frames; characters instead of slanted blocks ==== */
+.g4{background:none;color:#fff}
+.g4.hi{background:linear-gradient(100deg,#fff 0%,#BFE3FF 42%,#7FA0FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:.06em 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.s4 .hero4{padding:136px 0 64px;overflow:hidden}
+.s4 .hero4 h1{font-size:clamp(40px,6.6vw,98px);font-weight:600;line-height:1.14}
+html[lang="zh-Hant"] .s4 .hero4 h1{font-size:clamp(34px,5.3vw,78px);font-weight:500;line-height:1.34;letter-spacing:.03em}
+.hero4 .sub4{max-width:33em!important;margin-top:22px!important}
+.hero4 .act4{display:flex;justify-content:flex-start!important;margin-top:32px!important}
+.cast7{position:absolute;right:max(4vw,calc(50vw - 660px));bottom:0;height:min(84%,480px);display:flex;align-items:flex-end;gap:18px;pointer-events:none}
+.cast7 img{display:block;width:auto;max-width:none;background:none;border-radius:0}
+.cast7 img{height:100%}
+/* Chinese headings: medium weight, a little air */
+html[lang="zh-Hant"] .s4 h2{font-weight:500;font-size:clamp(28px,3.3vw,48px);letter-spacing:.03em;line-height:1.4}
+html[lang="zh-Hant"] .s4 :is(.row4,.serv4,.tale4) h3{font-weight:500;letter-spacing:.02em}
+html[lang="zh-Hant"] :is(.page-head,.cs-hero,.contact) h1{font-weight:500!important;letter-spacing:.03em!important;font-size:clamp(32px,4.8vw,70px)!important}
+.s4 .work4{padding-top:72px}
+/* covers: real pages scroll inside a screen */
+.pic4{background:#0D0E10}
+.pic4.scr7{position:relative}
+.scr7 .bg7{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.row4 .scr7 .pho7{position:absolute;right:7%;top:11%;width:30%;height:auto;background:#15171C;border-radius:26px;padding:6px;box-shadow:0 26px 50px -18px rgba(20,16,14,.6);transform:rotate(5deg)!important}
+.pho7 .win7{aspect-ratio:9/18.5;overflow:hidden;border-radius:21px;background:#fff}
+.view7{position:fixed;left:0;top:0;z-index:60;width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:rgba(1,14,128,.82);color:#fff;font-size:16px;font-weight:500;pointer-events:none;transform:scale(0);transition:transform .18s ease}
+.view7.on{transform:scale(1)}
+.win7{container-type:size}
+.win7 img,.row4:hover .pic4.win7>img{display:block;width:100%!important;height:auto!important;max-width:none;object-fit:initial;animation:pan7 22s cubic-bezier(.45,0,.55,1) infinite alternate;animation-play-state:paused}
+.run7 .win7 img,.run7 .pic4.win7>img{animation-play-state:running}
+@keyframes pan7{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 100cqh))}}
+/* covers hop up once, quickly; never fade */
+.row4 .pic4{transform:translateY(26px)}
+.row4.in7 .pic4{transform:none;transition:transform .42s cubic-bezier(.2,1.25,.4,1)}
+@media (prefers-reduced-motion:reduce){.win7 img{animation:none}.row4 .pic4{transform:none;transition:none!important}}
+/* footer: the juice-shop mascot */
+footer.foot4{padding:72px 0 0;overflow:hidden}
+footer.foot4 .wrap{align-items:end}
+.foot4 .col4{padding-bottom:56px}
+.foot4 .mas7{display:block;height:230px;width:auto;max-width:none;background:none;border-radius:0}
+.foot4 .copy4{border-top:1px solid rgba(255,255,255,.28);margin-top:-40px;padding:18px 0 26px;position:relative;background:var(--accent)}
+.foot4 .col4 b{color:#BFE3FF}
+.cta4>p:first-child{color:#BFE3FF}
+@media (max-width:1100px){.cast7{height:380px}.hero4 .sub4{max-width:27em!important}}
+@media (max-width:900px){
+  .s4 .hero4{padding:104px 0 0}
+  .cast7{position:static;height:270px;justify-content:center;margin:24px 0 0}
+  html[lang="zh-Hant"] .s4 .hero4 h1{font-size:clamp(28px,9.2vw,56px)}.s4 .hero4 h1{font-size:clamp(30px,9.4vw,60px)}
+  .s4 .work4{padding-top:52px}
+}
+@media (max-width:640px){
+  .row4 .scr7 .pho7{border-radius:17px;padding:4px}.pho7 .win7{border-radius:14px}
+  footer.foot4{padding-top:52px}.foot4 .col4{padding-bottom:0}.foot4 .mas7{height:170px;justify-self:end;margin-top:-150px}
+  .foot4 .copy4{margin-top:-33px}
+}
+@media (max-width:640px){
+  .foot4 .mas7{order:3;margin:-170px 4px 0 0;height:150px;position:relative}.foot4 .col4:first-child{order:1}.foot4 .col4:last-of-type{order:2;padding-bottom:28px}
+  .foot4 .copy4{order:4;margin-top:-32px}
+  html[lang="en"] .s4 .hero4 h1{font-size:clamp(25px,8.1vw,52px)}
+}
+@media (max-width:900px){.row4 .pic4{transform:translateY(14px)}.row4.in7 .pic4{transform:none}}
+@media (min-width:901px){html[lang="en"] .s4 .hero4 h1{font-size:clamp(40px,5.7vw,88px)}}
+/* ==== v10: deep-blue opening, a clean ball of moving light, two thin rings carrying real results ==== */
+.o9{height:190svh;position:relative;margin:0}
+.pin9{position:sticky;top:0;height:100svh;min-height:480px;overflow:hidden;background:#040A3C}
+.stage9{position:absolute;inset:0;color:#fff;background:radial-gradient(60% 70% at 50% 46%,#0A1A8C 0,rgba(6,14,92,.75) 45%,transparent 100%)}
+.ven9{position:absolute;left:50%;top:calc(50% + 30px);--d:min(38vw,calc(100svh - 210px));--dx:calc(var(--d)*.72);--dy:0px;width:0;height:0}
+.c9{position:absolute;width:var(--d);height:var(--d);left:calc(var(--d)/-2);top:calc(var(--d)/-2);border-radius:50%}
+.c9.l,.c9.r{--sg:-1;translate:calc(var(--dx)*var(--g,1)*var(--sg)) calc(var(--dy)*var(--g,1)*var(--sg));background:conic-gradient(from var(--fa,200deg),#C9D8FF,rgba(150,176,255,.5) 22%,rgba(150,176,255,.2) 50%,rgba(150,176,255,.5) 80%,#C9D8FF);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1px));mask:radial-gradient(farthest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1px))}
+.c9.r{--sg:1;--fa:20deg}
+.c9.m{background:radial-gradient(circle at 35% 25%,#8FB2FF,#3E56F0 45%,#1023B0);overflow:hidden;box-shadow:0 0 110px 6px rgba(70,100,255,.5)}
+.c9.m canvas{display:block;width:100%;height:100%}
+/* mascot: head may leave the ball, shoulders are held by its lower edge */
+.me9{position:absolute;left:calc(var(--d)/-2);bottom:calc(var(--d)/-2);width:var(--d);height:calc(var(--d)*1.3);overflow:hidden;border-radius:0 0 calc(var(--d)/2) calc(var(--d)/2);z-index:2}
+.me9 img{position:absolute;left:3%;bottom:-6%;width:94%;max-width:none;height:auto;background:none;border-radius:0;translate:0 calc((1 - var(--k,1))*105%)}
+.id9{position:absolute;z-index:3;left:calc(var(--d)*.34);top:calc(var(--d)*-.66);width:calc(var(--d)*.34);opacity:var(--k,1)}
+.id9 img{display:block;width:100%;background:none;border-radius:0;transform-origin:4% 98%}
+.fx9{position:absolute;text-align:center;white-space:nowrap;left:calc(var(--dx)*1.16*var(--sg));top:var(--ty,0px);translate:-50% -50%;opacity:var(--lo,1)}
+.fx9.l{--sg:-1}.fx9.r{--sg:1}
+.fx9 b{display:block;font-weight:500;letter-spacing:-.045em;line-height:1.1;font-size:clamp(34px,calc(var(--d)*.135),76px);font-variant-numeric:tabular-nums}
+.fx9 span{display:block;font-size:clamp(14px,calc(var(--d)*.034),18px);line-height:1.5;color:#C6D3FF;margin-top:8px}
+.line9{position:absolute;left:0;right:0;bottom:clamp(22px,4.4svh,46px);opacity:var(--lo,1)}
+.line9 .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.line9 p{font-weight:500;font-size:clamp(26px,3.7vw,54px);line-height:1.3;letter-spacing:-.03em}
+html[lang="zh-Hant"] .line9 p{letter-spacing:.02em;font-size:clamp(26px,3.5vw,50px)}
+.go9{flex:none;font:500 16px/1.4 var(--sans);color:#010E80;background:#fff;border:0;border-radius:99px;padding:12px 24px;cursor:pointer}.go9:hover{background:#DDE6FF}
+.in9{position:absolute;inset:0;z-index:5;clip-path:circle(0 at 50% 50%);background:radial-gradient(46% 78% at 80% 88%,#3F5BF5 0,rgba(45,70,225,.55) 42%,transparent 100%),#010E80}
+.in9 .hero4{height:100%;display:flex;align-items:center;padding:88px 0 40px!important;background:none}
+.in9 .hero4>.wrap{width:100%}.in9 .cast7{height:min(60svh,470px)}
+@keyframes g9{from{scale:0}}@keyframes f9{from{opacity:0}}@keyframes u9{from{transform:translateY(105%)}}
+.play9 .c9.m{animation:g9 .6s cubic-bezier(.3,.9,.3,1) both}
+.play9 .c9.l,.play9 .c9.r{animation:g9 .6s .25s cubic-bezier(.3,.9,.3,1) both}
+.play9 .me9 img{animation:u9 .6s .6s cubic-bezier(.2,1.15,.4,1) both}
+.play9 .fx9{animation:f9 .3s .75s both}
+.play9 .id9 img{animation:g9 .38s 1.35s cubic-bezier(.2,1.5,.4,1) both}
+/* mascot elsewhere */
+.about-grid .photo.me{background:radial-gradient(70% 60% at 50% 78%,#4A66F7 0,rgba(45,70,225,.5) 50%,transparent 100%),#010E80;display:flex;align-items:center;justify-content:center}
+.about-grid .photo.me img{width:84%;height:auto;object-fit:contain;background:none;border-radius:0}
+.foot4 .mas7{position:relative;z-index:2;height:200px}
+.foot4 .copy4{margin-top:-48px}
+@media (max-width:900px){
+  .ven9{--u:min(1vw,calc((100svh - 190px)/150));--d:calc(var(--u)*62);--dx:0px;--dy:calc(var(--u)*43);top:calc(50% - 16px)}
+  .fx9.l{--ty:calc(var(--u)*-55);left:calc(var(--u)*-9)}.fx9.r{--ty:calc(var(--u)*53)}
+  .fx9 b{font-size:calc(var(--u)*11)}.fx9 span{font-size:clamp(13px,calc(var(--u)*3.8),18px);margin-top:2px}
+  .id9{left:calc(var(--u)*17);top:calc(var(--u)*-56);width:calc(var(--u)*24)}
+  .in9 .hero4{flex-direction:column;align-items:stretch;justify-content:space-between;padding:92px 0 0!important}.in9{background:radial-gradient(90% 46% at 50% 96%,#3F5BF5 0,rgba(45,70,225,.5) 45%,transparent 100%),#010E80}
+  .about-grid .photo.me img{width:auto;height:88%}
+  .in9 .cast7{flex:0 1 290px;min-height:0;height:auto;margin:16px 0 0}.in9 .cast7 img{height:100%;max-height:100%}
+}
+@media (min-width:641px) and (max-width:900px){.in9 .cast7{flex-basis:46svh}}
+@media (max-width:640px){.line9 .wrap{gap:12px}.line9 p,html[lang="zh-Hant"] .line9 p{font-size:clamp(18px,5.7vw,25px)}html[lang="en"] .line9 p{font-size:clamp(16px,4.9vw,21px)}.go9{font-size:15px;padding:10px 16px;white-space:nowrap}.foot4 .mas7{height:130px;margin-top:-120px}.foot4 .copy4{margin-top:-37px}.foot4 .col4:last-of-type{padding-bottom:118px}}
+@media (max-width:400px){html[lang="en"] .fx9.l{left:calc(var(--u)*-17)}html[lang="en"] .fx9 span{font-size:12px}.top .hi4,.top .lang{white-space:nowrap}html[lang="en"] .top .nav a{padding-inline:8px}html[lang="en"] .top .hi4{padding-inline:12px;font-size:14px}html[lang="en"] .in9 .btns4>*{white-space:nowrap;font-size:14px;padding-inline:10px}}
+@media (prefers-reduced-motion:reduce){.o9{height:auto}.pin9{position:relative;height:auto;overflow:visible}.stage9{position:relative;height:100svh}.in9{position:relative;height:100svh;min-height:560px;clip-path:none!important;opacity:1!important}.play9 *{animation:none!important}}
+/* v10 */
+.tx9{position:absolute;z-index:3;translate:-50% -50%;text-align:center;white-space:nowrap;opacity:var(--lo,1);display:flex;flex-direction:column;align-items:center;gap:calc(var(--d)*.07)}
+.tx9{width:max-content}.tx9 p{white-space:nowrap;max-width:none;font-weight:500;line-height:1.35;letter-spacing:.03em;font-size:calc(var(--d)*.112);text-shadow:0 1px 24px rgba(4,12,80,.45)}
+html[lang="en"] .tx9 p{letter-spacing:-.035em;line-height:1.16;font-size:calc(var(--d)*.105)}
+.play9 .tx9{animation:f9 .35s .55s both}
+.rip10{position:absolute;left:0;right:0;height:90px;overflow:hidden;pointer-events:none}.rip10 svg{position:absolute;left:50%;top:0;margin-left:-1440px;width:2880px;max-width:none;height:90px;display:block}
+.work4{position:relative;z-index:6}.work4>.rip10{bottom:calc(100% - 1px)}
+.foot4>.rip10{top:-1px;transform:scaleY(-1)}
+footer.foot4{padding-top:128px}.foot4 .copy4{margin-top:0}
+.in9{background:radial-gradient(70% 90% at 88% 0,#0F23B4 0,transparent 70%),#010E80!important}
+.in9 .hero4{padding:96px 0 110px!important}
+html[lang="zh-Hant"] .s4 .in9 .hero4 h1{font-size:clamp(52px,min(6.9vw,13svh),112px);line-height:1.3;max-width:none}html[lang="en"] .s4 .in9 .hero4 h1{font-size:clamp(52px,min(7.2vw,13svh),116px);line-height:1.12;max-width:none}
+.in9 .hero4 .g4{background:linear-gradient(100deg,#fff 0%,#BFE3FF 45%,#6FA6FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:.06em 0}
+.in9 .hero4 .sub4{font-size:clamp(16px,1.35vw,21px)}
+.in9 .hero4 .hd10{background:#D6E2FF;overflow:hidden;width:1.85em;height:.84em;position:relative;vertical-align:-.09em}
+.hd10 i{position:absolute;inset:0;background:url(img/me/heads.webp) 0 0/100% 400%;transform-origin:50% 100%;animation:hd10 6.4s step-end infinite,hb10 1.6s ease-in-out infinite}
+/* front, right, front, up, down-left ... one look every 1.6s, with a small dip as the head turns */
+@keyframes hd10{0%{background-position:0 0}25%{background-position:0 33.333%}50%{background-position:0 66.667%}75%{background-position:0 100%}}
+@keyframes hb10{0%{transform:translateY(5%) rotate(-2.5deg)}14%{transform:none}88%{transform:none}100%{transform:translateY(5%) rotate(2.5deg)}}
+@media (prefers-reduced-motion:reduce){.hd10 i{animation:none}}
+@media (max-width:900px){.fx9.l{left:0!important}.tx9 p{font-size:calc(var(--u)*7.6)}html[lang="en"] .tx9 p{font-size:calc(var(--u)*7)}.tx9{gap:calc(var(--u)*4)}.ven9{top:calc(50% + 26px)}
+  .in9 .hero4{justify-content:center;padding:92px 0 90px!important}html[lang="zh-Hant"] .s4 .in9 .hero4 h1{font-size:clamp(30px,10.6vw,88px)}html[lang="en"] .s4 .in9 .hero4 h1{font-size:clamp(34px,11.6vw,92px)}}
+@media (max-width:640px){.rip10{height:58px}.rip10 svg{height:58px;width:1856px;margin-left:-928px}.foot4 .col4:last-of-type{padding-bottom:0}footer.foot4{padding-top:92px}}
+@media (min-width:901px){footer.foot4 .wrap{grid-template-columns:1fr auto}}
+.foot4 .col4:last-of-type{justify-self:end}
+@media (max-width:900px){.foot4 .col4:last-of-type{justify-self:start}html[lang="en"] .tx9 p{font-size:calc(var(--u)*6)}.tx9{top:calc(var(--u)*1.5)}}
+/* opening line set like an exhibition title: light serif, two staggered lines across the ball */
+.ven9{--d:min(40vw,calc(100svh - 236px));top:calc(50% - 6px)}
+.ar10{position:absolute;z-index:3;left:0;top:0;width:0;height:0;color:#fff;max-width:none;font:300 min(10.6vw,21.5svh)/1.16 "Noto Serif TC",serif;letter-spacing:.01em;opacity:var(--lo,1);text-shadow:0 0 .35em rgba(3,10,70,.55)}
+.ar10 span{position:absolute;white-space:nowrap;width:max-content;word-break:keep-all}
+.ar10 .a{left:-3.72em;bottom:-.1em;translate:calc((1 - var(--k,1))*-.5em)}.ar10 .b{right:-3.72em;top:.02em;translate:calc((1 - var(--k,1))*.5em)}
+.ar10 br{display:none}html[lang="zh-Hant"] .ar10,html[lang="zh-Hant"] .ar10 span{line-height:1.16!important}
+html[lang="en"] .ar10{font:italic 300 min(9.6vw,20svh)/1.02 Newsreader,serif;letter-spacing:-.035em}
+html[lang="en"] .ar10 .a{left:-4.15em}html[lang="en"] .ar10 .b{right:-4.15em;top:.1em}
+.play9 .ar10 .a{animation:ar10 .7s .5s cubic-bezier(.2,.8,.2,1) both}.play9 .ar10 .b{animation:ar10 .7s .68s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ar10{from{opacity:0;transform:translateY(.22em)}}
+.stage9>.go9{position:absolute;left:50%;bottom:clamp(26px,5svh,48px);translate:-50% 0;opacity:var(--lo,1);z-index:4}
+.play9 .go9{animation:f9 .3s 1s both}
+@media (min-width:901px){
+  .fx9.l,.fx9.r{position:fixed;position:absolute;top:auto;translate:none;text-align:left;left:auto}
+  .ven9 .fx9{top:calc(50svh + 6px - clamp(26px,5svh,48px));transform:translateY(-100%)}
+  .ven9 .fx9.l{left:calc(max(-50vw + 40px,-656px))}.ven9 .fx9.r{right:calc(max(-50vw + 40px,-656px));text-align:right}
+  .fx9 b{font-size:clamp(26px,2.5vw,38px)}.fx9 span{font-size:15px;margin-top:4px}
+}
+@media (max-width:900px){.ven9{--d:calc(var(--u)*62);top:calc(50% - 12px)}
+  .ar10{font-size:calc(var(--u)*15.5)}.ar10 .a{left:-2.72em}.ar10 .b{right:-2.72em}
+  html[lang="en"] .ar10{font-size:calc(var(--u)*14.5);line-height:.98}html[lang="en"] .ar10 .a{left:-2.85em;bottom:-.42em}html[lang="en"] .ar10 .b{right:-2.85em;top:.5em}html[lang="en"] .ar10 br{display:inline}
+  .fx9.l{--ty:calc(var(--u)*-57)}.fx9.r{--ty:calc(var(--u)*56)}.stage9>.go9{bottom:20px;font-size:15px;padding:10px 20px}}
+/* warmer, paint-like ball */
+.c9.m{background:radial-gradient(circle at 72% 70%,#FF8A5C,#D94F9A 35%,#2C46F0 68%,#0B1690);box-shadow:-30px -20px 120px rgba(60,95,255,.5),50px 40px 150px rgba(255,110,80,.34)}
+.stage9{background:radial-gradient(50% 60% at 64% 62%,rgba(190,62,120,.30) 0,transparent 100%),radial-gradient(60% 70% at 46% 42%,#1023A8 0,rgba(8,18,110,.8) 48%,transparent 100%)}
+.c9.r{background:conic-gradient(from 20deg,#FFD0BC,rgba(255,160,130,.55) 22%,rgba(150,176,255,.25) 50%,rgba(255,160,130,.5) 80%,#FFD0BC)}
+@media (max-width:900px){.fx9 b{font-size:calc(var(--u)*7.6)}.ar10{font-size:calc(var(--u)*17)}}
+/* v11: wordless opening */
+.ven9{--d:min(41vw,calc(100svh - 190px))!important;--dx:calc(var(--d)*.62);top:calc(50% + 4px)!important}
+.art11{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.gl11 .c9.l,.gl11 .c9.r{visibility:hidden}.gl11 .c9.m{background:none}
+.stage9{background:radial-gradient(46% 62% at 84% 56%,rgba(214,70,96,.34) 0,transparent 100%),radial-gradient(52% 66% at 20% 46%,rgba(28,64,255,.55) 0,transparent 100%),#050B45!important}
+.c9.m{box-shadow:none}
+.play9 .c9.m{animation:none}
+.stage9>.go9{width:52px;height:52px;padding:0;display:grid;place-items:center;border-radius:50%;bottom:clamp(18px,3.4svh,34px)}
+@media (max-width:900px){.ven9{--u:min(1vw,calc((100svh - 176px)/170))!important;--d:calc(var(--u)*76)!important;--dx:0px;--dy:calc(var(--u)*45);top:calc(50% - 6px)!important}.stage9{background:radial-gradient(90% 40% at 60% 82%,rgba(214,70,96,.36) 0,transparent 100%),radial-gradient(90% 44% at 40% 20%,rgba(28,64,255,.55) 0,transparent 100%),#050B45!important}.stage9>.go9{width:46px;height:46px;padding:0;bottom:16px}}
+/* v12: caption */
+.ven9{--d:min(41vw,calc(100svh - 262px))!important;top:calc(50% - 26px)!important}
+.cap12{position:absolute;left:0;right:0;bottom:calc(clamp(18px,3.4svh,34px) + 74px);text-align:center;color:#fff;font-size:clamp(18px,1.55vw,23px);line-height:1.5;letter-spacing:.02em;max-width:none;opacity:var(--lo,1)}
+html[lang="en"] .cap12{letter-spacing:-.01em}.cap12 span{display:inline-block;white-space:nowrap}
+.cap12 b{font-weight:500}.cap12 .g{color:#8FB6FF}.cap12 .o{color:#FF9A73}
+.play9 .cap12{animation:f9 .4s 1.1s both}
+@media (max-width:900px){.ven9{--u:min(1vw,calc((100svh - 232px)/170))!important;--d:calc(var(--u)*76)!important;top:calc(50% - 26px)!important}.cap12{bottom:76px;font-size:17px;padding:0 16px}}
+@media (max-height:600px){.cap12{font-size:16px}}
+/* v13: mascot behind the middle circle (desktop) / rising from the lower one (stacked) */
+.stage9{--d:min(38vw,calc(100svh - 412px))}
+.ven9{--d:min(38vw,calc(100svh - 412px))!important;top:calc(50% + 34px)!important}
+.pop13{position:absolute;z-index:0;left:50%;top:calc(50% + 34px - var(--d)*.5 - var(--h13)*.68);--h13:clamp(170px,calc(var(--d)*.45),212px);height:calc(var(--h13)*.9);width:calc(var(--h13)*.9265);translate:-52% 0;overflow:hidden;cursor:pointer}
+.pop13>div{height:100%}.pop13 img{display:block;height:var(--h13);width:auto;max-width:none;background:none;border-radius:0;transform-origin:55% 100%;translate:0 calc((1 - var(--k,1))*100%)}
+.art11{z-index:1}.cap12,.stage9>.go9{z-index:3}
+.play9 .pop13>div{animation:pop13 .62s 1.15s cubic-bezier(.2,1.35,.4,1) both}
+.play9 .pop13 img{animation:wag13 .9s 1.75s ease-in-out both}
+@keyframes pop13{from{transform:translateY(104%)}}
+@keyframes wag13{0%,100%{rotate:0deg}25%{rotate:-4deg}50%{rotate:3deg}75%{rotate:-3deg}}
+@media (max-width:900px){.stage9{--u:min(1vw,calc((100svh - 232px)/170))}.ven9{--d:calc(var(--u)*76)!important;top:calc(50% - 26px)!important}
+  .pop13{z-index:2;--h13:calc(var(--u)*45);top:calc(50% - 26px - var(--u)*28);height:calc(var(--u)*50);width:calc(var(--u)*76);translate:-50% 0;pointer-events:none;
+    -webkit-mask:radial-gradient(circle calc(var(--u)*38) at 50% calc(var(--u)*73.2),transparent calc(100% - 2px),#000 calc(100% - 1px));mask:radial-gradient(circle calc(var(--u)*38) at 50% calc(var(--u)*73.2),transparent calc(100% - 2px),#000 calc(100% - 1px))}
+  .pop13 img{margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.play9 .pop13>div,.play9 .pop13 img{animation:none}}
+/* v14: About heading */
+.about-page h1{white-space:nowrap}.page-head.about-page{margin-bottom:12px}
+.about-page h1 .hd10{background:#D6E2FF;overflow:hidden;width:1.85em;height:.84em;position:relative;vertical-align:-.09em;margin:0 .16em}
+html[lang="en"] .about-page h1 .hd10{margin:0 .02em;vertical-align:-.07em}
+@media (max-width:900px){.about-page h1{font-size:min(12vw,64px)!important}html[lang="zh-Hant"] .about-page h1{font-size:min(11vw,64px)!important}html[lang="en"] .about-page h1{font-size:min(10.6vw,64px)!important}}
+/* v15: locked covers */
+.lk15{display:inline-block;vertical-align:-.12em}
+.lockplate{background:linear-gradient(180deg,rgba(1,14,128,0) 45%,rgba(1,8,70,.62) 100%),var(--lockbg,none) center/cover,#010E80!important}
+.pic4 .lockplate{padding:32px}
+.lockplate strong,.pic4 .lockplate strong{font-weight:500;text-shadow:none;font-size:clamp(26px,2.5vw,36px);line-height:1.3;letter-spacing:-.01em}
+html[lang="zh-Hant"] .lockplate strong{letter-spacing:.06em}
+.lockplate .lk{top:24px;right:24px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 13px;border-radius:99px;background:#fff;color:#010E80!important;font-size:15px;font-weight:500;letter-spacing:0;opacity:1}.lockplate .lk svg{font-size:19px;stroke-width:2}
+@media (max-width:900px){.pic4 .lockplate{padding:24px}.lockplate .lk{top:16px;right:16px;height:36px;font-size:14px}}
+/* v15: list view */
+@media (min-width:901px){.list .lrow{grid-template-columns:72px minmax(0,1fr) minmax(0,1.15fr) 150px;gap:28px}.list .lrow .tn{display:none}.list .lrow .o{font-size:15px;line-height:1.7;text-wrap:pretty}.list .lrow .r{text-wrap:balance}}
+@media (max-width:900px){.list .lrow{grid-template-columns:104px minmax(0,1fr) auto;grid-template-rows:1fr auto auto 1fr;gap:4px 16px;padding:16px 0}
+.list .lrow .tn{display:block;grid-column:1;grid-row:1/-1;aspect-ratio:3/2;align-self:center}.list .lrow .tn img{display:block;width:100%;height:100%;object-fit:cover}
+.list .lrow .ti{grid-column:2/-1;grid-row:2}.list .lrow h3{font-size:19px;line-height:1.4;font-weight:500;text-wrap:balance}
+.list .lrow .r{display:block;grid-column:2;grid-row:3;text-align:left;font-size:14px;line-height:1.5;font-weight:400;color:var(--ink-3)}
+.list .lrow .yr{display:block;grid-column:3;grid-row:3;font-size:14px;line-height:1.5;white-space:nowrap}.list .lrow .o{display:none}.list .lrow .r{text-wrap:balance}}
+@media (max-width:360px){.list .lrow{grid-template-columns:76px minmax(0,1fr) auto;gap:4px 12px}}
+/* v15: end of a case + footer */
+.progress{top:env(safe-area-inset-top,0px)!important;z-index:60}.tx15 b{text-wrap:balance}
+.end15{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:112px 0 40px}
+.back15{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:14px;height:62px;padding:0 34px 0 26px;margin-bottom:36px;border:1px solid var(--accent);border-radius:99px;color:var(--accent);font-size:18px;font-weight:500}
+.back15 .hd10{position:relative;overflow:hidden;width:58px;height:27px;border-radius:99px;background:#D6E2FF;flex:none}
+.back15:hover{background:var(--accent);color:#fff}
+.nb15{display:flex;align-items:center;gap:24px;padding:24px;border:1px solid #E3E1DA;border-radius:28px;color:var(--ink);transition:border-color .2s}
+.nb15:hover{border-color:var(--accent)}
+.nb15.nx{flex-direction:row-reverse;text-align:right}
+.th15{flex:none;width:148px;aspect-ratio:3/2;border-radius:16px;overflow:hidden}
+.th15 img{display:block;width:100%;height:100%;object-fit:cover}
+.tx15{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:15px;line-height:1.5;color:var(--ink-3)}
+.tx15 b{font-size:clamp(19px,1.7vw,24px);line-height:1.4;font-weight:500;color:var(--ink)}
+@media (max-width:900px){.end15{grid-template-columns:minmax(0,1fr);gap:14px;margin:72px 0 24px}.back15{height:54px;font-size:16px;margin-bottom:18px}.nb15{padding:16px;gap:16px;border-radius:22px}.th15{width:108px;border-radius:12px}}
+footer.foot4 .wrap{align-items:start}.foot4 .col4{padding-bottom:64px}
+@media (max-width:900px){.foot4 .col4{padding-bottom:0}.foot4 .copy4{margin-top:12px}}
+/* v15: mascot at a desk on the contact page */
+.contact .box4{position:relative}
+.box4 .desk15{position:absolute;right:clamp(22px,5vw,72px);top:56px;width:clamp(330px,31vw,450px);height:auto;background:none;border-radius:0}
+html[lang="en"] .contact .box4 h1{font-size:clamp(36px,4.5vw,66px)!important}
+@media (max-width:900px){.box4 .desk15{position:static;display:block;width:min(100%,380px);margin:36px auto 0}html[lang="en"] .contact .box4 h1{font-size:clamp(32px,8.8vw,52px)!important}.contact .box4 .lines{margin-top:36px}}
+.contact .box4 .lines,.skill15{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.contact .box4 .lines{margin-top:64px}
+.box4 .lines .link{align-self:flex-start;border-bottom:0!important}
+.box4 .lines>div:first-child{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}.box4 .lines>div:first-child .meta{grid-column:1/-1}
+.box4 .copy{text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5);font-size:14px}
+.skill15{margin-top:40px;padding:36px 0 64px;border-top:1px solid rgba(255,255,255,.22)}
+.skill15 h2{margin:0 0 16px!important;font-size:20px!important;line-height:1.4!important;font-weight:500!important;letter-spacing:0;color:#fff!important}
+.skill15 ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skill15 li{margin:0;padding:7px 15px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;font-size:15px;line-height:1.5;white-space:nowrap}
+.cta4 h2 .hd10{background:#D6E2FF;overflow:hidden;width:1.7em;height:.8em;position:relative;vertical-align:-.08em}
+html[lang="en"] .contact .box4 .lines{margin-top:100px}html[lang="en"] .cta4 h2 .hd10{margin:0 -.06em}
+html[lang="zh-Hant"] .s4 .cta4 h2{font-size:clamp(44px,6vw,84px)!important}
+@media (max-width:900px){html .contact .box4 .lines,html[lang="en"] .contact .box4 .lines{margin-top:36px}.contact .box4 .lines,.skill15{grid-template-columns:1fr;gap:24px}.skill15{margin-top:32px;padding:32px 0 40px;gap:28px}}
+/* v17: big step numbers, one open at a time */
+.num17{display:flex;gap:clamp(20px,3vw,48px);margin-top:48px}
+.st17{flex:1 1 0;min-width:0;display:flex;align-items:flex-start;gap:clamp(24px,3vw,48px);padding:36px 0 8px;border:0;border-top:1px solid var(--rule);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:flex-grow .5s cubic-bezier(.3,.7,.2,1),border-color .3s}
+.n17{flex:none;min-width:.62em;font-size:clamp(150px,20vw,300px);font-weight:600;line-height:.8;letter-spacing:-.04em;padding:.03em 0 .06em;color:#D3D6DE;transition:color .3s}
+.d17{flex:none;width:clamp(230px,27vw,400px);display:flex;flex-direction:column;gap:12px;opacity:0;visibility:hidden;font-size:17px;line-height:1.8;color:var(--ink-3);transition:opacity .15s}
+.d17 strong{font-size:clamp(22px,2vw,28px);line-height:1.4;font-weight:500;color:var(--ink)}
+.st17:hover .n17{color:#B3C4FF}
+.st17[aria-expanded="true"]{flex-grow:3.4;border-top-color:var(--ink);cursor:default}
+.st17[aria-expanded="true"] .n17{color:var(--accent)}
+.st17[aria-expanded="true"] .d17{opacity:1;visibility:visible;transition:opacity .3s .22s}
+.wide17{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,80px);margin-top:56px;padding:clamp(24px,3.4vw,48px)}
+.wide17>div{display:flex;flex-direction:column;align-items:flex-start}.wide17 figcaption{font-size:clamp(20px,1.8vw,26px);font-weight:500;margin-bottom:12px;text-wrap:balance}.wide17 small{margin-top:0}.wide17 .go4{margin-top:auto}
+@media (max-width:900px){.num17{flex-direction:column;gap:0;margin-top:28px}.st17,.st17[aria-expanded="true"]{flex:none;gap:22px;padding:26px 0;border-top-color:var(--rule);cursor:default}.n17{width:.66em;min-width:0;font-size:104px}.d17{flex:1;width:auto;min-width:0;gap:6px;opacity:1;visibility:visible;font-size:16px;line-height:1.7}.st17:hover .n17{color:#D3D6DE}.st17[aria-expanded="true"] .n17{color:var(--accent)}
+.wide17{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:20px}.wide17 .go4{margin-top:18px}}
+/* v17: deep blue ribbon and quiz card */
+.rib4.a{background:var(--accent)}.quiz4 .ask4{background:var(--accent)!important}
+/* v17: footer, four even columns */
+footer.foot4 .wrap{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:40px 32px}
+.foot4 .col4,.foot4 .col4:first-child,.foot4 .col4:last-of-type{display:contents}
+.foot4 .col4>div{padding-bottom:56px}
+@media (max-width:900px){footer.foot4 .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)!important;gap:32px 24px}.foot4 .col4>div{padding-bottom:0}}
+@media (prefers-reduced-motion:reduce){.st17,.n17,.d17{transition:none!important}}
+/* v18 */
+.more18{margin:44px 0 0}@media (max-width:900px){.more18{margin-top:20px}}
+/* v20: closing banner */
+.s4 .cta4{position:relative;overflow:hidden;background:#010E80;padding-block:112px}
+.s4 .cta4>*{position:relative;z-index:1}
+.s4 .cta4::before,.s4 .cta4::after{content:"";position:absolute;top:50%;height:128%;aspect-ratio:575/930;background:url(img/orb-l.webp) center/100% 100% no-repeat}
+.s4 .cta4::before{left:0;transform:translate(-42%,-50%)}
+.s4 .cta4::after{right:0;background-image:url(img/orb-r.webp);transform:translate(42%,-50%)}
+@media (min-width:360px){html[lang="zh-Hant"] .s4 .cta4 .c4{word-break:keep-all;overflow-wrap:anywhere}}
+@media (max-width:900px){.s4 .cta4{padding-block:150px 170px}.s4 .cta4::before,.s4 .cta4::after{height:auto;width:46%;top:0}.s4 .cta4::before{transform:translate(-22%,-62%)}.s4 .cta4::after{top:auto;bottom:0;transform:translate(22%,60%)}}
+/* v21 */
+/* Chinese display type: one weight only, so never fake a bold */
+html[lang="zh-Hant"] :is(h1,h2,.say4,.a21>p:first-child),html[lang="zh-Hant"] :is(h1,h2,.say4,.a21>p:first-child) :is(span,b,em,strong){font-family:"Figtree","Chocolate Classical Sans","Noto Sans TC",sans-serif!important;font-synthesis:none;font-synthesis-weight:none}
+/* the projects peek into the opening screen */
+.s4{--peek:176px}.s4 .work4{margin-top:calc(var(--peek)*-1);padding-top:44px;background:#fff}
+.dn21{position:absolute;left:50%;bottom:calc(var(--peek) + 74px);margin-left:-30px;width:60px;height:60px;display:grid;place-items:center;background:none;border:0;color:#fff;cursor:pointer;z-index:3}
+.dn21 path{animation:dn21 2.4s ease-in-out infinite}.dn21 path:nth-child(2){animation-delay:.25s}.dn21 path:nth-child(3){animation-delay:.5s}@keyframes dn21{0%,70%,100%{opacity:.5}30%{opacity:1}}
+@media (min-width:901px){.in9 .hero4{position:relative;padding:96px 0 calc(var(--peek) + 146px)!important}
+html[lang="zh-Hant"] .s4 .in9 .hero4 h1{font-size:clamp(52px,min(8.8vw,12.6svh),128px);line-height:1.24}html[lang="en"] .s4 .in9 .hero4 h1{font-size:clamp(52px,min(8vw,12.2svh),118px)}
+.row21{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-top:clamp(16px,2.6svh,32px)}.row21 .sub4{margin:0!important;max-width:34em!important}.row21 .act4{margin:0!important;flex:none}.row21 .btns4{flex-wrap:nowrap}}
+@media (max-width:900px){.s4{--peek:128px}.s4 .work4{padding-top:32px}.in9 .hero4{position:relative;padding:84px 0 calc(var(--peek) + 112px)!important}.dn21{bottom:calc(var(--peek) + 50px)}}
+@media (max-height:700px){.dn21{display:none}.s4{--peek:112px}.in9 .hero4{padding-bottom:calc(var(--peek) + 84px)!important}}
+@media (prefers-reduced-motion:reduce){.dn21 path{animation:none}}
+.rib4,.rib4.b{justify-content:flex-start;gap:0}.run21{display:flex;flex:none;width:max-content;animation:run21 70s linear infinite}.run21>span{display:flex;flex:none;align-items:center;gap:1.3em;padding-right:1.3em}
+.rib4.b .run21{animation-direction:reverse;animation-duration:85s}@keyframes run21{to{transform:translate3d(-50%,0,0)}}
+@media (hover:hover){.ribs4:hover .run21{animation-play-state:paused}}@media (max-width:900px){.run21{animation-duration:55s}.rib4.b .run21{animation-duration:65s}}@media (prefers-reduced-motion:reduce){.run21{animation:none}}
+.about-grid{gap:clamp(40px,6vw,96px);align-items:center}.about-grid .photo{position:static}
+.a21{gap:18px}.a21 p{font-size:17px;line-height:1.85;max-width:34em}
+.a21 .say21{font-size:clamp(26px,3vw,43px);line-height:1.4;color:var(--ink);letter-spacing:0;margin-bottom:14px;text-wrap:balance}.a21 .say21 b{font-weight:600;color:var(--accent)}html[lang="zh-Hant"] .a21 .say21{line-height:1.5}html[lang="zh-Hant"] .a21 .say21 :is(b,span){display:block}
+.xp21{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
+.xp21 li{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr) minmax(0,1.7fr);gap:24px;padding:24px 0;border-top:1px solid var(--rule);font-size:17px;line-height:1.6;align-items:baseline}
+.xp21 strong{font-weight:500;font-size:19px}.xp21 .y21,.xp21 .d21,.xp21 .w21{color:var(--ink-2)}.xp21 .w21{grid-column:2/-1}
+.n21{padding-top:0!important}
+@media (max-width:900px){.about-grid{gap:28px}.a21 .say21{font-size:min(7.2vw,34px)}.xp21 li{grid-template-columns:minmax(0,1fr);gap:4px;padding:20px 0;font-size:16px}.xp21 .y21{font-size:14px}.xp21 .w21{grid-column:auto}}
+:root,:root[data-theme="light"]{--blue:#0214B4}.s4 h2 b{color:var(--accent)}
+.s4 .sec4.last4{position:relative;background:var(--accent);margin-top:20px;padding:190px 0 280px;overflow:hidden}
+.last4>.rip10{top:-1px;transform:scaleY(-1);z-index:2}
+main:has(.last4)+footer.foot4{padding-top:0;margin-top:-190px;z-index:1;background:linear-gradient(180deg,transparent,var(--accent) 190px)}main:has(.last4)+footer.foot4 .wrap{padding-top:30px}main:has(.last4)+footer.foot4 .copy4{background:none}main:has(.last4)+footer.foot4>.rip10{display:none}
+.s4 .last4 .cta4{position:static;overflow:visible;background:none;border-radius:0;padding:0}
+.s4 .last4 .cta4::before,.s4 .last4 .cta4::after{height:auto;width:min(40vw,560px);top:50%;z-index:0;margin-top:-40px}
+.s4 .last4 .cta4::before{transform:translate(-30%,-46%);-webkit-mask:radial-gradient(81% 50% at 19% 50%,#000 30%,transparent 98%);mask:radial-gradient(81% 50% at 19% 50%,#000 30%,transparent 98%)}
+.s4 .last4 .cta4::after{transform:translate(30%,-46%);-webkit-mask:radial-gradient(81% 50% at 81% 50%,#000 30%,transparent 98%);mask:radial-gradient(81% 50% at 81% 50%,#000 30%,transparent 98%)}
+.serv4.s21{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.s21>a{display:block;border:1px solid #DFE1E8;border-radius:40px;padding:36px 40px 44px;color:var(--ink);transition:box-shadow .25s,border-color .25s}
+@media (hover:hover){.s21>a:hover{box-shadow:0 14px 34px -14px rgba(1,14,128,.18)}}
+.s21 .top4{justify-content:flex-start;gap:16px;font-size:16px}.s21 .top4 svg{width:42px;height:42px;stroke-width:1.5}
+.s21 h3,html[lang="zh-Hant"] .s4 .s21 h3{font-size:clamp(21px,1.95vw,28px);font-weight:500;line-height:1.4;margin:16px 0 8px}.s21 h3 wbr{display:none}
+.s21 p{font-size:17px}
+.face21{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 0;background:#D6E2FF;margin-left:-10px}
+@media (max-width:900px){.s4 .sec4.last4{margin-top:0;padding:170px 0 300px}
+.s4 .last4 .cta4::before,.s4 .last4 .cta4::after{width:62%;margin:0}.s4 .last4 .cta4::before{top:0;transform:translate(-34%,-18%)}.s4 .last4 .cta4::after{top:auto;bottom:60px;transform:translate(34%,0)}
+.serv4.s21{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:28px}.s21>a{border-radius:28px;padding:24px 24px 28px}.s21 .top4{gap:12px;font-size:15px}.s21 .top4 svg{width:34px;height:34px}.s21 p{font-size:16px}}
 </style>
 </head>
 <body>
@@ -671,17 +1259,17 @@ html[lang="zh-Hant"] .cs-hero h1.split .w>span{text-wrap:balance}
     <nav class="nav" aria-label="Main">
       <a href="#work" data-nav="work">Work</a>
       <a href="#about" data-nav="about">About</a>
-      <a href="#contact" data-nav="contact">Contact</a>
-      <button class="lang" id="langBtn" type="button" lang="zh-Hant" aria-label="切換成中文">中文</button>
     </nav>
+    <div class="end4"><button class="lang" id="langBtn" type="button" lang="zh-Hant" aria-label="切換成中文">中文</button><a class="hi4" href="#contact" data-nav="contact">Contact me</a></div>
   </div>
 </header>
 <div class="progress" id="progress" hidden></div>
 <main id="app"></main>
-<footer>
+<footer class="foot4"><div class="rip10" aria-hidden="true"><svg viewBox="0 0 2880 90" width="2880" height="90"><path d="M0 90L0 54.9L4 55.6L8 56.6L12 56.3L16 55.2L20 55.5L24 56.9L28 57.6L32 57.7L36 57.9L40 57.7L44 57.4L48 57.8L52 58.5L56 58.8L60 58.7L64 58.7L68 58.5L72 58.2L76 57.6L80 56.9L84 56.6L88 56.5L92 56.5L96 56.5L100 56.6L104 56.9L108 57.3L112 58.6L116 60.3L120 60.9L124 60.9L128 61.8L132 63.0L136 64.2L140 65.5L144 66.8L148 68.5L152 70.3L156 71.4L160 72.0L164 73.0L168 74.2L172 75.1L176 75.4L180 75.7L184 76.3L188 76.7L192 76.9L196 76.8L200 76.8L204 77.0L208 76.8L212 76.5L216 75.9L220 75.9L224 76.0L228 75.1L232 73.7L236 72.7L240 71.4L244 70.4L248 70.1L252 69.7L256 68.5L260 67.3L264 66.9L268 67.0L272 66.7L276 66.1L280 65.7L284 66.1L288 66.3L292 65.6L296 64.7L300 65.1L304 66.2L308 66.6L312 66.1L316 66.3L320 67.9L324 69.2L328 69.2L332 68.9L336 68.6L340 67.8L344 67.8L348 69.0L352 69.4L356 68.6L360 67.8L364 67.8L368 67.7L372 67.3L376 66.7L380 66.5L384 67.2L388 67.1L392 65.6L396 64.2L400 64.3L404 64.5L408 63.6L412 62.4L416 61.9L420 62.0L424 61.9L428 61.1L432 60.6L436 60.2L440 59.7L444 60.0L448 61.0L452 60.8L456 60.0L460 59.4L464 58.3L468 57.4L472 57.7L476 58.2L480 57.4L484 56.2L488 54.7L492 52.1L496 50.1L500 48.2L504 46.4L508 45.4L512 44.6L516 42.7L520 40.4L524 39.0L528 38.4L532 37.3L536 35.4L540 33.5L544 32.0L548 30.5L552 28.5L556 26.4L560 24.7L564 23.4L568 22.3L572 21.4L576 20.9L580 20.3L584 19.7L588 19.2L592 18.7L596 17.9L600 16.6L604 15.2L608 13.5L612 11.7L616 10.0L620 8.3L624 7.4L628 7.3L632 6.4L636 4.5L640 3.5L644 3.2L648 3.0L652 2.5L656 2.1L660 2.0L664 2.1L668 1.9L672 1.6L676 1.6L680 2.3L684 3.2L688 3.6L692 4.1L696 5.6L700 7.4L704 9.5L708 12.2L712 14.6L716 17.0L720 19.1L724 21.2L728 23.3L732 24.8L736 25.6L740 27.3L744 29.8L748 31.7L752 33.3L756 34.8L760 36.0L764 37.0L768 37.3L772 36.6L776 36.9L780 37.7L784 38.3L788 39.1L792 39.7L796 39.8L800 40.0L804 39.6L808 38.5L812 38.5L816 39.3L820 39.8L824 40.5L828 41.2L832 41.5L836 41.8L840 41.9L844 41.8L848 41.8L852 41.4L856 41.4L860 41.9L864 42.4L868 42.5L872 42.6L876 43.4L880 44.7L884 45.7L888 46.7L892 47.7L896 49.1L900 50.2L904 50.5L908 50.7L912 51.0L916 51.1L920 51.4L924 51.5L928 51.9L932 52.4L936 52.8L940 53.4L944 54.1L948 54.1L952 53.8L956 53.7L960 53.5L964 53.6L968 54.9L972 56.1L976 56.3L980 56.3L984 56.9L988 57.6L992 57.6L996 56.6L1000 56.0L1004 55.6L1008 55.2L1012 54.6L1016 53.9L1020 53.8L1024 53.9L1028 53.9L1032 54.1L1036 54.1L1040 53.9L1044 53.7L1048 53.2L1052 52.6L1056 52.2L1060 51.7L1064 51.5L1068 51.0L1072 51.0L1076 52.4L1080 53.6L1084 53.6L1088 53.6L1092 54.3L1096 55.1L1100 55.8L1104 56.0L1108 56.5L1112 57.1L1116 57.5L1120 58.3L1124 59.1L1128 59.7L1132 60.9L1136 61.2L1140 60.9L1144 61.0L1148 61.2L1152 61.4L1156 61.5L1160 61.4L1164 60.8L1168 59.5L1172 58.4L1176 57.1L1180 55.9L1184 55.2L1188 54.3L1192 52.2L1196 50.0L1200 48.8L1204 48.0L1208 46.4L1212 44.4L1216 42.6L1220 40.9L1224 39.3L1228 37.6L1232 36.0L1236 35.1L1240 34.3L1244 33.9L1248 34.2L1252 34.3L1256 33.9L1260 33.7L1264 34.6L1268 35.9L1272 36.5L1276 36.8L1280 37.7L1284 39.1L1288 40.2L1292 41.2L1296 42.1L1300 42.5L1304 42.9L1308 43.4L1312 43.9L1316 44.3L1320 44.4L1324 44.9L1328 45.8L1332 46.6L1336 47.8L1340 49.2L1344 49.1L1348 48.0L1352 47.6L1356 47.5L1360 47.3L1364 47.2L1368 47.1L1372 46.7L1376 46.2L1380 45.7L1384 45.3L1388 44.2L1392 42.4L1396 41.0L1400 40.8L1404 40.6L1408 38.7L1412 36.7L1416 36.6L1420 37.5L1424 37.3L1428 36.8L1432 36.5L1436 37.0L1440 37.4L1444 36.8L1448 36.2L1452 37.0L1456 38.5L1460 39.4L1464 40.5L1468 41.3L1472 41.4L1476 41.5L1480 41.2L1484 40.7L1488 41.5L1492 43.1L1496 43.7L1500 44.3L1504 44.7L1508 44.0L1512 43.5L1516 44.6L1520 46.0L1524 45.8L1528 44.9L1532 44.8L1536 45.2L1540 45.6L1544 47.1L1548 48.4L1552 48.8L1556 49.2L1560 49.6L1564 50.2L1568 50.4L1572 50.1L1576 50.1L1580 50.2L1584 50.3L1588 50.3L1592 50.2L1596 50.7L1600 51.4L1604 51.9L1608 52.9L1612 53.3L1616 53.1L1620 52.8L1624 53.2L1628 53.5L1632 53.0L1636 51.7L1640 51.4L1644 51.9L1648 51.8L1652 51.3L1656 50.7L1660 49.2L1664 47.4L1668 46.9L1672 47.1L1676 46.2L1680 44.2L1684 42.9L1688 42.2L1692 41.4L1696 40.5L1700 39.6L1704 39.3L1708 39.5L1712 38.8L1716 37.4L1720 36.6L1724 37.4L1728 38.0L1732 36.6L1736 34.8L1740 34.7L1744 35.4L1748 34.9L1752 33.9L1756 33.0L1760 31.8L1764 30.6L1768 29.6L1772 28.7L1776 27.8L1780 27.0L1784 25.9L1788 24.5L1792 23.2L1796 21.4L1800 20.0L1804 19.9L1808 20.1L1812 19.2L1816 17.8L1820 17.2L1824 17.1L1828 16.9L1832 16.5L1836 16.3L1840 16.8L1844 17.5L1848 17.4L1852 16.9L1856 17.2L1860 18.3L1864 18.9L1868 18.4L1872 18.2L1876 19.1L1880 20.1L1884 21.0L1888 22.0L1892 22.5L1896 22.6L1900 22.8L1904 23.1L1908 23.3L1912 22.5L1916 21.5L1920 21.6L1924 22.3L1928 22.3L1932 22.3L1936 22.3L1940 21.4L1944 20.9L1948 21.2L1952 21.5L1956 22.2L1960 23.4L1964 24.3L1968 25.5L1972 26.4L1976 26.5L1980 26.6L1984 26.8L1988 26.7L1992 26.8L1996 26.9L2000 26.9L2004 27.3L2008 27.5L2012 27.2L2016 27.1L2020 27.4L2024 27.7L2028 28.0L2032 28.3L2036 28.5L2040 29.0L2044 28.9L2048 28.5L2052 27.9L2056 27.6L2060 27.2L2064 26.5L2068 25.3L2072 25.0L2076 25.4L2080 25.5L2084 25.8L2088 26.0L2092 25.9L2096 25.7L2100 25.8L2104 26.2L2108 26.4L2112 26.5L2116 26.7L2120 25.7L2124 24.9L2128 25.3L2132 25.8L2136 25.4L2140 24.7L2144 24.0L2148 23.2L2152 22.6L2156 22.5L2160 22.5L2164 22.9L2168 23.6L2172 23.7L2176 23.6L2180 23.5L2184 22.6L2188 22.2L2192 22.3L2196 22.1L2200 21.8L2204 21.4L2208 21.3L2212 21.7L2216 21.6L2220 21.0L2224 21.0L2228 21.1L2232 21.4L2236 22.5L2240 23.7L2244 24.2L2248 24.3L2252 24.6L2256 24.8L2260 25.1L2264 26.3L2268 27.4L2272 28.2L2276 29.2L2280 29.4L2284 29.3L2288 29.4L2292 29.4L2296 29.3L2300 28.4L2304 27.7L2308 27.9L2312 28.3L2316 28.1L2320 27.9L2324 27.6L2328 27.4L2332 26.9L2336 25.8L2340 24.7L2344 23.4L2348 21.9L2352 21.5L2356 22.0L2360 21.2L2364 19.3L2368 18.1L2372 18.1L2376 18.0L2380 17.2L2384 16.3L2388 16.2L2392 16.6L2396 16.5L2400 15.9L2404 15.9L2408 15.9L2412 16.0L2416 16.8L2420 17.7L2424 18.1L2428 18.6L2432 18.9L2436 19.5L2440 19.6L2444 18.9L2448 18.3L2452 18.5L2456 18.8L2460 18.9L2464 18.7L2468 19.2L2472 20.2L2476 21.0L2480 20.7L2484 20.5L2488 21.7L2492 23.0L2496 23.5L2500 24.1L2504 24.5L2508 23.6L2512 23.8L2516 25.6L2520 27.0L2524 27.4L2528 27.5L2532 27.7L2536 27.7L2540 27.7L2544 27.0L2548 27.0L2552 28.4L2556 29.8L2560 30.7L2564 31.7L2568 32.5L2572 33.1L2576 33.8L2580 34.8L2584 35.2L2588 35.2L2592 35.0L2596 34.5L2600 34.0L2604 34.4L2608 35.3L2612 35.9L2616 35.6L2620 36.2L2624 37.7L2628 39.2L2632 40.8L2636 42.4L2640 43.5L2644 44.5L2648 45.5L2652 46.9L2656 47.8L2660 47.9L2664 48.1L2668 48.6L2672 49.1L2676 49.6L2680 50.1L2684 50.5L2688 51.1L2692 51.2L2696 50.1L2700 48.9L2704 48.4L2708 47.9L2712 46.7L2716 45.2L2720 43.7L2724 42.0L2728 40.3L2732 38.7L2736 37.0L2740 35.0L2744 33.0L2748 31.2L2752 29.3L2756 27.8L2760 27.0L2764 26.1L2768 25.3L2772 24.6L2776 24.0L2780 23.5L2784 23.7L2788 24.3L2792 24.1L2796 23.5L2800 23.0L2804 23.3L2808 23.4L2812 22.7L2816 22.0L2820 21.5L2824 20.9L2828 20.6L2832 20.5L2836 20.3L2840 19.2L2844 18.3L2848 17.7L2852 17.1L2856 17.0L2860 17.4L2864 17.0L2868 16.0L2872 15.4L2876 16.2L2880 16.8L2880 90Z" fill="#fff"/></svg></div>
   <div class="wrap">
-    <span>© 2026 Kelly Yang 楊芷瑄 · <span id="footPlace">Taipei</span></span>
-    <span>kelly8804@gmail.com</span>
+    <div class="col4"><div><b><i>Follow</i><i>追蹤</i></b><a href="https://www.linkedin.com/in/chihhsuanyang/" target="_blank" rel="noopener">LinkedIn</a></div><div><b><i>Résumé</i><i>履歷</i></b><a href="kelly-yang-resume-zh.pdf" target="_blank" rel="noopener">中文 PDF</a><a href="kelly-yang-resume.pdf" target="_blank" rel="noopener">English PDF</a></div></div>
+    <div class="col4"><div><b><i>Site</i><i>網站</i></b><a href="#work" data-nav="work">Work</a><a href="#about" data-nav="about">About</a></div><div><b><i>Contact</i><i>聯絡</i></b><a href="mailto:kelly8804@gmail.com">kelly8804@gmail.com</a></div></div>
+    <span class="copy4">© 2026 Kelly Yang 楊芷瑄<span id="footPlace" hidden>Taipei</span></span>
   </div>
 </footer>
 <script>
@@ -1386,7 +1974,7 @@ function setLang(l){
   LANG=l==='zh'?'zh':'en';
   try{localStorage.setItem('kyLang',LANG)}catch(e){}
   document.documentElement.lang=ZH()?'zh-Hant':'en';
-  const nav={work:['Work','作品'],about:['About','關於'],contact:['Contact','聯絡']};
+  const nav={work:['Work','作品'],about:['About','關於'],contact:['Contact me','聯絡我']};
   document.querySelectorAll('[data-nav]').forEach(a=>{const v=nav[a.dataset.nav];if(v)a.textContent=ZH()?v[1]:v[0];});
   const b=document.getElementById('langBtn');
   if(b){b.textContent=ZH()?'EN':'中文';b.lang=ZH()?'en':'zh-Hant';b.setAttribute('aria-label',ZH()?'Switch to English':'切換成中文');}
@@ -1394,8 +1982,9 @@ function setLang(l){
 }
 
 function lockPlate(id){
-  return `<div class="lockplate" style="--lockbg:url('${IMG}lock-${id}.jpg')"><strong>${ttl(id)}</strong><span class="lk" aria-hidden="true">🔒</span></div>`;
+  return `<div class="lockplate" style="--lockbg:url('${IMG}art-${id}.jpg')"><strong>${ttl(id)}</strong><span class="lk"><svg class="lk15" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.500 10.500V7.500a3.500 3.500 0 0 1 7 0v3"/></svg>${T('Password required','需要密碼')}</span></div>`;
 }
+function small15(id){return CASES[id].locked?`<img src="${IMG}art-${id}.jpg" alt="" loading="lazy">`:id==='gov'?`<img src="${IMG}gov-posts-wall.jpg" alt="" loading="lazy">`:thumbOf(id).replace(/alt="[^"]*"/,'alt=""')}
 function thumbOf(id){
   const c=CASES[id], m=META[id];
   if(c.locked) return lockPlate(id);
@@ -1429,28 +2018,129 @@ const LEDE={
   gov:'Six subject colours keep 43+ courses apart at a glance, and an AI tool turns a course outline into slides.',
   launches:'Four courses shared one sales page template. I gave each a distinct visual identity and started testing at launch.'
 };
+/* homepage row copy (2026-12-29): [title, summary, label]; other pages keep their own titles */
+const HOME_ROW={
+  fitness:{en:['Add-to-cart rate rose from 3.37% to 9.23%','I replaced 23 static images with a responsive sales page built in HTML and CSS. In a two-week A/B test with 2,563 visitors, more people added to cart on the new page. The difference in purchase rates was not statistically significant.','Strategic Fitness · Responsive web design / A/B testing'],
+    zh:['改版後，<wbr>加入購物車率<wbr>從 3.37% 提高到 9.23%','我用 HTML 和 CSS 把 23 張切圖重做成響應式銷售頁。2,563 位訪客參與了兩週的 A/B 測試，新版的加入購物車率較高，購買率差異則未達統計顯著。','策略式健身 · 響應式網頁 / A/B 測試']},
+  toeic:{en:['One visual identity across ads, web and video','I led the visual design from concept to launch, using a library setting, deep blues and instructor portraits across formats. To address buyers’ questions about progress, I showed students’ before-and-after scores side by side on the sales page.','TOEIC Mastery · Art direction / Brand applications'],
+    zh:['讓廣告、<wbr>銷售頁與影片<wbr>有一致的<wbr>品牌風格','我獨立負責從提案到上線的視覺設計，以圖書館場景、深藍色和講師攝影串起各種素材。針對考生最在意的學習成效，我在銷售頁並列學員的前後測成績。','多益旗艦課 · 美術指導 / 品牌延伸']},
+  gov:{en:['One visual identity for 43+ courses','I paired consistent typography and layouts with six subject colours. The team could reuse the system for new launches, and candidates could tell subjects apart by colour.','Civil Service Exam Prep · Brand identity / Design systems'],
+    zh:['讓 43 堂以上的課程<wbr>共用一套<wbr>品牌識別','我把字體和版型固定下來，用六種顏色區分科目。團隊推出新課時可以沿用同一套規則，考生也能從顏色辨認科目。','公職課程 · 品牌識別 / 設計系統']},
+  thai:{en:['Why did fewer than 20% of mobile visitors see the key feature?','I reviewed 65 session recordings and mobile scroll maps. The pronunciation feedback feature advertised in the campaign was buried halfway down the page. I moved it just below the beginner FAQ and removed repetitive content.','Speak Thai! · Behaviour analysis / Mobile web design'],
+    zh:['為什麼<wbr>不到兩成的手機訪客<wbr>看到廣告主打的功能？','我看了 65 段操作錄影，對照手機版捲動熱圖，發現發音回饋埋得太深。我把這段介紹移到初學者常見問題之後，並刪掉重複內容。','泰會講 · 使用者行為分析 / 手機版設計']}
+};
 function erow(id,i){
+  const r=HOME_ROW[id]&&HOME_ROW[id][ZH()?'zh':'en'];
   const c=CASES[id], m=META[id];
   return `<a class="erow" href="#${id}" data-vt="${id}">
-    <div class="etxt"><span class="idx">${String(i+1).padStart(2,'0')}</span><h3>${ttl(id)} <span class="arrow" aria-hidden="true">→</span></h3><p>${ZH()?ZH_LEDE[id]:(LEDE[id]||m.head)}</p><span class="meta">${m.tags.filter(t=>t!=='A/B tested').slice(0,2).map(t=>ZH()?ZH_TAG[t]:t).join(ZH()?'、':', ')}${ZH()?'｜':' · '}${m.year}</span></div>
+    <div class="etxt"><span class="idx">${String(i+1).padStart(2,'0')}</span><h3>${r?r[0]:ttl(id)} <span class="arrow" aria-hidden="true">→</span></h3><p>${r?r[1]:ZH()?ZH_LEDE[id]:(LEDE[id]||m.head)}</p><span class="meta">${r?r[2]:`${m.tags.filter(t=>t!=='A/B tested').slice(0,2).map(t=>ZH()?ZH_TAG[t]:t).join(ZH()?'、':', ')}${ZH()?'｜':' · '}${m.year}`}</span></div>
     <div class="eimg reveal-img">${thumbOf(id)}<span class="hint" aria-hidden="true">${T('View case study','查看案例')}</span></div>
   </a>`;
 }
 function irow(id){
   const c=CASES[id], m=META[id];
-  return `<a class="irow" href="#${id}" data-peek="${id}"><span class="t">${ttl(id)} <span class="arrow" aria-hidden="true">→</span></span><span class="h">${headOf(id)}</span><span class="y">${m.year} <span aria-label="${T('Password protected','需要密碼')}">🔒</span></span></a>`;
+  return `<a class="irow" href="#${id}" data-peek="${id}"><span class="t">${ttl(id)} <span class="arrow" aria-hidden="true">→</span></span><span class="h">${id==='designops'?T('I built 11 AI tools for three teams. One turns a project brief into an on-brand sales page that colleagues can paste directly into the CMS.','我為三個團隊開發了 11 個 AI 工具。以銷售頁為例，同事輸入企劃內容，就能產生符合品牌規範、可直接貼進後台的頁面。'):headOf(id)}</span><span class="y">${m.year} <span aria-label="${T('Password protected','需要密碼')}"><svg class="lk15" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.500 10.500V7.500a3.500 3.500 0 0 1 7 0v3"/></svg></span></span></a>`;
 }
 function soonRow(){
   return `<div class="irow soon" aria-disabled="true"><span class="t">${T('Learning Experience Redesign','學習介面改版')}</span><span class="h">${T('I redesigned the screens students use for lessons, practice and revision. I’ll share the case study after launch.','我重新設計了學員上課、練習和複習的介面。完整案例會在上線後公開。')}</span><span class="y">${T('Coming soon','即將上線')}</span></div>`;
 }
-function home(){return ZH()?homeZh():homeEn();}
+/* ---- version 3 trial (2026-12-29): layout modelled on serkanhursgunel.com at Kelly's request; all copy, photos and numbers are Kelly's ---- */
+const X4={
+  fitness:{t:['Add-to-cart rate rose from 3.37% to 9.23%','改版後，加入購物車率<wbr>從 3.37% <wbr>提高到 9.23%'],s:['I replaced 23 static images with a responsive sales page built in HTML and CSS. In a two-week A/B test with 2,563 visitors, more people added to cart. The difference in purchase rates was not statistically significant.','我用 HTML 和 CSS 把 23 張切圖重做成響應式銷售頁。2,563 位訪客參與了兩週的 A/B 測試，新版的加入購物車率較高，購買率差異則未達統計顯著。'],g:[['Responsive web','A/B testing'],['響應式網頁','A/B 測試']],r:['Art direction, design, front-end','美術指導、設計、切版'],c:['Sales page','銷售頁']},
+  gov:{t:['One visual identity for 43+ courses','讓 43 堂以上的課程<wbr>共用一套<wbr>品牌識別'],s:['I paired consistent typography and layouts with six subject colours. The team could reuse the system for new launches, and candidates could tell subjects apart by colour.','我把字體和版型固定下來，用六種顏色區分科目。團隊推出新課時可以沿用同一套規則，考生也能從顏色辨認科目。'],g:[['Brand identity','Design systems'],['品牌識別','設計系統']],r:['Lead designer','設計主責'],c:['Identity, key visuals','視覺系統、主視覺']},
+  designops:{t:['Turning brand guidelines into tools teams can use','把品牌規範做成團隊<wbr>能自己用的工具'],s:['I built 11 AI tools for three teams. One turns a project brief into an on-brand sales page that colleagues can paste directly into the CMS.','我為三個團隊開發了 11 個 AI 工具。以銷售頁為例，同事輸入企劃內容，就能產生符合品牌規範、可直接貼進後台的頁面。'],g:[['AI tools','Collaboration'],['AI 工具','跨團隊協作']],r:['Systems, templates, tools','設計系統、AI 工具'],c:['Social, video, pages','社群、影片、銷售頁'],pic:'gov-ai-pages.jpg',fit:1},
+  thai:{t:['Why did fewer than 20% of mobile visitors see the key feature?','為什麼<wbr>不到兩成的手機訪客<wbr>看到廣告主打的功能？'],s:['I reviewed 65 session recordings and mobile scroll maps. The pronunciation feature advertised in the campaign was buried halfway down the page, so I moved it up and removed repetitive content.','我看了 65 段操作錄影，對照手機版捲動熱圖，發現發音回饋埋得太深。我把這段介紹移到初學者常見問題之後，並刪掉重複內容。'],g:[['Behaviour analysis','Mobile web'],['使用者行為分析','手機版設計']],r:['Design, build, analysis','設計、切版、數據分析'],c:['Sales page','銷售頁'],pic:'thai-kv.jpg'},
+  toeic:{t:['One visual identity across ads, web and video','讓廣告、<wbr>銷售頁與影片<wbr>有一致的<wbr>品牌風格'],s:['I led the visual design from concept to launch, using a library setting, deep blues and instructor portraits across formats.','我獨立負責從提案到上線的視覺設計，以圖書館場景、深藍色和講師攝影串起各種素材。'],g:[['Art direction','Brand applications'],['美術指導','品牌延伸']],r:['Solo designer','獨立負責設計'],c:['Identity, sales page','視覺系統、銷售頁'],pic:'toeic-hero.jpg'}
+};
+const ME4='<video class="me4" src="'+IMG+'clip/work.mp4" poster="'+IMG+'clip/work.jpg" autoplay muted loop playsinline aria-hidden="true"></video>';
+const AV4='';
+const RIP4='';
+const g4=(t,h)=>`<span class="g4${h?' hi':''}">${t}</span>`;
+function row4(id){
+  const x=X4[id], c=cz(id), m=META[id], k=ZH()?1:0;
+  const fact=n=>(c.facts.find(f=>f[0]===n[k])||[])[1];
+  const role=x?x.r[k]:fact(['Role','角色']), scope=x?x.c[k]:fact(['Scope','範圍']);
+  const tags=x?x.g[k]:m.tags.map(tagZh);
+  const pic=id==='gov'?`<div class="pic4 four">${['gov-kv-admin','gov-kv-1618','gov-kv-1752','gov-kv-1355'].map(s=>`<img src="${IMG}${s}.jpg" alt="" loading="lazy">`).join('')}</div>`:`<div class="pic4 wk-img">${x&&x.pic?`<img${x.fit?' class="fit4"':''} src="${IMG}${x.pic}" alt="" loading="lazy">`:thumbOf(id)}</div>`;
+  const full=f=>`<div class="pic4 wk-img"><img src="${IMG}${f}" alt="" loading="lazy"></div>`;
+  const scr=id==='fitness'?full('fit-kv.jpg')
+    :id==='gov'?full('gov-posts-wall.jpg'):id==='designops'?full('ops-cover.jpg')
+    :id==='thai'?`<div class="pic4 scr7 wk-img"><img class="bg7" src="${IMG}thai-kv.jpg" alt="" loading="lazy"><div class="pho7"><div class="win7"><img src="${IMG}thai-long.jpg" alt="" loading="lazy"></div></div></div>`:pic;
+  return `<a class="row4" href="#${id}" data-vt="${id}"><div class="txt4"><h3>${x?x.t[k]:ttl(id)}</h3><p class="sum4">${x?x.s[k]:headOf(id)}</p>
+    <p class="tags4">${tags.map(t=>`<span>${t}</span>`).join('')}${c.locked?`<span>${T('Password required','完整案例需密碼')}</span>`:''}</p>
+    <dl>${role?`<div><dt>${T('Role','角色')}</dt><dd>${role}</dd></div>`:''}${scope?`<div><dt>${T('Scope','範圍')}</dt><dd>${scope}</dd></div>`:''}<div><dt>${T('Year','年份')}</dt><dd>${m.year}</dd></div></dl>
+    <span class="go4">${T('Read case study','看完整案例')} <span class="arrow" aria-hidden="true">→</span></span></div>${scr}</a>`;
+}
+const IC4=['<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/>','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>','<path d="M4 20V10M12 20V4M20 20v-7"/>','<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.500 14v7M14 17.500h7"/>'];
+function home(){
+  const k=ZH()?1:0;
+  const serv=[
+    [['Visual systems','品牌識別'],['Brand identity that stays consistent','讓每堂課都認得出<wbr>是同一個品牌'],['Colour, type, key visuals and layout rules that a team can reuse.','配色、字體、主視覺和版型規則，團隊推出新課時可以直接沿用。']],
+    [['Web design','網頁設計'],['Sales pages from design to build','銷售頁從設計做到切版'],['Designed in Figma, built in HTML and CSS, checked on a real phone.','用 Figma 設計，再用 HTML 和 CSS 做成網頁，並在手機上檢查。']],
+    [['User behaviour','使用者行為'],['A/B tests that settle the debate','用 A/B 測試驗證版面'],['I read recordings and scroll maps first, then decide what to test.','我會先看操作錄影和捲動熱圖，再和團隊決定要測什麼。']],
+    [['Teamwork','團隊協作'],['AI tools that teams can run','讓團隊自己用的 AI 工具'],['Brand rules built into tools for social posts, video captions and slides.','把品牌規範寫進工具，用來做社群圖、影片字卡和簡報。']]];
+  const reach=[['First screen','第一屏',100],['Past first screen','滑過第一屏',86.5],['Past video carousel','滑過影片輪播',39.5],['Course story','課程故事',29.8],['Three-step method','三步驟學習法',21],['30-day plan','30 天計畫',18],['Student stories','學員故事',14],['Reviews','評價',12.5]];
+  const tale=[
+    [['Look at the data','先看數據'],['I read 65 session recordings alongside the mobile scroll map. Most visitors left at the video carousel.','我看了 65 段操作錄影，再對照手機版捲動熱圖，發現很多人滑到影片輪播就離開了。']],
+    [['Move what matters','調整內容順序'],['Fewer than 20% saw the pronunciation feature promoted in the ads. I moved it just below the beginner FAQ and cut repeated content.','不到兩成的訪客看到廣告主打的發音回饋。我把它移到初學者常見問題之後，並刪掉重複內容。']],
+    [['Test, and be honest about it','測試後再決定'],['A one-week test was too small to show a clear difference. The team kept the new version and continued to watch checkouts.','一週的測試人數不多，還看不出明確差異。團隊決定保留新版，繼續觀察結帳表現。']]];
+  const faq=[
+    [['What do you do at WORD UP?','你在 WORD UP 負責什麼？'],['Brand systems, sales pages, campaign pages and A/B tests for language, exam and lifestyle courses.','英文、考試和生活類課程的品牌系統、銷售頁、活動頁和 A/B 測試。']],
+    [['Do you build the pages yourself?','你會自己做網頁嗎？'],['Yes. I write HTML and CSS with help from AI, then check the page on a phone myself.','會。我用 AI 協助寫 HTML 和 CSS，再自己用手機檢查。']],
+    [['How do you use AI in design?','你怎麼把 AI 用在設計上？'],['I use it for concept images, web pages and tools that carry our brand rules. I make the final calls on direction and quality.','用在提案圖、網頁製作，以及帶有品牌規範的團隊工具。方向和品質由我決定。']],
+    [['Why are some case studies locked?','為什麼有些案例要密碼？'],['They include internal company data. The password is in my application email.','這些案例包含公司內部資料，密碼附在我的求職信中。']]];
+  const words=T(['BRAND','SALES PAGES','A/B TEST','KEY VISUAL','AI TOOLS','UI/UX','ART DIRECTION'],['品牌識別','銷售頁','A/B 測試','主視覺','AI 工具','UI/UX','美術指導']);
+  const rib=[...words,...words,...words].map(w=>`<span>${w}</span>`).join('<i>//</i>');
+  const h1=ZH()?`<h1 aria-label="嗨，我是芷瑄，品牌與成長設計師">${g4('嗨',1)}<span class="me4 hd10" aria-hidden="true"><i></i></span>${g4('我是芷瑄')}<br>${g4('品牌與成長',1)}${g4('設計師')}</h1>`
+    :`<h1 aria-label="Hello, I’m Kelly, Brand &amp; Growth Designer">${g4('Hello',1)} <span class="me4 hd10" aria-hidden="true"><i></i></span> ${g4('I’m Kelly')}<br>${g4('Brand &amp; Growth',1)} ${g4('Designer')}</h1>`;
+  const pick=(x,img,alt,rate)=>`<button type="button" class="v2-pick" data-pick="${x}"><img src="${IMG}${img}" alt="${alt}"><span class="v2-tag"><b>${x}</b><span class="v2-rate" hidden><strong>${rate}</strong><span>${T('added to cart','加入購物車率')}</span></span></span></button>`;
+  return `<div class="s4">
+  <section class="o9"><div class="pin9"><div class="stage9"><div class="ven9" aria-hidden="true"><div class="c9 l"></div><div class="c9 r"></div><div class="c9 m"></div></div><div class="pop13" aria-hidden="true"><div><img src="${IMG}me/wave.webp" alt=""></div></div><canvas class="art11" aria-hidden="true"></canvas><p class="cap12">${T('<span><b class="g">Blue</b> is growth, <b class="o">orange</b> is brand.</span> <span>I work where they meet.</span>','<span><b class="g">藍色</b>是成長，<b class="o">橘色</b>是品牌，</span><span>中間是我</span>')}</p><button type="button" class="go9" aria-label="${T('See my work','看作品')}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
+    <div class="in9"><section class="hero4"><div class="wrap">${h1}
+    <div class="row21"><p class="sub4">${T('I design brands and web pages at WORD UP. I use interviews and A/B tests to understand what shapes people’s decisions, and build AI tools that help teams create on-brand materials.','我在 WORD UP 負責品牌識別與網頁設計。我用訪談和 A/B 測試了解使用者怎麼選擇，也開發 AI 工具，讓團隊能依照品牌規範自行製作素材。')}</p>
+    <div class="act4"><span class="btns4"><a class="b4 w" href="mailto:${EMAIL}">${AV4}${T('Email me','寄信給我')}</a><a class="b4 o" href="#work">${T('See case studies','看作品')}</a></span></div></div>
+  </div><button type="button" class="dn21" aria-label="${T('See my work','看作品')}"><svg viewBox="0 0 28 44" width="28" height="44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3l12 10L26 3"/><path d="M2 16l12 10 12-10"/><path d="M2 29l12 10 12-10"/></svg></button></section></div></div></section>
+
+  <section class="sec4 work4"><div class="rip10" aria-hidden="true"><svg viewBox="0 0 2880 90" width="2880" height="90"><path d="M0 90L0 15.7L4 15.3L8 14.8L12 15.2L16 15.8L20 16.5L24 18.1L28 18.8L32 18.8L36 18.6L40 18.2L44 17.6L48 16.6L52 14.9L56 14.5L60 15.0L64 15.3L68 15.6L72 15.9L76 15.8L80 15.6L84 15.8L88 16.3L92 16.4L96 16.2L100 16.5L104 17.3L108 18.2L112 18.8L116 19.4L120 19.5L124 18.9L128 19.1L132 20.5L136 21.1L140 21.2L144 21.4L148 20.5L152 19.2L156 20.3L160 22.5L164 23.4L168 23.9L172 24.3L176 24.2L180 24.1L184 23.5L188 22.6L192 23.4L196 25.3L200 25.7L204 24.7L208 24.8L212 27.0L216 28.9L220 29.3L224 29.6L228 30.0L232 29.8L236 30.5L240 31.8L244 33.1L248 35.3L252 37.4L256 38.8L260 40.1L264 41.4L268 42.8L272 43.6L276 44.2L280 44.3L284 42.7L288 41.4L292 40.6L296 39.9L300 40.5L304 42.3L308 42.4L312 40.7L316 40.2L320 41.8L324 43.0L328 41.9L332 40.5L336 40.7L340 41.8L344 41.8L348 41.5L352 41.1L356 41.1L360 41.0L364 40.5L368 40.0L372 40.4L376 41.2L380 41.3L384 40.1L388 39.7L392 40.4L396 40.8L400 40.0L404 39.0L408 39.0L412 39.7L416 39.6L420 39.1L424 38.9L428 38.2L432 37.7L436 37.7L440 37.6L444 37.1L448 36.0L452 35.6L456 35.6L460 35.7L464 36.8L468 37.7L472 37.7L476 37.5L480 37.7L484 38.2L488 37.9L492 36.9L496 36.2L500 34.8L504 33.8L508 33.8L512 34.0L516 34.3L520 35.0L524 35.1L528 34.6L532 34.4L536 33.4L540 32.6L544 33.6L548 35.1L552 35.3L556 35.4L560 35.2L564 33.8L568 33.2L572 33.8L576 34.1L580 33.2L584 32.0L588 31.3L592 31.1L596 30.1L600 28.3L604 27.2L608 26.3L612 25.4L616 24.9L620 24.5L624 24.0L628 24.1L632 23.1L636 20.7L640 19.3L644 18.8L648 18.3L652 18.5L656 19.0L660 18.9L664 19.3L668 19.3L672 18.9L676 19.0L680 19.2L684 19.5L688 20.3L692 21.1L696 21.1L700 21.0L704 20.7L708 19.3L712 18.8L716 20.2L720 21.4L724 20.5L728 19.3L732 19.1L736 19.1L740 19.2L744 20.1L748 20.4L752 19.7L756 19.2L760 19.8L764 20.5L768 20.0L772 18.8L776 19.0L780 20.5L784 21.1L788 20.0L792 19.2L796 19.3L800 19.4L804 19.9L808 20.9L812 21.3L816 21.4L820 21.8L824 22.7L828 23.5L832 24.5L836 25.6L840 25.8L844 25.5L848 25.2L852 23.6L856 22.9L860 23.1L864 23.3L868 23.4L872 23.8L876 24.0L880 24.3L884 24.8L888 25.8L892 26.5L896 26.5L900 26.4L904 25.9L908 25.4L912 25.7L916 26.3L920 26.8L924 28.2L928 28.8L932 28.1L936 27.5L940 28.2L944 29.0L948 29.3L952 29.8L956 29.8L960 29.0L964 28.7L968 28.7L972 28.7L976 28.5L980 28.3L984 28.0L988 27.5L992 27.7L996 29.1L1000 29.9L1004 29.5L1008 29.2L1012 30.2L1016 31.3L1020 31.1L1024 30.0L1028 29.7L1032 30.4L1036 30.3L1040 29.7L1044 29.3L1048 28.9L1052 28.7L1056 28.8L1060 28.8L1064 29.0L1068 28.7L1072 28.9L1076 30.4L1080 31.4L1084 31.2L1088 31.1L1092 32.0L1096 33.3L1100 33.9L1104 33.5L1108 33.6L1112 33.7L1116 33.8L1120 34.1L1124 34.3L1128 34.9L1132 36.4L1136 36.5L1140 35.5L1144 35.2L1148 36.5L1152 37.5L1156 36.6L1160 35.4L1164 35.2L1168 35.2L1172 34.8L1176 34.0L1180 33.6L1184 33.8L1188 33.9L1192 32.8L1196 31.4L1200 30.9L1204 30.6L1208 30.0L1212 30.1L1216 29.5L1220 27.2L1224 25.4L1228 25.4L1232 25.8L1236 25.3L1240 24.6L1244 24.5L1248 24.7L1252 25.0L1256 24.9L1260 24.9L1264 25.3L1268 25.6L1272 26.6L1276 28.6L1280 29.2L1284 29.4L1288 29.8L1292 30.5L1296 31.1L1300 31.8L1304 32.4L1308 33.1L1312 34.0L1316 34.3L1320 33.2L1324 33.1L1328 34.4L1332 35.5L1336 35.9L1340 36.2L1344 36.5L1348 36.9L1352 37.2L1356 37.9L1360 38.2L1364 37.9L1368 37.6L1372 38.0L1376 38.4L1380 38.0L1384 36.6L1388 36.9L1392 38.5L1396 39.4L1400 40.0L1404 40.5L1408 41.0L1412 41.6L1416 42.0L1420 42.5L1424 43.3L1428 44.5L1432 45.3L1436 45.0L1440 44.8L1444 45.8L1448 46.9L1452 46.3L1456 45.1L1460 44.7L1464 44.9L1468 45.0L1472 45.7L1476 46.1L1480 45.8L1484 45.4L1488 44.9L1492 44.1L1496 43.9L1500 43.8L1504 43.9L1508 44.3L1512 44.6L1516 45.2L1520 46.0L1524 46.6L1528 47.5L1532 47.9L1536 48.1L1540 48.3L1544 47.7L1548 47.3L1552 47.5L1556 47.6L1560 47.9L1564 48.8L1568 49.0L1572 48.2L1576 48.1L1580 48.6L1584 49.0L1588 48.4L1592 47.6L1596 47.3L1600 47.2L1604 46.9L1608 47.1L1612 47.0L1616 46.9L1620 47.0L1624 46.8L1628 46.6L1632 46.4L1636 46.0L1640 46.2L1644 47.5L1648 48.1L1652 47.8L1656 47.5L1660 47.1L1664 46.4L1668 46.5L1672 46.5L1676 47.1L1680 49.2L1684 50.5L1688 51.3L1692 52.2L1696 53.1L1700 53.9L1704 54.4L1708 54.3L1712 54.3L1716 53.6L1720 53.1L1724 52.4L1728 51.6L1732 51.4L1736 51.2L1740 50.9L1744 50.4L1748 50.2L1752 51.1L1756 51.0L1760 50.3L1764 49.6L1768 48.9L1772 48.1L1776 46.9L1780 45.0L1784 44.2L1788 43.7L1792 43.1L1796 42.7L1800 42.2L1804 42.7L1808 43.4L1812 42.5L1816 40.7L1820 40.5L1824 41.6L1828 42.1L1832 42.1L1836 42.3L1840 42.6L1844 43.1L1848 44.2L1852 45.8L1856 46.6L1860 46.2L1864 46.7L1868 48.4L1872 50.1L1876 51.0L1880 51.7L1884 52.9L1888 53.9L1892 54.7L1896 55.1L1900 55.5L1904 56.2L1908 56.7L1912 56.4L1916 56.0L1920 55.9L1924 55.7L1928 55.9L1932 57.6L1936 58.1L1940 56.7L1944 55.6L1948 56.3L1952 57.3L1956 57.2L1960 57.0L1964 57.2L1968 57.5L1972 57.7L1976 57.7L1980 57.6L1984 57.9L1988 58.2L1992 57.9L1996 57.5L2000 57.2L2004 56.7L2008 56.4L2012 56.1L2016 56.2L2020 56.8L2024 57.4L2028 57.9L2032 58.2L2036 58.3L2040 57.8L2044 57.1L2048 56.3L2052 55.2L2056 53.7L2060 52.0L2064 51.6L2068 52.2L2072 51.9L2076 51.0L2080 50.5L2084 49.7L2088 49.1L2092 49.2L2096 49.3L2100 49.7L2104 51.0L2108 51.0L2112 49.9L2116 49.6L2120 49.9L2124 50.1L2128 50.4L2132 50.6L2136 50.5L2140 50.3L2144 49.6L2148 48.0L2152 47.0L2156 46.6L2160 46.2L2164 46.0L2168 46.1L2172 45.8L2176 45.1L2180 45.5L2184 47.2L2188 47.8L2192 46.1L2196 44.6L2200 45.4L2204 46.5L2208 45.5L2212 43.7L2216 43.2L2220 43.4L2224 43.8L2228 45.4L2232 46.7L2236 47.1L2240 47.5L2244 47.6L2248 47.0L2252 47.7L2256 49.1L2260 50.2L2264 51.0L2268 51.7L2272 52.9L2276 54.0L2280 54.3L2284 53.7L2288 54.0L2292 55.4L2296 55.9L2300 56.2L2304 56.2L2308 55.7L2312 55.1L2316 55.2L2320 55.6L2324 55.6L2328 55.6L2332 55.4L2336 54.1L2340 52.9L2344 53.0L2348 53.1L2352 52.5L2356 51.7L2360 50.9L2364 49.7L2368 48.8L2372 47.4L2376 46.4L2380 46.9L2384 47.8L2388 48.1L2392 48.7L2396 48.5L2400 47.1L2404 46.3L2408 46.7L2412 46.9L2416 47.1L2420 47.4L2424 47.1L2428 46.5L2432 46.1L2436 44.9L2440 44.3L2444 45.2L2448 45.7L2452 45.0L2456 44.2L2460 44.7L2464 45.7L2468 45.7L2472 44.9L2476 44.2L2480 43.2L2484 42.2L2488 42.6L2492 43.4L2496 43.0L2500 42.2L2504 41.8L2508 41.0L2512 40.6L2516 41.2L2520 41.5L2524 41.2L2528 40.9L2532 40.6L2536 40.2L2540 39.8L2544 39.5L2548 39.1L2552 38.3L2556 37.7L2560 37.4L2564 37.2L2568 36.8L2572 36.3L2576 35.9L2580 35.5L2584 35.3L2588 35.9L2592 36.3L2596 35.3L2600 33.9L2604 33.3L2608 32.5L2612 32.3L2616 33.3L2620 33.8L2624 33.4L2628 33.1L2632 33.2L2636 33.1L2640 32.8L2644 32.4L2648 31.5L2652 29.9L2656 28.7L2660 27.8L2664 27.0L2668 26.3L2672 25.9L2676 26.3L2680 27.5L2684 27.8L2688 28.0L2692 28.2L2696 27.8L2700 27.6L2704 27.1L2708 26.6L2712 27.9L2716 30.3L2720 31.3L2724 31.5L2728 31.7L2732 31.2L2736 30.7L2740 29.9L2744 28.8L2748 29.3L2752 30.7L2756 30.9L2760 30.5L2764 30.5L2768 30.9L2772 31.3L2776 31.0L2780 30.4L2784 31.4L2788 33.2L2792 33.4L2796 32.2L2800 31.6L2804 32.3L2808 32.8L2812 32.4L2816 31.9L2820 32.4L2824 33.3L2828 34.3L2832 36.2L2836 37.4L2840 38.0L2844 38.5L2848 39.2L2852 39.7L2856 39.6L2860 38.8L2864 38.7L2868 39.0L2872 39.2L2876 39.7L2880 40.2L2880 90Z" fill="#C9D3EE"/><path d="M0 90L0 18.9L4 18.6L8 18.2L12 18.5L16 19.0L20 19.5L24 20.7L28 21.2L32 21.2L36 21.0L40 20.7L44 20.3L48 19.5L52 18.3L56 18.0L60 18.4L64 18.6L68 18.9L72 19.1L76 19.0L80 18.9L84 19.1L88 19.5L92 19.6L96 19.5L100 19.7L104 20.4L108 21.1L112 21.7L116 22.2L120 22.3L124 21.9L128 22.2L132 23.3L136 23.8L140 24.0L144 24.2L148 23.6L152 22.8L156 23.6L160 25.4L164 26.1L168 26.6L172 27.0L176 27.0L180 27.0L184 26.6L188 26.0L192 26.6L196 28.1L200 28.5L204 27.9L208 28.1L212 29.9L216 31.5L220 32.1L224 32.6L228 33.1L232 33.2L236 34.0L240 35.2L244 36.5L248 38.4L252 40.2L256 41.5L260 42.7L264 43.9L268 45.1L272 45.9L276 46.5L280 46.7L284 45.6L288 44.6L292 44.1L296 43.5L300 44.0L304 45.4L308 45.4L312 44.2L316 43.7L320 44.9L324 45.8L328 45.0L332 43.8L336 44.0L340 44.8L344 44.7L348 44.4L352 44.2L356 44.1L360 44.0L364 43.6L368 43.1L372 43.4L376 44.0L380 44.0L384 43.1L388 42.8L392 43.3L396 43.6L400 42.9L404 42.2L408 42.1L412 42.6L416 42.5L420 42.1L424 41.9L428 41.3L432 40.9L436 40.8L440 40.8L444 40.3L448 39.4L452 39.1L456 39.1L460 39.1L464 39.9L468 40.5L472 40.4L476 40.3L480 40.4L484 40.7L488 40.4L492 39.7L496 39.1L500 38.0L504 37.2L508 37.2L512 37.3L516 37.4L520 38.0L524 38.0L528 37.6L532 37.4L536 36.6L540 36.0L544 36.7L548 37.7L552 37.8L556 37.9L560 37.7L564 36.6L568 36.1L572 36.6L576 36.7L580 36.0L584 35.0L588 34.4L592 34.1L596 33.2L600 31.8L604 30.8L608 29.9L612 29.0L616 28.4L620 27.9L624 27.3L628 27.2L632 26.3L636 24.3L640 23.0L644 22.5L648 21.9L652 22.0L656 22.2L660 22.0L664 22.2L668 22.2L672 21.9L676 21.9L680 22.1L684 22.3L688 23.0L692 23.6L696 23.6L700 23.5L704 23.3L708 22.3L712 22.0L716 23.1L720 24.0L724 23.4L728 22.4L732 22.3L736 22.4L740 22.5L744 23.1L748 23.4L752 22.9L756 22.5L760 22.9L764 23.5L768 23.1L772 22.2L776 22.3L780 23.5L784 24.0L788 23.2L792 22.6L796 22.8L800 23.0L804 23.4L808 24.2L812 24.6L816 24.8L820 25.2L824 25.9L828 26.6L832 27.5L836 28.3L840 28.5L844 28.4L848 28.2L852 27.1L856 26.5L860 26.7L864 26.8L868 26.9L872 27.2L876 27.3L880 27.6L884 28.0L888 28.7L892 29.3L896 29.3L900 29.2L904 28.9L908 28.5L912 28.8L916 29.2L920 29.7L924 30.7L928 31.2L932 30.6L936 30.2L940 30.7L944 31.4L948 31.6L952 32.0L956 32.0L960 31.4L964 31.2L968 31.2L972 31.2L976 31.0L980 30.9L984 30.7L988 30.4L992 30.6L996 31.7L1000 32.3L1004 32.0L1008 31.9L1012 32.7L1016 33.5L1020 33.5L1024 32.7L1028 32.5L1032 33.1L1036 33.1L1040 32.7L1044 32.4L1048 32.2L1052 32.1L1056 32.2L1060 32.2L1064 32.4L1068 32.3L1072 32.4L1076 33.6L1080 34.4L1084 34.3L1088 34.3L1092 35.0L1096 36.0L1100 36.6L1104 36.3L1108 36.4L1112 36.6L1116 36.7L1120 37.0L1124 37.2L1128 37.7L1132 38.9L1136 39.1L1140 38.3L1144 38.2L1148 39.3L1152 40.0L1156 39.4L1160 38.5L1164 38.3L1168 38.2L1172 37.8L1176 37.2L1180 36.7L1184 36.7L1188 36.6L1192 35.6L1196 34.3L1200 33.7L1204 33.3L1208 32.7L1212 32.5L1216 31.9L1220 30.0L1224 28.5L1228 28.4L1232 28.6L1236 28.1L1240 27.5L1244 27.5L1248 27.6L1252 27.9L1256 27.9L1260 28.0L1264 28.4L1268 28.7L1272 29.6L1276 31.3L1280 32.0L1284 32.3L1288 32.8L1292 33.4L1296 34.1L1300 34.8L1304 35.4L1308 36.1L1312 36.9L1316 37.3L1320 36.6L1324 36.7L1328 37.7L1332 38.7L1336 39.0L1340 39.3L1344 39.6L1348 39.9L1352 40.1L1356 40.7L1360 41.0L1364 40.8L1368 40.7L1372 41.0L1376 41.4L1380 41.1L1384 40.2L1388 40.5L1392 41.7L1396 42.5L1400 43.0L1404 43.5L1408 44.0L1412 44.5L1416 44.9L1420 45.3L1424 46.0L1428 47.0L1432 47.7L1436 47.6L1440 47.5L1444 48.3L1448 49.2L1452 48.9L1456 48.0L1460 47.7L1464 47.9L1468 48.1L1472 48.6L1476 49.0L1480 48.8L1484 48.5L1488 48.2L1492 47.6L1496 47.5L1500 47.5L1504 47.6L1508 47.9L1512 48.2L1516 48.7L1520 49.3L1524 49.8L1528 50.6L1532 51.0L1536 51.2L1540 51.4L1544 51.0L1548 50.8L1552 50.9L1556 51.0L1560 51.3L1564 51.9L1568 52.0L1572 51.4L1576 51.3L1580 51.6L1584 51.8L1588 51.4L1592 50.7L1596 50.4L1600 50.3L1604 50.0L1608 50.2L1612 50.0L1616 50.0L1620 50.0L1624 49.8L1628 49.7L1632 49.5L1636 49.2L1640 49.4L1644 50.4L1648 51.0L1652 50.7L1656 50.6L1660 50.4L1664 50.0L1668 50.1L1672 50.2L1676 50.7L1680 52.4L1684 53.4L1688 54.1L1692 54.9L1696 55.6L1700 56.3L1704 56.8L1708 56.8L1712 56.8L1716 56.3L1720 56.0L1724 55.4L1728 54.8L1732 54.6L1736 54.5L1740 54.1L1744 53.7L1748 53.5L1752 54.0L1756 53.9L1760 53.2L1764 52.6L1768 51.9L1772 51.1L1776 50.1L1780 48.6L1784 47.8L1788 47.3L1792 46.7L1796 46.3L1800 45.8L1804 46.1L1808 46.5L1812 45.8L1816 44.3L1820 44.1L1824 44.9L1828 45.3L1832 45.3L1836 45.6L1840 45.9L1844 46.4L1848 47.4L1852 48.8L1856 49.6L1860 49.5L1864 50.2L1868 51.7L1872 53.2L1876 54.1L1880 54.9L1884 56.0L1888 57.0L1892 57.8L1896 58.4L1900 58.8L1904 59.5L1908 60.0L1912 59.9L1916 59.6L1920 59.5L1924 59.4L1928 59.5L1932 60.8L1936 61.2L1940 60.1L1944 59.2L1948 59.7L1952 60.4L1956 60.4L1960 60.2L1964 60.3L1968 60.5L1972 60.6L1976 60.6L1980 60.5L1984 60.7L1988 60.9L1992 60.7L1996 60.4L2000 60.1L2004 59.7L2008 59.5L2012 59.3L2016 59.3L2020 59.7L2024 60.2L2028 60.5L2032 60.7L2036 60.7L2040 60.2L2044 59.7L2048 58.9L2052 58.0L2056 56.8L2060 55.4L2064 55.0L2068 55.4L2072 55.0L2076 54.2L2080 53.7L2084 53.1L2088 52.5L2092 52.5L2096 52.5L2100 52.8L2104 53.7L2108 53.7L2112 52.9L2116 52.6L2120 52.8L2124 52.9L2128 53.1L2132 53.2L2136 53.0L2140 52.9L2144 52.3L2148 51.0L2152 50.1L2156 49.7L2160 49.4L2164 49.2L2168 49.1L2172 48.8L2176 48.3L2180 48.4L2184 49.7L2188 50.0L2192 48.7L2196 47.5L2200 48.1L2204 49.0L2208 48.2L2212 46.8L2216 46.5L2220 46.7L2224 47.1L2228 48.4L2232 49.5L2236 49.9L2240 50.4L2244 50.6L2248 50.4L2252 51.1L2256 52.4L2260 53.4L2264 54.2L2268 54.9L2272 55.9L2276 57.0L2280 57.3L2284 57.0L2288 57.3L2292 58.5L2296 59.0L2300 59.2L2304 59.2L2308 58.8L2312 58.3L2316 58.4L2320 58.6L2324 58.6L2328 58.4L2332 58.2L2336 57.1L2340 56.1L2344 56.0L2348 56.0L2352 55.3L2356 54.6L2360 53.8L2364 52.8L2368 52.0L2372 50.8L2376 49.9L2380 50.1L2384 50.6L2388 50.8L2392 51.1L2396 50.8L2400 49.7L2404 49.1L2408 49.3L2412 49.5L2416 49.6L2420 49.8L2424 49.5L2428 49.0L2432 48.8L2436 47.9L2440 47.4L2444 48.1L2448 48.5L2452 48.0L2456 47.4L2460 47.7L2464 48.5L2468 48.5L2472 47.9L2476 47.4L2480 46.5L2484 45.8L2488 46.0L2492 46.5L2496 46.1L2500 45.5L2504 45.0L2508 44.4L2512 44.0L2516 44.3L2520 44.5L2524 44.2L2528 43.9L2532 43.5L2536 43.1L2540 42.8L2544 42.4L2548 42.0L2552 41.4L2556 40.8L2560 40.5L2564 40.3L2568 39.9L2572 39.5L2576 39.1L2580 38.8L2584 38.5L2588 38.9L2592 39.2L2596 38.4L2600 37.3L2604 36.8L2608 36.0L2612 35.8L2616 36.5L2620 36.7L2624 36.3L2628 36.0L2632 35.9L2636 35.8L2640 35.4L2644 35.0L2648 34.2L2652 33.0L2656 32.0L2660 31.2L2664 30.5L2668 29.9L2672 29.5L2676 29.8L2680 30.7L2684 30.9L2688 31.1L2692 31.3L2696 31.0L2700 30.9L2704 30.5L2708 30.1L2712 31.1L2716 32.9L2720 33.7L2724 33.9L2728 34.1L2732 33.7L2736 33.4L2740 32.8L2744 31.9L2748 32.3L2752 33.4L2756 33.6L2760 33.3L2764 33.3L2768 33.6L2772 34.0L2776 33.8L2780 33.4L2784 34.2L2788 35.6L2792 35.8L2796 35.0L2800 34.6L2804 35.3L2808 35.7L2812 35.5L2816 35.3L2820 35.7L2824 36.6L2828 37.4L2832 38.9L2836 39.9L2840 40.5L2844 41.0L2848 41.6L2852 42.1L2856 42.1L2860 41.6L2864 41.6L2868 41.9L2872 42.1L2876 42.6L2880 42.9L2880 90Z" fill="#EEF1FA"/><path d="M0 90L0 23.4L4 23.1L8 22.6L12 23.0L16 23.5L20 24.1L24 25.5L28 26.1L32 26.2L36 25.9L40 25.6L44 25.1L48 24.2L52 22.8L56 22.4L60 22.8L64 23.1L68 23.4L72 23.6L76 23.5L80 23.4L84 23.6L88 24.0L92 24.1L96 23.9L100 24.2L104 25.0L108 25.7L112 26.4L116 26.9L120 27.0L124 26.5L128 26.7L132 27.9L136 28.5L140 28.7L144 28.8L148 28.0L152 27.0L156 28.0L160 29.9L164 30.7L168 31.2L172 31.6L176 31.5L180 31.5L184 31.0L188 30.2L192 30.9L196 32.6L200 33.0L204 32.2L208 32.3L212 34.3L216 36.0L220 36.5L224 36.9L228 37.3L232 37.2L236 38.0L240 39.2L244 40.4L248 42.4L252 44.3L256 45.6L260 46.9L264 48.1L268 49.4L272 50.2L276 50.8L280 50.9L284 49.6L288 48.4L292 47.7L296 47.1L300 47.6L304 49.2L308 49.3L312 47.8L316 47.3L320 48.7L324 49.7L328 48.8L332 47.5L336 47.8L340 48.7L344 48.7L348 48.3L352 48.1L356 48.0L360 47.9L364 47.4L368 47.0L372 47.3L376 48.1L380 48.1L384 47.1L388 46.7L392 47.3L396 47.6L400 46.9L404 46.0L408 46.0L412 46.7L416 46.5L420 46.1L424 45.8L428 45.3L432 44.8L436 44.7L440 44.7L444 44.2L448 43.2L452 42.9L456 42.9L460 42.9L464 43.9L468 44.6L472 44.6L476 44.4L480 44.6L484 45.0L488 44.7L492 43.9L496 43.2L500 42.0L504 41.1L508 41.0L512 41.2L516 41.4L520 42.1L524 42.1L528 41.7L532 41.5L536 40.6L540 39.9L544 40.8L548 42.1L552 42.2L556 42.3L560 42.1L564 40.8L568 40.3L572 40.9L576 41.0L580 40.2L584 39.2L588 38.5L592 38.3L596 37.4L600 35.8L604 34.7L608 33.9L612 33.0L616 32.5L620 32.0L624 31.6L628 31.6L632 30.6L636 28.4L640 27.2L644 26.6L648 26.1L652 26.3L656 26.7L660 26.5L664 26.8L668 26.8L672 26.4L676 26.5L680 26.7L684 27.0L688 27.7L692 28.4L696 28.4L700 28.3L704 28.0L708 26.8L712 26.4L716 27.7L720 28.7L724 28.0L728 26.9L732 26.8L736 26.8L740 26.8L744 27.6L748 27.9L752 27.3L756 26.9L760 27.4L764 28.0L768 27.6L772 26.6L776 26.7L780 28.0L784 28.5L788 27.6L792 26.9L796 27.0L800 27.2L804 27.6L808 28.5L812 28.9L816 29.1L820 29.4L824 30.3L828 31.0L832 31.9L836 32.8L840 33.0L844 32.9L848 32.5L852 31.2L856 30.6L860 30.8L864 30.9L868 31.0L872 31.4L876 31.5L880 31.8L884 32.3L888 33.2L892 33.7L896 33.7L900 33.6L904 33.3L908 32.8L912 33.1L916 33.6L920 34.1L924 35.3L928 35.9L932 35.2L936 34.7L940 35.3L944 36.0L948 36.3L952 36.7L956 36.7L960 36.1L964 35.8L968 35.8L972 35.8L976 35.6L980 35.4L984 35.2L988 34.7L992 35.0L996 36.2L1000 36.9L1004 36.5L1008 36.4L1012 37.2L1016 38.2L1020 38.1L1024 37.1L1028 36.9L1032 37.5L1036 37.5L1040 37.0L1044 36.6L1048 36.3L1052 36.1L1056 36.2L1060 36.2L1064 36.4L1068 36.2L1072 36.4L1076 37.7L1080 38.6L1084 38.5L1088 38.3L1092 39.1L1096 40.3L1100 40.9L1104 40.6L1108 40.6L1112 40.8L1116 40.9L1120 41.1L1124 41.3L1128 41.9L1132 43.2L1136 43.4L1140 42.5L1144 42.3L1148 43.5L1152 44.3L1156 43.6L1160 42.5L1164 42.3L1168 42.3L1172 41.9L1176 41.2L1180 40.8L1184 40.9L1188 40.9L1192 39.9L1196 38.5L1200 38.0L1204 37.7L1208 37.1L1212 37.1L1216 36.5L1220 34.5L1224 32.8L1228 32.8L1232 33.1L1236 32.6L1240 32.0L1244 31.9L1248 32.1L1252 32.3L1256 32.3L1260 32.4L1264 32.7L1268 33.0L1272 33.9L1276 35.8L1280 36.4L1284 36.6L1288 37.0L1292 37.7L1296 38.3L1300 39.0L1304 39.6L1308 40.3L1312 41.1L1316 41.4L1320 40.5L1324 40.5L1328 41.6L1332 42.7L1336 43.0L1340 43.3L1344 43.6L1348 43.9L1352 44.2L1356 44.9L1360 45.1L1364 44.9L1368 44.7L1372 45.0L1376 45.4L1380 45.0L1384 43.9L1388 44.2L1392 45.6L1396 46.4L1400 47.0L1404 47.4L1408 47.9L1412 48.4L1416 48.9L1420 49.3L1424 50.0L1428 51.1L1432 51.9L1436 51.7L1440 51.5L1444 52.4L1448 53.4L1452 52.9L1456 51.8L1460 51.5L1464 51.7L1468 51.8L1472 52.4L1476 52.8L1480 52.6L1484 52.2L1488 51.8L1492 51.1L1496 50.9L1500 50.9L1504 51.0L1508 51.3L1512 51.6L1516 52.2L1520 52.9L1524 53.4L1528 54.3L1532 54.7L1536 54.8L1540 55.0L1544 54.6L1548 54.2L1552 54.4L1556 54.5L1560 54.8L1564 55.5L1568 55.7L1572 55.0L1576 54.9L1580 55.3L1584 55.6L1588 55.1L1592 54.3L1596 54.1L1600 54.0L1604 53.7L1608 53.9L1612 53.7L1616 53.7L1620 53.7L1624 53.6L1628 53.4L1632 53.2L1636 52.8L1640 53.0L1644 54.2L1648 54.8L1652 54.5L1656 54.3L1660 53.9L1664 53.4L1668 53.5L1672 53.5L1676 54.1L1680 55.9L1684 57.1L1688 57.8L1692 58.7L1696 59.5L1700 60.2L1704 60.7L1708 60.6L1712 60.6L1716 60.1L1720 59.6L1724 59.0L1728 58.3L1732 58.1L1736 57.9L1740 57.6L1744 57.2L1748 57.0L1752 57.7L1756 57.6L1760 56.9L1764 56.3L1768 55.5L1772 54.8L1776 53.7L1780 52.0L1784 51.2L1788 50.7L1792 50.2L1796 49.7L1800 49.3L1804 49.7L1808 50.3L1812 49.5L1816 47.9L1820 47.6L1824 48.6L1828 49.0L1832 49.1L1836 49.3L1840 49.6L1844 50.1L1848 51.1L1852 52.6L1856 53.4L1860 53.1L1864 53.6L1868 55.2L1872 56.8L1876 57.7L1880 58.4L1884 59.5L1888 60.4L1892 61.2L1896 61.7L1900 62.1L1904 62.8L1908 63.2L1912 63.0L1916 62.7L1920 62.6L1924 62.4L1928 62.6L1932 64.1L1936 64.6L1940 63.3L1944 62.3L1948 62.9L1952 63.8L1956 63.7L1960 63.5L1964 63.7L1968 63.9L1972 64.1L1976 64.1L1980 64.0L1984 64.2L1988 64.5L1992 64.2L1996 63.9L2000 63.6L2004 63.2L2008 62.9L2012 62.7L2016 62.7L2020 63.2L2024 63.8L2028 64.2L2032 64.4L2036 64.5L2040 64.0L2044 63.4L2048 62.6L2052 61.6L2056 60.3L2060 58.8L2064 58.4L2068 58.9L2072 58.6L2076 57.7L2080 57.2L2084 56.5L2088 55.9L2092 56.0L2096 56.0L2100 56.4L2104 57.5L2108 57.5L2112 56.6L2116 56.2L2120 56.5L2124 56.7L2128 56.9L2132 57.1L2136 56.9L2140 56.8L2144 56.1L2148 54.7L2152 53.8L2156 53.4L2160 53.1L2164 52.9L2168 52.8L2172 52.6L2176 52.0L2180 52.2L2184 53.7L2188 54.2L2192 52.7L2196 51.3L2200 52.0L2204 53.1L2208 52.2L2212 50.5L2216 50.2L2220 50.4L2224 50.8L2228 52.2L2232 53.4L2236 53.7L2240 54.2L2244 54.3L2248 53.9L2252 54.6L2256 55.9L2260 56.9L2264 57.7L2268 58.4L2272 59.5L2276 60.5L2280 60.8L2284 60.3L2288 60.7L2292 61.9L2296 62.4L2300 62.6L2304 62.7L2308 62.2L2312 61.7L2316 61.7L2320 62.1L2324 62.1L2328 62.0L2332 61.8L2336 60.6L2340 59.6L2344 59.5L2348 59.6L2352 59.0L2356 58.3L2360 57.5L2364 56.4L2368 55.5L2372 54.2L2376 53.3L2380 53.7L2384 54.4L2388 54.7L2392 55.1L2396 54.9L2400 53.7L2404 53.0L2408 53.3L2412 53.5L2416 53.6L2420 53.9L2424 53.6L2428 53.1L2432 52.7L2436 51.7L2440 51.2L2444 51.9L2448 52.4L2452 51.8L2456 51.1L2460 51.5L2464 52.4L2468 52.4L2472 51.7L2476 51.1L2480 50.1L2484 49.3L2488 49.6L2492 50.3L2496 49.9L2500 49.2L2504 48.8L2508 48.1L2512 47.7L2516 48.2L2520 48.4L2524 48.1L2528 47.8L2532 47.5L2536 47.1L2540 46.8L2544 46.4L2548 46.0L2552 45.4L2556 44.8L2560 44.5L2564 44.2L2568 43.9L2572 43.4L2576 43.1L2580 42.7L2584 42.5L2588 43.0L2592 43.3L2596 42.4L2600 41.2L2604 40.6L2608 39.8L2612 39.6L2616 40.5L2620 40.9L2624 40.5L2628 40.2L2632 40.2L2636 40.1L2640 39.8L2644 39.4L2648 38.6L2652 37.2L2656 36.1L2660 35.2L2664 34.5L2668 33.9L2672 33.5L2676 33.8L2680 34.9L2684 35.2L2688 35.4L2692 35.5L2696 35.2L2700 35.0L2704 34.6L2708 34.1L2712 35.3L2716 37.4L2720 38.2L2724 38.5L2728 38.7L2732 38.2L2736 37.8L2740 37.1L2744 36.1L2748 36.5L2752 37.8L2756 38.0L2760 37.7L2764 37.7L2768 38.0L2772 38.4L2776 38.1L2780 37.6L2784 38.5L2788 40.1L2792 40.3L2796 39.3L2800 38.8L2804 39.5L2808 40.0L2812 39.6L2816 39.2L2820 39.7L2824 40.6L2828 41.5L2832 43.1L2836 44.2L2840 44.8L2844 45.3L2848 45.9L2852 46.4L2856 46.3L2860 45.7L2864 45.7L2868 46.0L2872 46.2L2876 46.6L2880 47.0L2880 90Z" fill="#fff"/></svg></div><div class="wrap"><p class="lab4">${T('Selected work','精選作品')}</p><h2><b>${T('Recent projects','最近的作品')}</b></h2>
+    <div class="rows4">${['fitness','gov','designops','thai','toeic'].map(row4).join('')}</div>
+    <p class="mid4"><a class="b4 l" href="#work">${T('View all projects','看全部作品')} <span aria-hidden="true">↗</span></a></p></div></section>
+
+  <section class="sec4"><div class="wrap"><p class="lab4">${T('What I do','我的工作')}</p><h2>${T('What I do, <b>in four ways</b>','我最常做的<b>四件事</b>')}</h2>
+    <div class="serv4 s21">${serv.map((s,i)=>`<a href="#${['gov','toeic','fitness','designops'][i]}"><div class="top4"><svg viewBox="0 0 24 24" aria-hidden="true">${IC4[i]}</svg><span>${s[0][k]}</span></div><h3>${s[1][k]}</h3><p>${s[2][k]}</p></a>`).join('')}</div></div></section>
+
+  <section class="sec4" id="quiz"><div class="wrap"><p class="lab4">${T('A real A/B test','真實的 A/B 測試')}</p><h2>${T('Which one <b>won?</b>','猜猜看，<b>哪一版贏了？</b>')}</h2>
+    <div class="quiz4"><div class="ask4"><div class="q4"><strong>A / B</strong><p>${T('One fitness course, two sales pages. Here is the same section from each. Which page got more people to add the course to their cart?','同一堂健身課，兩個版本的銷售頁，這裡各放一段。你覺得哪一頁讓更多人加入購物車？點一個看答案。')}</p></div><div id="quizAns" tabindex="-1" aria-live="polite"></div></div>
+    ${pick('A','ab-a.jpg',T('Version A: orange heading bar, four framed photos on a light grey background','A 版：橘色標題列，淺灰底上有四張白框照片'),'3.37%')}${pick('B','ab-b.jpg',T('Version B: bright green heading box, larger photos with short captions','B 版：亮綠色標題框，照片比較大，搭配簡短說明'),'9.23%')}</div></div></section>
+
+  <div class="ribs4" aria-hidden="true"><div class="rib4 a"><div class="run21"><span>${rib}<i>//</i></span><span>${rib}<i>//</i></span></div></div><div class="rib4 b"><div class="run21"><span>${rib}<i>//</i></span><span>${rib}<i>//</i></span></div></div></div>
+
+  <section class="sec4"><div class="wrap"><p class="lab4">${T('How I work','我怎麼工作')}</p><h2>${T('Where do <b>visitors leave?</b>','訪客滑到哪裡<b>就離開了？</b>')}</h2>
+    <div class="num17" id="num17">${tale.map((t,i)=>`<button type="button" class="st17" aria-expanded="${i===0}"><span class="n17" aria-hidden="true">${i+1}</span><span class="d17"><strong>${t[0][k]}</strong><span>${t[1][k]}</span></span></button>`).join('')}</div>
+    <p class="more18"><a class="go4" href="#thai">${T('Read the full story','看完整過程')} <span class="arrow" aria-hidden="true">→</span></a></p></div></section>
+
+  <section class="sec4"><div class="wrap about4"><div><p class="lab4">${T('About','關於我')}</p><p class="say4">${T('My favourite layout once lost an A/B test. Now I look at where people pause <b>before deciding what to test next.</b>','我最看好的版面，也曾在 A/B 測試中輸了。從那之後，我會先看使用者在哪裡停下來，<b>再決定下一步要驗證什麼。</b>')}</p><a class="b4 l" href="#about"><img class="face21" src="${IMG}me/head.webp" alt="">${T('More about me','更多關於我')}</a></div>
+    <div class="nums4">${[['21',T('A/B tests','次 A/B 測試')],['43+',T('courses, one identity','堂課共用一套識別')],['11',T('AI tools built','個 AI 工具')],['13',T('projects on this site','件作品收錄在這裡')]].map(n=>`<div><strong>${n[0]}</strong><span>${n[1]}</span></div>`).join('')}</div></div></section>
+
+  <section class="sec4 last4"><div class="rip10" aria-hidden="true"><svg viewBox="0 0 2880 90" width="2880" height="90"><path d="M0 90L0 54.9L4 55.6L8 56.6L12 56.3L16 55.2L20 55.5L24 56.9L28 57.6L32 57.7L36 57.9L40 57.7L44 57.4L48 57.8L52 58.5L56 58.8L60 58.7L64 58.7L68 58.5L72 58.2L76 57.6L80 56.9L84 56.6L88 56.5L92 56.5L96 56.5L100 56.6L104 56.9L108 57.3L112 58.6L116 60.3L120 60.9L124 60.9L128 61.8L132 63.0L136 64.2L140 65.5L144 66.8L148 68.5L152 70.3L156 71.4L160 72.0L164 73.0L168 74.2L172 75.1L176 75.4L180 75.7L184 76.3L188 76.7L192 76.9L196 76.8L200 76.8L204 77.0L208 76.8L212 76.5L216 75.9L220 75.9L224 76.0L228 75.1L232 73.7L236 72.7L240 71.4L244 70.4L248 70.1L252 69.7L256 68.5L260 67.3L264 66.9L268 67.0L272 66.7L276 66.1L280 65.7L284 66.1L288 66.3L292 65.6L296 64.7L300 65.1L304 66.2L308 66.6L312 66.1L316 66.3L320 67.9L324 69.2L328 69.2L332 68.9L336 68.6L340 67.8L344 67.8L348 69.0L352 69.4L356 68.6L360 67.8L364 67.8L368 67.7L372 67.3L376 66.7L380 66.5L384 67.2L388 67.1L392 65.6L396 64.2L400 64.3L404 64.5L408 63.6L412 62.4L416 61.9L420 62.0L424 61.9L428 61.1L432 60.6L436 60.2L440 59.7L444 60.0L448 61.0L452 60.8L456 60.0L460 59.4L464 58.3L468 57.4L472 57.7L476 58.2L480 57.4L484 56.2L488 54.7L492 52.1L496 50.1L500 48.2L504 46.4L508 45.4L512 44.6L516 42.7L520 40.4L524 39.0L528 38.4L532 37.3L536 35.4L540 33.5L544 32.0L548 30.5L552 28.5L556 26.4L560 24.7L564 23.4L568 22.3L572 21.4L576 20.9L580 20.3L584 19.7L588 19.2L592 18.7L596 17.9L600 16.6L604 15.2L608 13.5L612 11.7L616 10.0L620 8.3L624 7.4L628 7.3L632 6.4L636 4.5L640 3.5L644 3.2L648 3.0L652 2.5L656 2.1L660 2.0L664 2.1L668 1.9L672 1.6L676 1.6L680 2.3L684 3.2L688 3.6L692 4.1L696 5.6L700 7.4L704 9.5L708 12.2L712 14.6L716 17.0L720 19.1L724 21.2L728 23.3L732 24.8L736 25.6L740 27.3L744 29.8L748 31.7L752 33.3L756 34.8L760 36.0L764 37.0L768 37.3L772 36.6L776 36.9L780 37.7L784 38.3L788 39.1L792 39.7L796 39.8L800 40.0L804 39.6L808 38.5L812 38.5L816 39.3L820 39.8L824 40.5L828 41.2L832 41.5L836 41.8L840 41.9L844 41.8L848 41.8L852 41.4L856 41.4L860 41.9L864 42.4L868 42.5L872 42.6L876 43.4L880 44.7L884 45.7L888 46.7L892 47.7L896 49.1L900 50.2L904 50.5L908 50.7L912 51.0L916 51.1L920 51.4L924 51.5L928 51.9L932 52.4L936 52.8L940 53.4L944 54.1L948 54.1L952 53.8L956 53.7L960 53.5L964 53.6L968 54.9L972 56.1L976 56.3L980 56.3L984 56.9L988 57.6L992 57.6L996 56.6L1000 56.0L1004 55.6L1008 55.2L1012 54.6L1016 53.9L1020 53.8L1024 53.9L1028 53.9L1032 54.1L1036 54.1L1040 53.9L1044 53.7L1048 53.2L1052 52.6L1056 52.2L1060 51.7L1064 51.5L1068 51.0L1072 51.0L1076 52.4L1080 53.6L1084 53.6L1088 53.6L1092 54.3L1096 55.1L1100 55.8L1104 56.0L1108 56.5L1112 57.1L1116 57.5L1120 58.3L1124 59.1L1128 59.7L1132 60.9L1136 61.2L1140 60.9L1144 61.0L1148 61.2L1152 61.4L1156 61.5L1160 61.4L1164 60.8L1168 59.5L1172 58.4L1176 57.1L1180 55.9L1184 55.2L1188 54.3L1192 52.2L1196 50.0L1200 48.8L1204 48.0L1208 46.4L1212 44.4L1216 42.6L1220 40.9L1224 39.3L1228 37.6L1232 36.0L1236 35.1L1240 34.3L1244 33.9L1248 34.2L1252 34.3L1256 33.9L1260 33.7L1264 34.6L1268 35.9L1272 36.5L1276 36.8L1280 37.7L1284 39.1L1288 40.2L1292 41.2L1296 42.1L1300 42.5L1304 42.9L1308 43.4L1312 43.9L1316 44.3L1320 44.4L1324 44.9L1328 45.8L1332 46.6L1336 47.8L1340 49.2L1344 49.1L1348 48.0L1352 47.6L1356 47.5L1360 47.3L1364 47.2L1368 47.1L1372 46.7L1376 46.2L1380 45.7L1384 45.3L1388 44.2L1392 42.4L1396 41.0L1400 40.8L1404 40.6L1408 38.7L1412 36.7L1416 36.6L1420 37.5L1424 37.3L1428 36.8L1432 36.5L1436 37.0L1440 37.4L1444 36.8L1448 36.2L1452 37.0L1456 38.5L1460 39.4L1464 40.5L1468 41.3L1472 41.4L1476 41.5L1480 41.2L1484 40.7L1488 41.5L1492 43.1L1496 43.7L1500 44.3L1504 44.7L1508 44.0L1512 43.5L1516 44.6L1520 46.0L1524 45.8L1528 44.9L1532 44.8L1536 45.2L1540 45.6L1544 47.1L1548 48.4L1552 48.8L1556 49.2L1560 49.6L1564 50.2L1568 50.4L1572 50.1L1576 50.1L1580 50.2L1584 50.3L1588 50.3L1592 50.2L1596 50.7L1600 51.4L1604 51.9L1608 52.9L1612 53.3L1616 53.1L1620 52.8L1624 53.2L1628 53.5L1632 53.0L1636 51.7L1640 51.4L1644 51.9L1648 51.8L1652 51.3L1656 50.7L1660 49.2L1664 47.4L1668 46.9L1672 47.1L1676 46.2L1680 44.2L1684 42.9L1688 42.2L1692 41.4L1696 40.5L1700 39.6L1704 39.3L1708 39.5L1712 38.8L1716 37.4L1720 36.6L1724 37.4L1728 38.0L1732 36.6L1736 34.8L1740 34.7L1744 35.4L1748 34.9L1752 33.9L1756 33.0L1760 31.8L1764 30.6L1768 29.6L1772 28.7L1776 27.8L1780 27.0L1784 25.9L1788 24.5L1792 23.2L1796 21.4L1800 20.0L1804 19.9L1808 20.1L1812 19.2L1816 17.8L1820 17.2L1824 17.1L1828 16.9L1832 16.5L1836 16.3L1840 16.8L1844 17.5L1848 17.4L1852 16.9L1856 17.2L1860 18.3L1864 18.9L1868 18.4L1872 18.2L1876 19.1L1880 20.1L1884 21.0L1888 22.0L1892 22.5L1896 22.6L1900 22.8L1904 23.1L1908 23.3L1912 22.5L1916 21.5L1920 21.6L1924 22.3L1928 22.3L1932 22.3L1936 22.3L1940 21.4L1944 20.9L1948 21.2L1952 21.5L1956 22.2L1960 23.4L1964 24.3L1968 25.5L1972 26.4L1976 26.5L1980 26.6L1984 26.8L1988 26.7L1992 26.8L1996 26.9L2000 26.9L2004 27.3L2008 27.5L2012 27.2L2016 27.1L2020 27.4L2024 27.7L2028 28.0L2032 28.3L2036 28.5L2040 29.0L2044 28.9L2048 28.5L2052 27.9L2056 27.6L2060 27.2L2064 26.5L2068 25.3L2072 25.0L2076 25.4L2080 25.5L2084 25.8L2088 26.0L2092 25.9L2096 25.7L2100 25.8L2104 26.2L2108 26.4L2112 26.5L2116 26.7L2120 25.7L2124 24.9L2128 25.3L2132 25.8L2136 25.4L2140 24.7L2144 24.0L2148 23.2L2152 22.6L2156 22.5L2160 22.5L2164 22.9L2168 23.6L2172 23.7L2176 23.6L2180 23.5L2184 22.6L2188 22.2L2192 22.3L2196 22.1L2200 21.8L2204 21.4L2208 21.3L2212 21.7L2216 21.6L2220 21.0L2224 21.0L2228 21.1L2232 21.4L2236 22.5L2240 23.7L2244 24.2L2248 24.3L2252 24.6L2256 24.8L2260 25.1L2264 26.3L2268 27.4L2272 28.2L2276 29.2L2280 29.4L2284 29.3L2288 29.4L2292 29.4L2296 29.3L2300 28.4L2304 27.7L2308 27.9L2312 28.3L2316 28.1L2320 27.9L2324 27.6L2328 27.4L2332 26.9L2336 25.8L2340 24.7L2344 23.4L2348 21.9L2352 21.5L2356 22.0L2360 21.2L2364 19.3L2368 18.1L2372 18.1L2376 18.0L2380 17.2L2384 16.3L2388 16.2L2392 16.6L2396 16.5L2400 15.9L2404 15.9L2408 15.9L2412 16.0L2416 16.8L2420 17.7L2424 18.1L2428 18.6L2432 18.9L2436 19.5L2440 19.6L2444 18.9L2448 18.3L2452 18.5L2456 18.8L2460 18.9L2464 18.7L2468 19.2L2472 20.2L2476 21.0L2480 20.7L2484 20.5L2488 21.7L2492 23.0L2496 23.5L2500 24.1L2504 24.5L2508 23.6L2512 23.8L2516 25.6L2520 27.0L2524 27.4L2528 27.5L2532 27.7L2536 27.7L2540 27.7L2544 27.0L2548 27.0L2552 28.4L2556 29.8L2560 30.7L2564 31.7L2568 32.5L2572 33.1L2576 33.8L2580 34.8L2584 35.2L2588 35.2L2592 35.0L2596 34.5L2600 34.0L2604 34.4L2608 35.3L2612 35.9L2616 35.6L2620 36.2L2624 37.7L2628 39.2L2632 40.8L2636 42.4L2640 43.5L2644 44.5L2648 45.5L2652 46.9L2656 47.8L2660 47.9L2664 48.1L2668 48.6L2672 49.1L2676 49.6L2680 50.1L2684 50.5L2688 51.1L2692 51.2L2696 50.1L2700 48.9L2704 48.4L2708 47.9L2712 46.7L2716 45.2L2720 43.7L2724 42.0L2728 40.3L2732 38.7L2736 37.0L2740 35.0L2744 33.0L2748 31.2L2752 29.3L2756 27.8L2760 27.0L2764 26.1L2768 25.3L2772 24.6L2776 24.0L2780 23.5L2784 23.7L2788 24.3L2792 24.1L2796 23.5L2800 23.0L2804 23.3L2808 23.4L2812 22.7L2816 22.0L2820 21.5L2824 20.9L2828 20.6L2832 20.5L2836 20.3L2840 19.2L2844 18.3L2848 17.7L2852 17.1L2856 17.0L2860 17.4L2864 17.0L2868 16.0L2872 15.4L2876 16.2L2880 16.8L2880 90Z" fill="#fff"/></svg></div><div class="wrap"><div class="cta4"><p>${T('Brand and growth designer','品牌與成長設計師')}</p><h2>${T('Say ','期待')}<span class="me4 hd10" aria-hidden="true"><i></i></span>${T(' hello','認識你')}</h2><p class="c4">${T('If your team is hiring a brand or growth designer, I’d love to hear from you.','如果團隊需要品牌或成長設計師，歡迎來信，我很樂意分享作品與經驗。')}</p><div class="btns4"><a class="b4 w" href="mailto:${EMAIL}">${AV4}${EMAIL}</a><a class="b4 o" href="${T('kelly-yang-resume.pdf','kelly-yang-resume-zh.pdf')}" target="_blank" rel="noopener">${T('Résumé PDF','下載履歷')} <span aria-hidden="true">↗</span></a></div></div></div></section>
+  </div>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-pick]'); if(!b)return;
+  const q=document.getElementById('quiz'), win=b.dataset.pick==='B', ans=document.getElementById('quizAns');
+  if(q.classList.contains('done'))return;
+  q.classList.add('done');
+  q.querySelectorAll('[data-pick]').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.toggle('won',x.dataset.pick==='B');x.querySelector('.v2-rate').hidden=false;});
+  ans.innerHTML=`<h3>${win?T('Yes, B won','答對了，是 B'):T('It was B','其實是 B')}</h3>
+    <p>${T('I replaced 23 static images with a responsive sales page built in HTML and CSS. In a two-week A/B test with 2,563 visitors, more people added to cart on the new page. The difference in purchase rates was not statistically significant.','我用 HTML 和 CSS 把 23 張切圖重做成響應式銷售頁。2,563 位訪客參與了兩週的 A/B 測試，新版的加入購物車率較高，購買率差異則未達統計顯著。')}</p>
+    <a class="link" href="#fitness">${T('See how I redesigned it','看我怎麼改這一頁')} <span class="arrow">→</span></a>`;
+});
 function homeEn(){
   return `<div>
   <section class="hero hero3"><div class="wrap">
-    <h1 class="split">I design brands and build AI tools.</h1>
+    <h1 class="split">I design brands and test what drives growth.</h1>
     <div class="hero-sub">
-      <div><p>I’m Kelly Yang, a Brand Growth Designer at WORD UP. I design course identities and sales pages, then run A/B tests to see what helps students decide to enrol. The courses I’ve worked on have generated over NT$90 million in sales.</p>
-      <p>I use AI to explore visual ideas and help write code. I’ve also built 11 AI tools for our marketing, course and video teams.<br><a class="link ai-more" href="#designops">How I use AI in my work <span aria-hidden="true">→</span></a></p></div>
+      <div><p>I’m Kelly Yang. At WORD UP, I create brand identities and design websites. I use interviews and A/B tests to understand what shapes people’s decisions.</p>
+      <p>I also build AI tools that help teams create on-brand materials independently.<br><a class="link ai-more" href="#designops">How I use AI in my work <span aria-hidden="true">→</span></a></p></div>
       <p class="meta here">Taipei, <span id="clock">--:--</span></p>
     </div>
   </div></section>
@@ -1470,7 +2160,7 @@ function homeEn(){
     <p class="spirit-lede">When I review a sales page, I ask a simple question. Can someone tell whether this course is right for them?</p>
     <div class="prin">
       <div class="row"><h3>Start with what feels familiar</h3><p>For exam prep, I looked at the law books candidates use every day. For a fitness course, I took my cues from the lighting in the gym where we shot the photos.</p></div>
-      <div class="row"><h3>Test the design I prefer</h3><p>A layout I liked once lost an A/B test. Now I use session recordings to spot where people leave, change that part of the page and compare the two versions against a metric the team agrees on in advance.</p></div>
+      <div class="row"><h3>My favourite layout once lost an A/B test</h3><p>Since then, I’ve paid closer attention to where people pause and what they compare before the team decides what to test next. I’ve worked on 21 A/B tests at WORD UP.</p></div>
       <div class="row"><h3>Build tools for the people who use them</h3><p>A course coordinator used to need a designer to turn a course outline into a page. I built an AI tool that takes the outline, applies the right subject colours and creates a page the team can edit.</p></div>
       <div class="row"><h3>Bring a recommendation to the team</h3><p>I used to start with the layout someone requested. Now I look at who the course is for and where potential students drop off. I bring the team a few options, explain the trade-offs and recommend one.</p></div>
     </div>
@@ -1488,10 +2178,10 @@ function homeEn(){
 function homeZh(){
   return `<div>
   <section class="hero hero3"><div class="wrap">
-    <h1 class="split" data-seg="我做|品牌|設計，||也開發| AI |工具">我做品牌設計，<br class="hbr">也開發 AI 工具</h1>
+    <h1 class="split" data-seg="我做|品牌|設計，||也用|數據|驗證設計成效">我做品牌設計，<br class="hbr">也用數據驗證設計成效</h1>
     <div class="hero-sub">
-      <div><p>我是楊芷瑄（Kelly），在 WORD UP 擔任 Brand Growth Designer。我負責線上課程的品牌與銷售頁設計，也用 <span style="white-space:nowrap">A/B</span> 測試了解哪些資訊會影響學員報名。我參與設計的課程累計營收超過新台幣 9,000 萬元。</p>
-      <p>我用 AI 生成提案圖、協助寫網頁，也為行銷、課程和影音團隊開發了 11 個 AI 工具。<br><a class="link ai-more" href="#designops">看我怎麼用 AI 做專案 <span aria-hidden="true">→</span></a></p></div>
+      <div><p>我是楊芷瑄 Kelly，在 WORD UP 負責品牌識別與網頁設計。我透過訪談和 <span style="white-space:nowrap">A/B</span> 測試，了解哪些資訊會影響使用者的選擇。</p>
+      <p>我也開發 AI 工具，讓團隊能依照品牌規範自行製作素材。<br><a class="link ai-more" href="#designops">看我怎麼用 AI 做專案 <span aria-hidden="true">→</span></a></p></div>
       <p class="meta here">台北 <span id="clock">--:--</span></p>
     </div>
   </div></section>
@@ -1511,7 +2201,7 @@ function homeZh(){
     <p class="spirit-lede">每次檢查銷售頁，我都會問自己，看完這一頁，學員能不能判斷這堂課適不適合自己？</p>
     <div class="prin">
       <div class="row"><h3>從學員熟悉的事物找靈感</h3><p>做公職課程時，我翻了考生常讀的法律用書。設計健身課時，我到現場看過燈光，才決定把原本的米白底換成深灰色。</p></div>
-      <div class="row"><h3>喜歡的版本，也要拿去測試</h3><p>有一次，我最看好的版面在 A/B 測試裡輸了。現在我會先看操作錄影，找出訪客在哪裡離開，再針對那一段做改版。測試前，團隊會先講好用哪個指標判斷成效。</p></div>
+      <div class="row"><h3>我最看好的版面，<span style="display:inline-block">也曾在 A/B 測試中輸了</span></h3><p>那次之後，我開始先看訪客在哪裡停下來、反覆比較哪些資訊，再和團隊決定下一步要驗證什麼。在 WORD UP，我參與了 21 次 A/B 測試。</p></div>
       <div class="row"><h3>從同事每天遇到的問題開始</h3><p>以前課程同事拿到課綱，得等設計師排好銷售頁。我把公職課的配色和版型寫進 AI 工具。現在同事輸入科目和課綱，就能自己做出第一版。</p></div>
       <div class="row"><h3>提案時，說清楚我會怎麼選</h3><p>以前收到需求，我會直接開始排版。現在我會先確認這堂課想吸引誰、訪客又在哪裡離開。跟團隊討論時，我會把幾個做法的利弊攤開來談，也說明我最建議哪一個。</p></div>
     </div>
@@ -1530,7 +2220,7 @@ function wk(id){
   const c=CASES[id], m=META[id];
   return `<a class="wk" href="#${id}" data-vt="${id}" aria-label="${ttl(id)}: ${headOf(id)}">
     <div class="wk-img">${thumbOf(id)}</div>
-    <div class="wk-t"><h3>${ttl(id)}${c.locked?` <span aria-label="${T('Password protected','需要密碼')}">🔒</span>`:''}</h3><span class="yr">${m.year}</span><span class="hd">${headOf(id)}</span><span class="wgo">${c.locked?T('Read summary','查看摘要'):T('View case study','查看案例')} <span class="arrow" aria-hidden="true">→</span></span></div>
+    <div class="wk-t"><h3>${ttl(id)}${c.locked?` <span aria-label="${T('Password protected','需要密碼')}"><svg class="lk15" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.500 10.500V7.500a3.500 3.500 0 0 1 7 0v3"/></svg></span>`:''}</h3><span class="yr">${m.year}</span><span class="hd">${headOf(id)}</span><span class="wgo">${c.locked?T('Read summary','查看摘要'):T('View case study','查看案例')} <span class="arrow" aria-hidden="true">→</span></span></div>
   </a>`;
 }
 function workPage(){
@@ -1546,12 +2236,14 @@ function workPage(){
   <section></section></div>`;
 }
 function renderWork(){
-  const ids=ORDER.filter(id=>workFilter==='All'||META[id].tags.includes(workFilter));
+  const lead={'Brand systems':['gov','toeic','brand'],'Sales pages':['thai','launches','fitness'],'A/B tested':['fitness','experiments','thai'],'AI & ops':['designops','gov']}[workFilter]||[];
+  const rank=id=>lead.includes(id)?lead.indexOf(id):99+ORDER.indexOf(id);
+  const ids=ORDER.filter(id=>workFilter==='All'||META[id].tags.includes(workFilter)).sort((a,b)=>rank(a)-rank(b));
   const box=document.getElementById('workItems'); if(!box) return;
   if(!ids.length){box.innerHTML=`<p class="empty">${T('Nothing here yet.','這個分類還沒有作品。')}</p>`;return;}
   box.innerHTML = workView==='grid'
-    ? `<div class="wks">${ids.map(wk).join('')}</div>`
-    : `<div class="list">${ids.map(id=>{const c=CASES[id],m=META[id];return `<a class="lrow" href="#${id}" data-peek="${id}"><span class="yr">${m.year}</span><span class="tn">${thumbOf(id)}</span><span><h3>${ttl(id)}${c.locked?' 🔒':''}</h3></span><span class="o">${headOf(id)}</span><span class="r">${ZH()?ZH_RESULT[id]||m.result:m.result}</span></a>`}).join('')}</div>`;
+    ? `<div class="s4rows rows4">${ids.map(row4).join('')}</div>`
+    : `<div class="list">${ids.map(id=>{const c=CASES[id],m=META[id];return `<a class="lrow" href="#${id}" data-peek="${id}"><span class="yr">${m.year}</span><span class="tn">${small15(id)}</span><span class="ti"><h3>${ttl(id)}${c.locked?' <svg class="lk15" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.500 10.500V7.500a3.500 3.500 0 0 1 7 0v3"/></svg>':''}</h3></span><span class="o">${headOf(id)}</span><span class="r">${ZH()?ZH_RESULT[id]||m.result:m.result}</span></a>`}).join('')}</div>`;
 }
 function bindWork(){
   document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{workFilter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderWork();}));
@@ -1562,28 +2254,18 @@ function bindWork(){
 function aboutPage(){
   if(ZH()) return aboutPageZh();
   return `<div>
-  <div class="wrap page-head"><h1>About</h1></div>
+  <div class="wrap page-head about-page"><h1 aria-label="Hello, I’m Kelly">Hello <span class="me4 hd10" aria-hidden="true"><i></i></span> I’m Kelly</h1></div>
   <div class="wrap">
     <div class="about-grid">
       <figure class="photo"><img src="${IMG}kelly.jpg" alt="Portrait of Kelly Yang"></figure>
-      <div class="about-body">
-        <p class="lead">Once a page goes live, what I care about most is where students still get stuck.</p>
-        <p>Once, the layout I liked best lost an A/B test. Since then, I watch how students use a page before deciding what to change.</p>
-        <p>I’m Chih-Hsuan (Kelly) Yang <span lang="zh-Hant">楊芷瑄</span>, a Brand Growth Designer at WORD UP and KIAO. I lead the design for course launches, from the first visual concept to the sales page, emails and social posts.</p>
-        <p>For the WORD UP × KIAO rebrand, I worked out the direction with my manager and turned each round of feedback into clear changes. Afterwards I turned the rules into three resources for the team: brand guidelines for everyone, a visual system for designers and AI, and a Brand Center for finding assets.</p>
-        <p>Launch isn’t the finish line. I watch session recordings and run A/B tests to check that students understand the page and want to enrol. When marketing or video colleagues need new materials, they can use the AI tools I built to make them on brand.</p>
-        <p lang="zh-Hant" class="zh">我是楊芷瑄，在聰明學習（WORD UP／KIAO）負責線上課程的品牌和銷售頁設計。我也開發了 11 個 AI 工具，供行銷、課程和影音團隊使用。歡迎用中文或英文聯絡我。</p>
-        <div class="facts2" style="grid-template-columns:1fr">
-          <div><h4>Experience</h4><ul><li><strong style="font-weight:500">Brand Growth Designer</strong> · WORD UP / KIAO · 2024–</li><li style="color:var(--ink-2)">Brand systems, sales pages, campaigns and A/B testing across English, exam-prep and lifestyle courses</li><li style="margin-top:14px"><strong style="font-weight:500">Visual Design Intern</strong> · 知識衛星 · 2023–2024</li><li style="color:var(--ink-2)">Course visuals, teaching slides, website and social ads</li><li style="margin-top:14px"><strong style="font-weight:500">Visual Designer</strong> · OpenHCI Workshop · 2023</li><li style="color:var(--ink-2)">Brand identity, website and event visuals for the 13th workshop, “UNITY”</li></ul></div>
-        </div>
-        <div class="facts2">
-          <div><h4>Capabilities</h4><ul><li>Brand identity and design systems</li><li>Art direction and set styling</li><li>Sales pages and landing pages</li><li>Conversion design and A/B testing</li><li>User surveys and interviews</li><li>Freelance coordination and shoot planning</li><li>AI image generation and web development</li></ul></div>
-          <div><h4>Tools</h4><ul><li>Figma, Adobe Creative Cloud</li><li>Microsoft Clarity, GA4, BigQuery</li><li>GrowthBook</li><li>HTML, CSS, Claude</li></ul></div>
-        </div>
-      </div>
+      <div class="about-body a21"><p class="say21">I care how a design looks. <b>I&nbsp;also care whether it works.</b></p><p>I’m Kelly, Brand Growth Designer at WORD UP / KIAO. I work on brand identity, web design and visual systems.</p><p>After launch, I use interviews, behavior analysis and A/B tests to learn how people make decisions. I also turn repetitive design work into AI tools, so the team can create content more efficiently.</p></div>
     </div>
   </div>
   <section><div class="wrap">
+    <div class="sec-head"><h2>Experience</h2></div>
+    <ul class="xp21"><li><span class="y21">2024–</span><strong>Brand Growth Designer</strong><span>WORD UP / KIAO</span><span class="d21">Brand systems, sales pages, campaigns and A/B testing</span></li><li><span class="y21">2023–2024</span><strong>Visual Design Intern</strong><span>知識衛星</span><span class="d21">Course visuals, teaching slides, website and social ads</span></li><li><span class="y21">2023</span><strong>Visual Designer</strong><span>OpenHCI Workshop</span><span class="d21">“UNITY” identity, website and event visuals</span></li><li class="t21"><span class="y21">Tools</span><span class="w21">Figma, Adobe Creative Cloud, HTML, CSS, Claude, Microsoft Clarity, GA4, BigQuery, GrowthBook</span></li></ul>
+  </div></section>
+  <section class="n21"><div class="wrap">
     <div class="sec-head"><h2>How I work</h2></div>
     <div class="prin">
       <div class="row"><h3>Choosing a visual direction</h3><p>I look at what students already recognise. Law books helped me choose type and colours for exam prep, while a visit to the gym changed the palette for a fitness course.</p></div>
@@ -1595,7 +2277,7 @@ function aboutPage(){
   <section style="padding-top:0"><div class="wrap">
     <div class="sec-head"><h2>How I work with others</h2></div>
     <div class="prin">
-      <div class="row"><h3>Interviewing students</h3><p>I send surveys after purchase and tailor interview questions to each student. On one course, students were more worried about results than price, so we added scores from before and after the course. Another interview uncovered translation errors in the question bank, which I passed on to the content team.</p></div>
+      <div class="row"><h3>Interviewing students</h3><p>I send surveys after purchase and tailor interview questions to each student. One interview uncovered translation errors in the question bank, which I passed on to the content team.</p></div>
       <div class="row"><h3>Working with freelance designers and photographers</h3><p>I write the brief, compare quotes and agree on deadlines, revisions and rights to source files before work begins. I collect feedback from everyone involved and send one set of notes. I also wrote our team’s guide to working with freelance designers.</p></div>
       <div class="row"><h3>Agreeing on components with engineers</h3><p>The engineers and I agreed on spacing and components for the website and blog. We used their existing library and adapted the templates to the way editors, marketers and course teams publish content.</p></div>
       <div class="row"><h3>Explaining test results</h3><p>At our weekly design sessions, I explain what we tested, what we learned and what I recommend doing next. I also wrote a short guide to A/B testing for colleagues who rarely work with statistics.</p></div>
@@ -1605,42 +2287,33 @@ function aboutPage(){
 
 function contactPage(){
   if(ZH()) return contactPageZh();
-  return `<div><section class="contact"><div class="wrap">
+  return `<div><section class="contact"><div class="wrap"><div class="box4">
     <h1>I’m open to new roles.<br>Let’s talk.</h1>
     <div class="cta"><a class="fb solid" href="mailto:${EMAIL}">Email me</a><a class="fb" href="kelly-yang-resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a></div>
+    <picture><source media="(prefers-reduced-motion:reduce)" srcset="${IMG}me/desk.webp"><img class="desk15" src="${IMG}me/desk-typing.webp" width="848" height="615" alt=""></picture>
     <div class="lines">
-      <div><span class="meta">Email</span><span class="v" id="mail">${EMAIL}</span><button class="copy" data-copy="mail" type="button">Copy address</button></div>
-      <div><span class="meta">LinkedIn</span><a class="v link" href="https://www.linkedin.com/in/chihhsuanyang/" target="_blank" rel="noopener">chihhsuanyang</a></div>
+      <div><span class="meta">Email</span><span class="v" id="mail">${EMAIL}</span><button class="copy" data-copy="mail" type="button" aria-label="Copy email address">Copy</button></div>
+      <div><span class="meta">LinkedIn</span><a class="v link" href="https://www.linkedin.com/in/chihhsuanyang/" target="_blank" rel="noopener">chihhsuanyang <span aria-hidden="true">↗</span></a></div>
       <div><span class="meta">Based in</span><span class="v">Taipei · English and Mandarin</span></div>
-      <div><span class="meta">Résumé</span><a class="v link" href="kelly-yang-resume.pdf" target="_blank" rel="noopener">Download PDF</a></div>
     </div>
-    <div class="toss" id="toss"><p class="toss-say">What I work on</p></div>
+    <div class="skill15"><div><h2>Brand and visuals</h2><ul><li>Brand identity</li><li>Key visuals</li><li>Art direction</li><li>Design systems</li><li>Moodboards</li><li>Set styling</li></ul></div><div><h2>Web and ads</h2><ul><li>Sales pages</li><li>Ad creative</li><li>Figma</li><li>HTML/CSS</li></ul></div><div><h2>Research and AI</h2><ul><li>User interviews</li><li>A/B testing</li><li>GA4</li><li>Clarity</li><li>AI tools</li><li>AI image generation</li></ul></div></div></div>
   </div></section></div>`;
 }
 
 function aboutPageZh(){
   return `<div>
-  <div class="wrap page-head"><h1>關於</h1></div>
+  <div class="wrap page-head about-page"><h1 aria-label="嗨，我是芷瑄">嗨<span class="me4 hd10" aria-hidden="true"><i></i></span>我是芷瑄</h1></div>
   <div class="wrap">
     <div class="about-grid">
       <figure class="photo"><img src="${IMG}kelly.jpg" alt="楊芷瑄的照片"></figure>
-      <div class="about-body">
-        <p class="lead">頁面上線後，我最在意的是：學員看完還卡在哪裡？</p>
-        <p>有一次我最看好的版面在 A/B 測試輸了。從那之後，我會先看學員怎麼用，再決定怎麼改。</p>
-        <p>我是楊芷瑄 Kelly，在 WORD UP 和 KIAO 當 Brand Growth Designer。一堂課從品牌識別、主視覺，到銷售頁、電子報和社群素材，都是我在帶。</p>
-        <p>品牌改版時，我和主管一起討論方向，並把每輪意見整理成清楚的修改。改版後，我把規則整理成三份給團隊用：給所有人看的視覺規範、給設計師和 AI 看的 Visual System，還有隨時能找素材的 Brand Center。</p>
-        <p>頁面上線不代表做完。我會看學員的操作錄影、跑 A/B 測試，確認他們真的看懂、願意報名。行銷和影音同事要做素材時，也能直接用我開發的 AI 工具，照品牌規則產出。</p>
-        <div class="facts2" style="grid-template-columns:1fr">
-          <div><h4>經歷</h4><ul><li><strong style="font-weight:500">Brand Growth Designer</strong>｜WORD UP／KIAO｜2024–</li><li style="color:var(--ink-2)">負責英文、考試和生活類課程的品牌系統、銷售頁、活動與 A/B 測試</li><li style="margin-top:14px"><strong style="font-weight:500">視覺設計實習生</strong>｜知識衛星｜2023–2024</li><li style="color:var(--ink-2)">課程視覺、教學簡報、官網與社群廣告素材</li><li style="margin-top:14px"><strong style="font-weight:500">視覺設計師</strong>｜OpenHCI 人機互動工作坊｜2023</li><li style="color:var(--ink-2)">第 13 屆工作坊「UNITY」品牌識別、網站與活動視覺</li></ul></div>
-        </div>
-        <div class="facts2">
-          <div><h4>能力</h4><ul><li>品牌識別與設計系統</li><li>美術指導與場景佈置</li><li>銷售頁與活動頁</li><li>轉換設計與 A/B 測試</li><li>使用者問卷與訪談</li><li>外包協作與拍攝規劃</li><li>AI 生圖與網頁製作</li></ul></div>
-          <div><h4>工具</h4><ul><li>Figma、Adobe Creative Cloud</li><li>Microsoft Clarity、GA4、BigQuery</li><li>GrowthBook</li><li>HTML、CSS、Claude</li></ul></div>
-        </div>
-      </div>
+      <div class="about-body a21"><p class="say21"><span>我在意設計好不好看</span><b>也在意它有沒有效</b></p><p>我是 Kelly，現任 WORD UP／KIAO 的 Brand Growth Designer，負責品牌識別、網頁設計與視覺系統的建立。</p><p>設計上線後，我會透過使用者訪談、行為分析和 A/B 測試，了解人們怎麼做決定。我也把重複的設計工作做成 AI 工具，讓團隊能更有效率地製作內容。</p></div>
     </div>
   </div>
   <section><div class="wrap">
+    <div class="sec-head"><h2>經歷</h2></div>
+    <ul class="xp21"><li><span class="y21">2024–</span><strong>Brand Growth Designer</strong><span>WORD UP／KIAO</span><span class="d21">品牌系統、銷售頁、活動與 A/B 測試</span></li><li><span class="y21">2023–2024</span><strong>視覺設計實習生</strong><span>知識衛星</span><span class="d21">課程視覺、教學簡報、官網與社群廣告素材</span></li><li><span class="y21">2023</span><strong>視覺設計師</strong><span>OpenHCI 人機互動工作坊</span><span class="d21">「UNITY」品牌識別、網站與活動視覺</span></li><li class="t21"><span class="y21">工具</span><span class="w21">Figma、Adobe Creative Cloud、HTML、CSS、Claude、Microsoft Clarity、GA4、BigQuery、GrowthBook</span></li></ul>
+  </div></section>
+  <section class="n21"><div class="wrap">
     <div class="sec-head"><h2>我怎麼做設計</h2></div>
     <div class="prin">
       <div class="row"><h3>決定視覺方向</h3><p>我會看學員平常接觸哪些東西。公職課的字體和配色參考了法律用書，健身課則是看過拍攝場地的燈光後，才定下整頁的色調。</p></div>
@@ -1652,7 +2325,7 @@ function aboutPageZh(){
   <section style="padding-top:0"><div class="wrap">
     <div class="sec-head"><h2>我怎麼和團隊合作</h2></div>
     <div class="prin">
-      <div class="row"><h3>訪談已報名的學員</h3><p>除了購課後問卷，我也會依照每位學員的回答準備訪談題目。有一堂課，學員最擔心的是學完有沒有效，價格反倒其次。下一版銷售頁就補上了學員上課前後的成績。另一次訪談中，學員提到題庫翻譯有誤，我也轉交內容團隊處理。</p></div>
+      <div class="row"><h3>訪談已報名的學員</h3><p>除了購課後問卷，我也會依照每位學員的回答準備訪談題目。有一次，學員提到題庫翻譯有誤，我也轉交內容團隊處理。</p></div>
       <div class="row"><h3>和外部設計師、攝影師合作</h3><p>我會整理需求、比較報價，事先確認交期、修改次數和原始檔的使用權。收到初稿後，我會彙整各方意見再一起回覆。團隊和外部設計師合作的指南也是我寫的。</p></div>
       <div class="row"><h3>和工程師一起訂元件規格</h3><p>我和工程師沿用團隊現有的元件庫，統一官網與部落格的間距和元件規格，再依編輯、行銷和課程團隊的發文流程調整範本。</p></div>
       <div class="row"><h3>讓不同背景的同事看懂測試結果</h3><p>每週的設計分享，我會說明這次測了什麼、結果能告訴我們什麼，以及我建議下一步怎麼做。我也為不常接觸統計的同事寫了一份 A/B 測試入門指南。</p></div>
@@ -1660,16 +2333,16 @@ function aboutPageZh(){
   </div></section></div>`;
 }
 function contactPageZh(){
-  return `<div><section class="contact"><div class="wrap">
-    <h1>正在找新工作，<br>歡迎來信聊聊。</h1>
+  return `<div><section class="contact"><div class="wrap"><div class="box4">
+    <h1>正在找新工作，<br>歡迎來信聊聊</h1>
     <div class="cta"><a class="fb solid" href="mailto:${EMAIL}">寄信給我</a><a class="fb" href="kelly-yang-resume-zh.pdf" target="_blank" rel="noopener">履歷 <span aria-hidden="true">↗</span></a></div>
+    <picture><source media="(prefers-reduced-motion:reduce)" srcset="${IMG}me/desk.webp"><img class="desk15" src="${IMG}me/desk-typing.webp" width="848" height="615" alt=""></picture>
     <div class="lines">
-      <div><span class="meta">Email</span><span class="v" id="mail">${EMAIL}</span><button class="copy" data-copy="mail" type="button">複製信箱地址</button></div>
-      <div><span class="meta">LinkedIn</span><a class="v link" href="https://www.linkedin.com/in/chihhsuanyang/" target="_blank" rel="noopener">chihhsuanyang</a></div>
+      <div><span class="meta">Email</span><span class="v" id="mail">${EMAIL}</span><button class="copy" data-copy="mail" type="button" aria-label="複製信箱地址">複製</button></div>
+      <div><span class="meta">LinkedIn</span><a class="v link" href="https://www.linkedin.com/in/chihhsuanyang/" target="_blank" rel="noopener">chihhsuanyang <span aria-hidden="true">↗</span></a></div>
       <div><span class="meta">所在地</span><span class="v">台北｜英文、中文</span></div>
-      <div><span class="meta">履歷</span><a class="v link" href="kelly-yang-resume-zh.pdf" target="_blank" rel="noopener">下載 PDF</a></div>
     </div>
-    <div class="toss" id="toss"><p class="toss-say">我的專長</p></div>
+    <div class="skill15"><div><h2>品牌與視覺</h2><ul><li>品牌識別</li><li>主視覺</li><li>美術指導</li><li>設計系統</li><li>情緒板</li><li>場景佈置</li></ul></div><div><h2>網頁與廣告</h2><ul><li>銷售頁</li><li>廣告素材</li><li>Figma</li><li>HTML/CSS</li></ul></div><div><h2>研究與 AI</h2><ul><li>使用者訪談</li><li>A/B 測試</li><li>GA4</li><li>Clarity</li><li>AI 工具開發</li><li>AI 生圖</li></ul></div></div></div>
   </div></section></div>`;
 }
 
@@ -1690,7 +2363,7 @@ function aiExamples(){
 
 function caseView(id){
   const c=cz(id), m=META[id];
-  const i=ORDER.indexOf(id), nid=ORDER[(i+1)%ORDER.length];
+  const i=ORDER.indexOf(id), nid=ORDER[(i+1)%ORDER.length], pid=ORDER[(i-1+ORDER.length)%ORDER.length];
   const open=!c.locked||(UNLOCKED&&UNLOCKED[id]);
   const body=c.locked?(open?(ZH()&&UNLOCKED[id+'_zh']||UNLOCKED[id]):lockBox(id)):c.body();
   const OUT=ZH()?ZH_OUTCOMES:OUTCOMES;
@@ -1700,19 +2373,23 @@ function caseView(id){
       <nav class="crumb" aria-label="${T('Breadcrumb','導覽路徑')}"><a href="#work">${T('Work','作品')}</a><span>/</span><span>${ttl(id)}</span></nav>
       <div class="meta kicker">${c.kicker}${c.locked?T(' · Password required for full case study',' · 完整案例需密碼'):''}</div>
       <h1 class="split">${c.h1}</h1>
+    </div>
+    ${cover?`<div class="wrap">${cover}</div>`:''}
+    <div class="wrap cs-hero cs-info">
       <p class="sum">${c.sum}</p>
       <div class="facts-row">${c.facts.filter(f=>f[0]!=='Outcome').map(f=>`<div><span class="meta">${f[0]}</span><span class="v">${f[1]}</span></div>`).join('')}</div>
       ${OUT[id]?`<div class="outcomes" aria-label="${T('Outcomes','成果')}">${OUT[id].map(o=>`<div><b>${o[0]}</b><span>${o[1]}</span></div>`).join('')}</div>`:''}
     </div>
-    <div class="wrap">${cover}
+    <div class="wrap">
       <div class="cs-layout">
         <aside class="rail" id="rail" aria-label="${T('Sections','段落')}"></aside>
         <div class="cs-main" id="csmain">${id==="designops"?aiExamples():""}${body}</div>
       </div>
-      <div class="endnav">
-        <a href="#${nid}"><div class="thumb">${thumbOf(nid)}</div><span class="meta">${T('Next','下一個')}</span><h3>${ttl(nid)} <span class="arrow">→</span></h3></a>
-        <a class="mag fb solid" href="#${nid}" aria-label="${T('Next case','下一個案例')}: ${ttl(nid)}"><span class="mag-t">${T('Next case','下一個案例')}</span></a>
-      </div>
+      <nav class="end15" aria-label="${T('More work','更多作品')}">
+        <a class="back15" href="#work"><span class="hd10" aria-hidden="true"><i></i></span>${T('Back to all work','回到所有作品')}</a>
+        <a class="nb15" href="#${pid}"><span class="th15">${small15(pid)}</span><span class="tx15"><span>${T('Previous','上一個作品')}</span><b>${ttl(pid)}</b><span>${META[pid].year}</span></span></a>
+        <a class="nb15 nx" href="#${nid}"><span class="th15">${small15(nid)}</span><span class="tx15"><span>${T('Next','下一個作品')}</span><b>${ttl(nid)}</b><span>${META[nid].year}</span></span></a>
+      </nav>
     </div>
   </article>`;
 }
@@ -1916,7 +2593,7 @@ function route(){
 function splitHeading(el){
   if(el.dataset.split) return; el.dataset.split='1';
   const text=el.textContent.trim(); el.setAttribute('aria-label',text);
-  if(el.dataset.seg){let i=0;el.innerHTML=el.dataset.seg.split('|').map(w=>w?`<span class="w${/AI|工具/.test(w)?' acc':''}" aria-hidden="true"><span style="--i:${i++}">${w}</span></span>`:'<br class="hbr">').join('');return;}
+  if(el.dataset.seg){let i=0;el.innerHTML=el.dataset.seg.split('|').map(w=>w?`<span class="w${/驗證/.test(w)?' acc':''}" aria-hidden="true"><span style="--i:${i++}">${w}</span></span>`:'<br class="hbr">').join('');return;}
   const dot=!!el.closest('.hero3');
   /* CJK: split into words (Intl.Segmenter, per-character fallback) so long Chinese runs wrap between words; punctuation sticks to the word before; Latin words and numbers stay whole */
   const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('zh-Hant',{granularity:'word'}):null;
@@ -1925,7 +2602,7 @@ function splitHeading(el){
   const L=toks.length;
   if(L>2&&toks[L-2]!==' '&&/^[\u3400-\u9fff]$/.test(toks[L-1].replace(/[，。、！？：；」）]/g,'')))toks.splice(L-2,2,toks[L-2]+toks[L-1]);
   let i=0;
-  el.innerHTML=toks.map(w=>w===' '?' ':`<span class="w${el.closest('.hero3')&&/^(AI|tools\.?)$/.test(w)?' acc':''}" aria-hidden="true"><span style="--i:${Math.min(i++,30)}">${dot?w.replace(/\.$/,'<i class="dot">.</i>'):w}</span></span>`).join('');
+  el.innerHTML=toks.map(w=>w===' '?' ':`<span class="w${el.closest('.hero3')&&/^(what|drives|growth\.?)$/.test(w)?' acc':''}" aria-hidden="true"><span style="--i:${Math.min(i++,30)}">${dot?w.replace(/\.$/,'<i class="dot">.</i>'):w}</span></span>`).join('');
 }
 let revealIO=null;
 // keep the last two words together so no line ends with a lone word
@@ -2103,4 +2780,73 @@ setLang(LANG);
 window.addEventListener('hashchange',route);
 window.addEventListener('scroll',onScroll,{passive:true});
 route();
+// covers: hop in once, and only move while on screen
+const io7=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('run7',e.isIntersecting);if(e.isIntersecting)e.target.classList.add('in7')}),{rootMargin:'0px 0px -8% 0px'});
+const watch7=()=>document.querySelectorAll('.row4:not([data-w7])').forEach(r=>{r.dataset.w7=1;io7.observe(r)});
+const calm7=()=>{watch7();if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video.me4').forEach(v=>{v.autoplay=false;v.pause();v.currentTime=0})};
+new MutationObserver(calm7).observe(document.body,{childList:true,subtree:true});calm7();
+// round "View" label follows the mouse over a cover
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){const b=document.createElement('div');b.className='view7';b.setAttribute('aria-hidden','true');document.body.append(b);
+document.addEventListener('mousemove',e=>{const p=e.target.closest&&e.target.closest('.row4 .pic4');b.classList.toggle('on',!!p);if(p){b.textContent=T('View','看作品');b.style.translate=(e.clientX-50)+'px '+(e.clientY-50)+'px'}});
+document.addEventListener('scroll',()=>b.classList.remove('on'),{passive:true});document.addEventListener('click',()=>b.classList.remove('on'))}
+document.addEventListener('click',e=>{const v=e.target.closest&&e.target.closest('video.me4');if(v){v.paused?v.play():v.pause()}});
+// opening: light ball (WebGL), a short intro once per visit, then follow the scroll
+(()=>{const calm=matchMedia('(prefers-reduced-motion:reduce)');let intro9=false,gap9=1,o=null,played=false,tick=0,gl9=null,prog=0,mx=0,my=0;
+const cl=v=>Math.max(0,Math.min(1,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),ez=t=>t*t*(3-2*t);
+const FS=`precision highp float;uniform float t,R;uniform vec2 m,C,D;
+float gr(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453)-.5;}
+/* k: 0 = growth (blues), 1 = brand (warm), .5 = both */
+vec3 paint(vec2 v,float k,float s){vec2 p=v*1.05+m*.3+s;for(float i=1.;i<5.;i++){p.x+=.62/i*sin(i*1.5*p.y+t*.5+i+s);p.y+=.55/i*cos(i*1.35*p.x+t*.38);}
+ float a=.5+.5*sin(p.x*1.3+p.y),b=.5+.5*sin(p.y*1.6-p.x*.6+1.2),r=length(v);
+ vec3 cool=mix(vec3(.03,.06,.50),vec3(.13,.27,.98),smoothstep(.1,.75,a));cool=mix(cool,vec3(.42,.68,1.),smoothstep(.55,1.,b)*.8);cool=mix(cool,vec3(.84,.93,1.),smoothstep(.86,1.,b)*.7);
+ vec3 warm=mix(vec3(.72,.14,.42),vec3(.99,.38,.22),smoothstep(.1,.7,a));warm=mix(warm,vec3(1.,.68,.40),smoothstep(.5,.95,b));warm=mix(warm,vec3(1.,.92,.78),smoothstep(.86,1.,b)*.8);
+ float w=smoothstep(.36,.70,b*.62+.36*(k-.5)*2.+.19+.30*(k==.5?1.:0.)*(v.x*.75-v.y*.55));
+ if(k<.25)w=0.;if(k>.75)w=1.;vec3 c=mix(cool,warm,w);c+=vec3(.55,.05,.45)*w*(1.-w)*.9;
+ c*=mix(.93,1.06,smoothstep(.3,1.,r));c+=mix(vec3(.4,.6,1.),vec3(1.,.7,.55),w)*smoothstep(.9,1.,r)*.28;return c;}
+void main(){vec2 q=gl_FragCoord.xy-C;float e=1.4;float dl=length(q+D),dr=length(q-D),dm=length(q);
+ float L=1.-smoothstep(R-e,R,dl),M=1.-smoothstep(R-e,R,dm),Q=1.-smoothstep(R-e,R,dr);if(L+M+Q<=0.){gl_FragColor=vec4(0.);return;}
+ vec3 cl=L>0.?paint((q+D)/R,0.,1.7):vec3(0.),cr=Q>0.?paint((q-D)/R,1.,4.1):vec3(0.);
+ vec4 o=vec4(cl,1.)*L;o=mix(o,vec4(cr,1.),Q);
+ if(M>0.){vec3 cm=paint(q/R,.5,0.);cm=mix(cm,1.-(1.-cm*.9)*(1.-cl*.95),L*.92);cm=mix(cm,1.-(1.-cm*vec3(.8,.7,.9))*(1.-cr*vec3(.95,.8,.9)),Q*.92);o=mix(o,vec4(cm,1.),M);}
+ o.rgb+=gr(gl_FragCoord.xy)*.15*o.a;gl_FragColor=vec4(clamp(o.rgb,0.,1.)*1.,1.)*o.a;}`;
+function ball(cv){const g=cv.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:true});if(!g){cv.remove();return null}
+  const mk=(k,s)=>{const h=g.createShader(k);g.shaderSource(h,s);g.compileShader(h);return h},P=g.createProgram();
+  g.attachShader(P,mk(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}'));g.attachShader(P,mk(g.FRAGMENT_SHADER,FS));g.linkProgram(P);
+  if(!g.getProgramParameter(P,g.LINK_STATUS)){cv.remove();return null}
+  g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'a');
+  const l=g.getAttribLocation(P,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);const U=n=>g.getUniformLocation(P,n),ut=U('t'),um=U('m'),uR=U('R'),uC=U('C'),uD=U('D');let x=0,y=0,raf=0,last=0,t0=intro9?performance.now()+120:-1e9;const st=cv.parentNode,mb=st.querySelector('.c9.m'),rb=st.querySelector('.c9.r');st.classList.add('gl11');
+  const paint=T=>{const w=st.clientWidth,h=st.clientHeight,k=Math.min(1600/w,Math.min(devicePixelRatio||1,1.5));const W=Math.round(w*k),H=Math.round(h*k);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;g.viewport(0,0,W,H)}
+    const cs=getComputedStyle(st.querySelector('.ven9')),R=mb.offsetWidth/2*k,vx=w/2,vy=st.querySelector('.ven9').offsetTop,I=T-t0,grow=ez(cl(I/520)),open=1-Math.pow(1-cl((I-380)/900),3),G=gap9*open,mob=w<=900;
+    x+=(mx-x)*.05;y+=(my-y)*.05;g.uniform1f(ut,T/1000+4);g.uniform2f(um,x,y);g.uniform1f(uR,Math.max(1,R*grow));g.uniform2f(uC,vx*k,H-vy*k);g.uniform2f(uD,mob?0:R*1.24*G,mob?-R*1.19*G:0);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.drawArrays(g.TRIANGLES,0,3)};
+  const loop=T=>{raf=0;if(!cv.isConnected){g.getExtension('WEBGL_lose_context')?.loseContext();return}if(T-last>30){last=T;paint(T)}if(prog<.42&&!document.hidden&&!calm.matches)raf=requestAnimationFrame(loop)};
+  paint(intro9?performance.now():6000);return{redraw(){paint(6000)},wake(){if(!raf&&!calm.matches)raf=requestAnimationFrame(loop)}}}
+function draw(){tick=0;if(!o||!o.isConnected||calm.matches)return;
+  const st=o.querySelector('.stage9'),inn=o.querySelector('.in9'),pin=o.querySelector('.pin9'),run=o.offsetHeight-pin.offsetHeight,p=prog=cl(-o.getBoundingClientRect().top/run);
+  if(p>.02)o.classList.remove('play9');if(p<.42&&gl9)gl9.wake();
+  st.style.setProperty('--k',1-ez(seg(p,.02,.26)));st.style.setProperty('--g',gap9=1-ez(seg(p,.03,.36)));st.style.setProperty('--lo',1-seg(p,.08,.22));
+  const m=o.querySelector('.c9.m').getBoundingClientRect(),b=pin.getBoundingClientRect(),cx=m.left+m.width/2-b.left,cy=m.top+m.height/2-b.top;
+  const far=Math.hypot(Math.max(cx,b.width-cx),Math.max(cy,b.height-cy))+4,q=ez(seg(p,.34,.9)),r=p<=.3?0:m.width/2+(far-m.width/2)*q,hv=inn.firstElementChild;
+  hv.style.transformOrigin=`${cx}px ${cy}px`;hv.style.transform=r>=far-1?'none':`scale(${(r/far).toFixed(4)})`;
+  inn.style.clipPath=`circle(${r}px at ${cx}px ${cy}px)`;inn.style.opacity=seg(p,.3,.4);inn.style.visibility=p<=.3?'hidden':'visible'}
+const ask=()=>{if(!tick)tick=requestAnimationFrame(draw)};
+function find(){const n=document.querySelector('.o9');if(n===o)return;o=n;if(!n)return;prog=0;gap9=1;intro9=!played&&!calm.matches;gl9=ball(n.querySelector('canvas'));if(gl9)gl9.wake();
+  if(!played&&!calm.matches){n.classList.add('play9');setTimeout(()=>n.classList.remove('play9'),2900);}
+  played=true;draw()}
+new MutationObserver(find).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});find();
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',()=>{ask();if(calm.matches&&gl9)gl9.redraw()});calm.addEventListener('change',()=>location.reload());document.addEventListener('visibilitychange',()=>{if(gl9&&!document.hidden)gl9.wake()});
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=1-e.clientY/innerHeight*2},{passive:true});
+const jump=y=>{if(window.__lenis)window.__lenis.scrollTo(y,{immediate:true,force:true});scrollTo(0,y)};
+document.addEventListener('focusin',e=>{if(!o||calm.matches||!e.target.matches(':focus-visible'))return;const run=o.offsetHeight-innerHeight,y=e.target.closest('.in9')?run:e.target.closest('.stage9')?0:null;if(y!==null&&Math.abs(scrollY-y)>20)jump(y)});
+document.addEventListener('click',e=>{if(!e.target.closest('.go9,.dn21'))return;const w=document.querySelector('.work4');if(window.__lenis&&!calm.matches)window.__lenis.scrollTo(w,{duration:1.4});else w.scrollIntoView()});
+})();
+// mascot: a click makes it duck and pop up again
+document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.pop13');if(!p||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const d=p.querySelector('div');d.getAnimations().forEach(a=>a.cancel());d.animate([{transform:'none'},{transform:'translateY(104%)',offset:.3},{transform:'translateY(104%)',offset:.45},{transform:'translateY(-5%)',offset:.8},{transform:'none'}],{duration:900,easing:'ease-out'})});
+// big step numbers: open on hover, click or keyboard focus; plays through once when first seen. On phones the one nearest the middle lights up.
+(()=>{let box=null,io=null,timer=0,touched=false;const narrow=matchMedia('(max-width:900px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const steps=()=>[...box.children],open=b=>steps().forEach(x=>x.setAttribute('aria-expanded',x===b)),stop=()=>{touched=true;clearInterval(timer)};
+function bind(){const el=document.getElementById('num17');if(el===box)return;clearInterval(timer);io&&io.disconnect();box=el;touched=false;if(!el)return;
+steps().forEach(b=>{b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!narrow.matches){stop();open(b)}});b.addEventListener('focus',()=>{if(!narrow.matches){stop();open(b)}});b.addEventListener('click',()=>{stop();open(b)})});
+io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();if(calm.matches||narrow.matches||touched)return;let i=0;timer=setInterval(()=>{if(!box||!box.isConnected||narrow.matches)return clearInterval(timer);i++;open(steps()[i%3]);if(i===3)clearInterval(timer)},2600)},{threshold:.6});io.observe(el)}
+addEventListener('scroll',()=>{if(!box||!narrow.matches)return;const r=box.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const m=innerHeight*.5;let best=null,d=1e9;for(const b of steps()){const q=b.getBoundingClientRect(),k=Math.abs((q.top+q.bottom)/2-m);if(k<d){d=k;best=b}}if(best.getAttribute('aria-expanded')!=='true')open(best)},{passive:true});
+new MutationObserver(bind).observe(document.getElementById('app'),{childList:true});bind()})();
 </script>
