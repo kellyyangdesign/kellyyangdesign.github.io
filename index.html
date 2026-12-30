@@ -1592,6 +1592,25 @@ const CASES = {
     body:()=>`<div class="fig pair"><img src="${IMG}onmay-2.jpg" alt="Onmay wordmark on deep green" loading="lazy"><img src="${IMG}onmay-3.jpg" alt="Onmay hang tag on green fabric" loading="lazy"></div>
       <div class="fig pair"><img src="${IMG}onmay-4.jpg" alt="Onmay labels in four colourways" loading="lazy"><img src="${IMG}onmay-5.jpg" alt="Onmay packaging mock-up" loading="lazy" style="aspect-ratio:16/9;object-fit:cover"></div>`
   },
+  print:{
+    title:'Event & Print Design', kicker:'Talks and workshops · 2023–2026', list:'Posters, banners, badges', dek:'Printed materials for talks and workshops.', outcome:'Print design', cover:'print-cover.jpg',
+    h1:'Taking a course from screen to venue', sum:'I design the printed materials for talks and workshops, from posters and roll-up banners to badges and booklets. I take each piece from the first layout to a print-ready file.',
+    facts:[['Role','Graphic design, print-ready artwork'],['Scope','Posters · Banners · Badges · Hand signs · Booklets'],['Events','3 talks, 1 workshop']],
+    body:()=>`
+      ${block('TOEIC talk','One look from the entrance to the stage',`<p>The online course already had a library setting, dark tones and a serif title. I carried them into the printed pieces for the August 2025 talk at National Taiwan University, so students arriving from an ad would recognise it.</p><p>The roll-up banner is 90 × 195 cm. The talk title sits at the top, with the programme set out in a table below so each topic is easy to find.</p>`)}
+      <div class="fig pair kv"><figure style="margin:0"><img src="${IMG}print-toeic-poster-photo.jpg" alt="Printed talk poster pinned to a board at the venue" loading="lazy"><figcaption>The A3 poster at the venue.</figcaption></figure><figure style="margin:0"><img src="${IMG}print-toeic-stage.jpg" alt="The speaker on stage beside the roll-up banner" loading="lazy"><figcaption>A second banner beside the stage.</figcaption></figure></div>
+      ${block('Hand signs','Twelve signs with students’ goals',`<p>TOEIC certificates come in different colours depending on the score. I used gold, blue and green for the certificate signs and red for score targets. The remaining signs carry short lines from the talk.</p>`)}
+      <figure class="fig"><img src="${IMG}print-board-photo.jpg" alt="A yellow hand sign held up in the lecture hall" loading="lazy"><figcaption>The gold certificate sign during the talk.</figcaption></figure>
+      <figure class="fig"><img src="${IMG}print-boards.jpg" alt="All twelve hand sign designs" loading="lazy"><figcaption>The full set, about 50 to 57 cm wide.</figcaption></figure>
+      ${block('Exam talk','Keeping one title clear at every size',`<p>For a civil service exam talk in August 2024, I designed the posters, roll-up banners, staff badges and a microphone flag. The title had to stay readable on a two-metre banner and on a flag 12 cm wide.</p><p>I laid out the microphone flag on a die line, with the title on all four sides so it would face the camera from any angle. The A2 poster has a 3 mm bleed for trimming.</p>`)}
+      <div class="fig pair tall" style="align-items:start"><figure style="margin:0"><img src="${IMG}print-gov-photo.jpg" alt="Two printed roll-up banners for the exam talk" loading="lazy"><figcaption>The printed banners, 90 × 200 cm.</figcaption></figure><figure style="margin:0"><img src="${IMG}print-mic.jpg" alt="Flat die-line layout of the microphone flag" loading="lazy"><figcaption>The microphone flag laid flat, before folding.</figcaption></figure></div>
+      <figure class="fig"><img src="${IMG}print-badges.jpg" alt="Staff badges for the two talks" loading="lazy"><figcaption>The two badges share a layout. The colours and background follow each talk.</figcaption></figure>
+      ${block('Posters','Giving each teacher a distinct poster',`<p>I matched the colour, type and pose to the course. The TOEIC poster is dark and restrained, the exam poster borrows from astronomy, and the English grammar poster uses bright green and an exaggerated gesture for a lighter tone.</p>`)}
+      <div class="fig pair tri tall"><img src="${IMG}print-poster-toeic.jpg" alt="TOEIC talk poster" loading="lazy"><img src="${IMG}print-poster-gov.jpg" alt="Civil service exam talk poster" loading="lazy"><img src="${IMG}print-poster-curious.jpg" alt="English grammar talk poster" loading="lazy"></div>
+      ${block('Workshop','Taking one key visual across a full event kit',`<p>For OpenHCI 2023, I applied the crystal key visual to two booklets, name badges, passes, postcards, stickers, posters and a billboard.</p>`)}
+      <div class="fig pair kv tri"><img src="${IMG}print-unity-booklet-1.jpg" alt="OpenHCI booklet covers" loading="lazy"><img src="${IMG}print-unity-booklet-2.jpg" alt="OpenHCI booklet spread" loading="lazy"><img src="${IMG}print-unity-booklet-3.jpg" alt="OpenHCI booklet inside back page" loading="lazy"><img src="${IMG}print-unity-kit-1.jpg" alt="OpenHCI poster" loading="lazy"><img src="${IMG}print-unity-kit-2.jpg" alt="OpenHCI postcards" loading="lazy"><img src="${IMG}print-unity-kit-3.jpg" alt="OpenHCI stickers" loading="lazy"></div>
+      <figure class="fig"><img src="${IMG}print-unity-board.jpg" alt="Mockup of the billboard" loading="lazy"><figcaption>The booklets, poster, postcards, stickers and billboard, shown as mockups.</figcaption></figure>`
+  },
   unity:{
     title:'OpenHCI UNITY', kicker:'Workshop identity · 2023', list:'Key visual, colour, event UI', dek:'Key visual and event identity for a student-run HCI workshop.', outcome:'Event identity', cover:'unity-1.jpg', earlier:true,
     h1:'UNITY for OpenHCI 2023', sum:'For the 13th OpenHCI workshop, organised by students with TAICHI, I designed the key visual and digital materials. I used light converging in a crystal to illustrate the theme of unity.',
@@ -1629,7 +1648,7 @@ const CASES = {
     body:()=>`<div class="fig pair"><img src="${IMG}sun-2.jpg" alt="Sunshine Fruit brief with mascot" loading="lazy"><img src="${IMG}sun-3.jpg" alt="Sunshine Fruit colour palette" loading="lazy"></div>`
   }
 };
-const ORDER=['toeic','gov','thai','launches','fitness','brand','experiments','designops','blog','onmay','unity','sunshine','wool'];
+const ORDER=['toeic','gov','thai','launches','fitness','brand','experiments','designops','blog','print','onmay','unity','sunshine','wool'];
 
 /* Password-protected case studies: bodies are AES-GCM encrypted in locked.json */
 let UNLOCKED=null, LOCKFILE=null;
@@ -1906,6 +1925,20 @@ ZH_CASES.toeic={kicker:'WORD UP｜2025',h1:'學費較高的多益課，怎麼說
       <div class="fig pair tall phones" style="align-items:start"><img src="${IMG}ad-toeic-1.jpg" alt="廣告：toeic-1" loading="lazy"><img src="${IMG}ad-toeic-2.jpg" alt="廣告：toeic-2" loading="lazy"><img src="${IMG}ad-toeic-3.jpg" alt="廣告：toeic-3" loading="lazy"><img src="${IMG}ad-toeic-4.jpg" alt="廣告：toeic-4" loading="lazy"></div>
       <figure class="fig" style="margin-top:12px"><figcaption>四組廣告分別呈現方案比較、報名突破 5,000 人、黑色星期五倒數和學員五星評價。</figcaption></figure>`};
 
+ZH_CASES.print={title:'活動與印刷設計',kicker:'講座與工作坊｜2023–2026',h1:'把課程主視覺<wbr>帶到活動現場',sum:'我負責講座和工作坊的印刷設計，從海報、易拉展到識別證和手冊，一路做到可以送印的完稿。',facts:[['角色','平面設計、印刷完稿'],['範圍','海報、易拉展、識別證、手拿板、手冊'],['活動','3 場講座<br>1 場工作坊']],body:()=>`
+      ${block('多益講座','從入口到講台都用同一套視覺',`<p>線上課程的主視覺是圖書館場景、深色調和宋體標題。2025 年 8 月在台大辦講座時，我把這套視覺延伸到現場，讓看過廣告的學生一到門口就認得出來。</p><p>易拉展的尺寸是 90 × 195 公分。講座名稱放在最上方，下面用表格列出每段主題和重點，方便學生快速查看。</p>`)}
+      <div class="fig pair kv"><figure style="margin:0"><img src="${IMG}print-toeic-poster-photo.jpg" alt="貼在講座會場布告欄上的海報" loading="lazy"><figcaption>會場的 A3 海報</figcaption></figure><figure style="margin:0"><img src="${IMG}print-toeic-stage.jpg" alt="講師在台上演講，旁邊是易拉展" loading="lazy"><figcaption>講台旁的易拉展</figcaption></figure></div>
+      ${block('手拿板','把學習目標寫在 12 款手拿板上',`<p>多益證書會依分數分成不同顏色。我用金、藍、綠做成三款證書手拿板，再用紅色標示目標分數，其他幾款則放上講座的重點標語。</p>`)}
+      <figure class="fig"><img src="${IMG}print-board-photo.jpg" alt="在講座現場舉起的黃色手拿板" loading="lazy"><figcaption>講座現場的金色證書手拿板</figcaption></figure>
+      <figure class="fig"><img src="${IMG}print-boards.jpg" alt="12 款手拿板設計" loading="lazy"><figcaption>全套手拿板，寬度約 50 到 57 公分</figcaption></figure>
+      ${block('公職講座','同一個標題，大小尺寸都要清楚',`<p>2024 年 8 月的公職講座，我設計了海報、易拉展、工作人員識別證和麥克風牌。同一個標題要放上兩公尺高的易拉展，也要在 12 公分寬的麥克風牌上看得清楚。</p><p>麥克風牌照刀模排版，四面都放標題，從哪個角度拍都看得到。A2 海報四邊各留 3 mm 出血，避免裁切後露出白邊。</p>`)}
+      <div class="fig pair tall" style="align-items:start"><figure style="margin:0"><img src="${IMG}print-gov-photo.jpg" alt="兩座公職講座易拉展實品" loading="lazy"><figcaption>易拉展實品，90 × 200 公分</figcaption></figure><figure style="margin:0"><img src="${IMG}print-mic.jpg" alt="麥克風牌的刀模展開圖" loading="lazy"><figcaption>麥克風牌摺起前的展開圖</figcaption></figure></div>
+      <figure class="fig"><img src="${IMG}print-badges.jpg" alt="兩場講座的工作人員識別證" loading="lazy"><figcaption>兩場講座的識別證版面相同，顏色和背景跟著各自的主視覺走</figcaption></figure>
+      ${block('講座海報','讓每位老師的海報各有個性',`<p>我依照課程內容決定配色、字體和老師的動作。多益走沉穩的深色，公職用星空和地球營造氣勢，英文句型課則用亮綠色和誇張的手勢，讓人覺得輕鬆好親近。</p>`)}
+      <div class="fig pair tri tall"><img src="${IMG}print-poster-toeic.jpg" alt="多益解密講座海報" loading="lazy"><img src="${IMG}print-poster-gov.jpg" alt="應試力大躍進講座海報" loading="lazy"><img src="${IMG}print-poster-curious.jpg" alt="好奇先生英文講座海報" loading="lazy"></div>
+      ${block('工作坊','把主視覺延伸到整套活動輸出物',`<p>2023 年的 OpenHCI 工作坊，我把水晶主視覺延伸到成果手冊、任務手冊、名牌、通行證、DM、貼紙、海報和看板。</p>`)}
+      <div class="fig pair kv tri"><img src="${IMG}print-unity-booklet-1.jpg" alt="OpenHCI 手冊封面" loading="lazy"><img src="${IMG}print-unity-booklet-2.jpg" alt="OpenHCI 手冊內頁" loading="lazy"><img src="${IMG}print-unity-booklet-3.jpg" alt="OpenHCI 手冊內頁與封底" loading="lazy"><img src="${IMG}print-unity-kit-1.jpg" alt="OpenHCI 海報" loading="lazy"><img src="${IMG}print-unity-kit-2.jpg" alt="OpenHCI DM" loading="lazy"><img src="${IMG}print-unity-kit-3.jpg" alt="OpenHCI 貼紙" loading="lazy"></div>
+      <figure class="fig"><img src="${IMG}print-unity-board.jpg" alt="看板示意圖" loading="lazy"><figcaption>手冊、海報、DM、貼紙與看板，皆為模擬圖</figcaption></figure>`};
 ZH_CASES.unity={title:'OpenHCI UNITY',kicker:'工作坊識別｜2023',h1:'OpenHCI 2023 工作坊識別設計',sum:'第 13 屆 OpenHCI 是由學生與 TAICHI 合辦的人機互動工作坊。我負責主視覺、配色和數位素材，用光線匯聚在晶體裡的畫面，詮釋這一屆的主題「UNITY」。',facts:[['年份','2023'],['範圍','主視覺、配色、橫幅'],['領域','平面設計、插畫、UI'],['性質','學生自辦工作坊']],body:()=>`<div class="fig pair"><img src="${IMG}unity-2.jpg" alt="疊在主視覺上的 UNITY 概念說明" loading="lazy"><img src="${IMG}unity-3.jpg" alt="UNITY 配色" loading="lazy"></div>
       <figure class="fig"><img src="${IMG}unity-4.jpg" alt="UNITY 橫幅與網頁素材" loading="lazy"></figure>`};
 
@@ -1938,13 +1971,14 @@ const META={
   blog:{head:'As we moved from WordPress to an in-house CMS, I designed the workflow for teachers to draft, preview and submit articles for marketing review and publication.',tags:['Brand systems','AI & ops'],year:'2026',result:'UI implemented'},
   experiments:{head:'I ran 21 A/B tests across 11 courses. How did we decide what to keep when traffic was low?',tags:['A/B tested'],year:'2026',result:'10 wins in 21 tests'},
   designops:{head:'From shoot mockups and working web pages to 11 AI tools I built or maintained for three teams.',tags:['AI & ops','Brand systems'],year:'2026',result:'11 AI tools'},
+  print:{head:'I carried course visuals onto roll-up banners, posters, badges and hand signs for live talks and workshops.',tags:['Print & events'],year:'2023–26',result:'4 events'},
   onmay:{head:'I drew a custom wordmark for Onmay and used deep green and cream across the sportswear labels and packaging.',tags:['Early work'],year:'2023',result:'Identity'},
   unity:{head:'I used rays of light converging in a crystal to express the theme of UNITY across workshop graphics and banners.',tags:['Early work'],year:'2023',result:'Event identity'},
   wool:{head:'Characters, posters and goods for a slow-living yarn shop.',tags:['Early work'],year:'2022',result:'Illustration'},
   sunshine:{head:'I kept the shop’s signature orange and drew a fruit farmer for its takeaway cups and packaging.',tags:['Early work'],year:'2023',result:'Packaging'}
 };
 const FEATURED=['fitness','toeic','gov','thai','launches'];
-const FILTERS=['All','Brand systems','Sales pages','A/B tested','AI & ops','Early work'];
+const FILTERS=['All','Brand systems','Sales pages','A/B tested','AI & ops','Print & events','Early work'];
 const EMAIL='kelly8804@gmail.com';
 let workFilter='All', workView='grid';
 
@@ -1952,8 +1986,8 @@ let workFilter='All', workView='grid';
 let LANG=(()=>{const initialLang=new URLSearchParams(location.search).get("lang");if(initialLang==="zh"||initialLang==="en")return initialLang;try{return localStorage.getItem('kyLang')==='zh'?'zh':'en'}catch(e){return 'en'}})();
 const ZH=()=>LANG==='zh';
 const T=(en,zh)=>ZH()?zh:en;
-const ZH_TITLE={fitness:'策略式健身',thai:'泰會講',toeic:'多益旗艦課',gov:'公職課程品牌視覺',launches:'2026 年新課上線',brand:'WORD UP × KIAO 品牌系統',experiments:'A/B 測試計畫',designops:'為三個團隊開發的設計工具',blog:'學習誌與後台編輯器'};
-const ZH_TAG={'Brand systems':'品牌系統','Sales pages':'銷售頁','A/B tested':'A/B 測試','AI & ops':'AI 工具','Early work':'早期作品'};
+const ZH_TITLE={fitness:'策略式健身',thai:'泰會講',toeic:'多益旗艦課',gov:'公職課程品牌視覺',launches:'2026 年新課上線',brand:'WORD UP × KIAO 品牌系統',experiments:'A/B 測試計畫',designops:'為三個團隊開發的設計工具',blog:'學習誌與後台編輯器',print:'活動與印刷設計'};
+const ZH_TAG={'Brand systems':'品牌系統','Sales pages':'銷售頁','A/B tested':'A/B 測試','AI & ops':'AI 工具','Print & events':'活動與印刷','Early work':'早期作品'};
 const ZH_LEDE={
   fitness:'我把 23 張切圖改成響應式網頁。A/B 測試中，加入購物車率從 3.37% 提高到 9.23%。',
   thai:'不到兩成的手機訪客看到發音回饋功能。我看了 65 段操作錄影，決定把這項功能移到頁面前段。',
@@ -1962,6 +1996,7 @@ const ZH_LEDE={
   launches:'高中單字課的兩輪測試都沒有明顯改善。我建議先查流量來源和結帳流程，暫緩第三次改版。'
 };
 const ZH_HEAD={
+  print:'我把課程主視覺延伸到講座和工作坊現場，設計易拉展、海報、識別證和手拿板。',
   brand:'我和主管討論兩個品牌如何共用視覺規則。我負責前期研究、提案、輔助圖形與學習成果區。',
   experiments:'我規劃並執行了 21 輪測試。當流量有限，我們怎麼決定保留哪一版？',
   designops:'從拍攝提案圖、網頁切版，到參與開發與維護 11 個團隊工具。',
@@ -1971,7 +2006,7 @@ const cz=id=>ZH()&&typeof ZH_CASES!=='undefined'&&ZH_CASES[id]?Object.assign({},
 const ttl=id=>ZH()&&ZH_TITLE[id]||cz(id).title;
 const ZH_EARLY={onmay:'我為運動服飾品牌 Onmay 設計標準字，把深綠和米白延伸到吊牌與包裝。',unity:'我用匯聚在晶體中的光線詮釋 UNITY，延伸到工作坊主視覺與橫幅。',wool:'毛線店的角色設計，延伸到海報和周邊商品。',sunshine:'我保留果汁店的招牌橘色，畫了一位果農當吉祥物，放上外帶杯與包裝。'};
 const headOf=id=>ZH()?(ZH_HEAD[id]||ZH_LEDE[id]||ZH_EARLY[id]||META[id].head):META[id].head;
-const ZH_RESULT={fitness:'加入購物車率 3.37% → 9.23%',thai:'營收 NT$1,000 萬+',toeic:'營收 NT$3,000 萬+',gov:'營收 NT$2,000 萬+',launches:'4 堂新課',brand:'導入中',blog:'前端已實作',experiments:'新版勝出 10 次',designops:'11 個 AI 工具',onmay:'品牌識別',unity:'活動識別',wool:'插畫',sunshine:'包裝'};
+const ZH_RESULT={fitness:'加入購物車率 3.37% → 9.23%',thai:'營收 NT$1,000 萬+',toeic:'營收 NT$3,000 萬+',gov:'營收 NT$2,000 萬+',launches:'4 堂新課',brand:'導入中',blog:'前端已實作',print:'4 場活動',experiments:'新版勝出 10 次',designops:'11 個 AI 工具',onmay:'品牌識別',unity:'活動識別',wool:'插畫',sunshine:'包裝'};
 const ZH_OUTCOMES={
   fitness:[[ '9.23%','新版加入購物車率，原版為 3.37%'],['2,563','人參加了為期兩週的 A/B 測試'],['23 → 0','以圖片呈現內文的切圖數']],
   thai:[['NT$1,000 萬+','課程營收'],['2,800+','位學員，322 則評價平均 4.92 分'],['A/B 測試','依據捲動熱圖調整手機版的內容順序']],
@@ -2237,7 +2272,7 @@ function wk(id){
 }
 function workPage(){
   return `<div>
-  <div class="wrap page-head"><h1>${T('Work','作品')}</h1><p>${T('Thirteen projects from 2022 to 2026, spanning brand identities, sales page experiments and publishing tools.','2022–2026 年的 13 件作品，從品牌識別、銷售頁實驗到團隊使用的編輯工具。')}</p></div>
+  <div class="wrap page-head"><h1>${T('Work','作品')}</h1><p>${T('Fourteen projects from 2022 to 2026, spanning brand identities, event print, sales page experiments and publishing tools.','2022–2026 年的 14 件作品，從品牌識別、活動印刷、銷售頁實驗到團隊使用的編輯工具。')}</p></div>
   <div class="wrap">
     <div class="toolbar">
       <div class="filters" role="group" aria-label="Filter projects">${FILTERS.map(f=>`<button class="pill fb" type="button" data-f="${f}" aria-pressed="${f===workFilter}">${f==='All'?T('All','全部'):tagZh(f)}</button>`).join('')}</div>
