@@ -2056,7 +2056,7 @@ function soonRow(){
 }
 /* ---- version 3 trial (2026-12-29): layout modelled on serkanhursgunel.com at Kelly's request; all copy, photos and numbers are Kelly's ---- */
 const X4={
-  fitness:{t:['Add-to-cart rates of 3.37% and 9.23%','同一堂健身課，加入購物車率<wbr>兩版分別為 3.37% 和 9.23%'],s:['I led art direction and rebuilt the page in responsive HTML and CSS. In a two-week test with 2,563 visitors, the difference in purchase rates wasn’t statistically significant.','我負責美術指導和切版，把 23 張切圖重做成響應式網頁。兩週內有 2,563 位訪客參與測試，兩版購買率的差異未達統計顯著。'],g:[['Responsive web','A/B testing'],['響應式網頁','A/B 測試']],r:['Art direction, design, front-end','美術指導、設計、切版'],c:['Sales page','銷售頁']},
+  fitness:{t:['One fitness course, two add-to-cart rates','兩版差在哪？<wbr>加入購物車率<wbr>3.37% 與 9.23%'],s:['I led art direction and rebuilt the page in responsive HTML and CSS. In a two-week test with 2,563 visitors, add-to-cart rates were 3.37% and 9.23%. The difference in purchase rates wasn’t statistically significant.','我負責美術指導和切版，把 23 張切圖重做成響應式網頁。兩週內有 2,563 位訪客參與測試，兩版購買率的差異未達統計顯著。'],g:[['Responsive web','A/B testing'],['響應式網頁','A/B 測試']],r:['Art direction, design, front-end','美術指導、設計、切版'],c:['Sales page','銷售頁']},
   gov:{t:['One visual identity for 43+ courses','讓 43 堂以上的課程<wbr>共用一套<wbr>品牌識別'],s:['I colour-coded subjects, then rebuilt image-based pages as HTML templates. When the brand changed, I updated the shared sections and checked each page on mobile and desktop.','我先用六種顏色區分科目，後來把圖片式銷售頁改成 HTML 範本。品牌更新時，我只改共用區塊，逐頁核對手機和桌機版。'],g:[['Brand identity','Design systems'],['品牌識別','設計系統']],r:['Lead designer','設計主責'],c:['Identity, key visuals','視覺系統、主視覺']},
   designops:{t:['Why I built AI tools for three teams','我為三個團隊<wbr>開發 AI 設計工具'],s:['The video team edits on phones. I reduced each caption template to one text field and preset the type and colours, so editors could choose which line to highlight.','影音同事用手機剪片，我把字卡簡化成一個文字框，固定字體和配色，讓他們自己選要強調的那句話。'],g:[['AI tools','Collaboration'],['AI 工具','跨團隊協作']],r:['Systems, templates, tools','設計系統、AI 工具'],c:['Social, video, pages','社群、影片、銷售頁'],pic:'ops-cover-mix.jpg'},
   thai:{t:['Why did fewer than 20% of mobile visitors see the key feature?','為什麼<wbr>不到兩成的手機訪客<wbr>看到廣告主打的功能？'],s:['I reviewed 65 session recordings alongside mobile scroll maps and moved pronunciation feedback just below the FAQs.','我對照 65 段操作錄影和手機捲動熱圖，把廣告主打的發音回饋移到常見問題下方。'],g:[['Behaviour analysis','Mobile web'],['使用者行為分析','手機版設計']],r:['Design, build, analysis','設計、切版、數據分析'],c:['Sales page','銷售頁'],pic:'thai-kv.jpg'},
@@ -2086,10 +2086,10 @@ const IC4=['<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/>','<rect x
 function home(){
   const k=ZH()?1:0;
   const serv=[
-    [['Visual systems','品牌識別'],['Brand identity that stays consistent','每堂課都認得出<wbr>是同一品牌'],['I keep the type and layout consistent across a series and use colour to distinguish subjects.','同系列沿用字體和版型，科目用顏色區分。']],
+    [['Visual systems','品牌識別'],['Brand identity that stays consistent','讓人一眼認出<wbr>同系列課程'],['I keep the type and layout consistent across a series and use colour to distinguish subjects.','同系列沿用字體和版型，科目用顏色區分。']],
     [['Web design','網頁設計'],['Sales pages from design to build','銷售頁從設計做到切版'],['I design in Figma, build in HTML and CSS, then check line breaks and image crops on my phone.','我用 Figma 設計，以 HTML 和 CSS 切版，再用手機檢查換行和裁圖。']],
-    [['User behaviour','使用者行為'],['Choosing what to test next','怎麼決定下一輪測什麼'],['I read recordings and scroll maps first, then decide what to test.','我會先看操作錄影和捲動熱圖，再和團隊決定要測什麼。']],
-    [['Teamwork','團隊協作'],['Templates teams can edit themselves','同事能自己改的社群圖、字卡和簡報'],['Brand rules built into tools for social posts, video captions and slides.','把品牌規範寫進工具，用來做社群圖、影片字卡和簡報。']]];
+    [['User behaviour','使用者行為'],['Choosing what to test next','怎麼決定下一輪測什麼'],['I review session recordings and scroll maps, then work with the team to choose what to test.','我會先看操作錄影和捲動熱圖，再和團隊決定要測什麼。']],
+    [['Teamwork','團隊協作'],['Templates teams can edit themselves','同事能自己改的社群圖、字卡和簡報'],['I set the colours and layouts so teammates can swap photos and edit headlines themselves.','我把配色和版型固定下來，讓同事自己換照片、改標題。']]];
   const reach=[['First screen','第一屏',100],['Past first screen','滑過第一屏',86.5],['Past video carousel','滑過影片輪播',39.5],['Course story','課程故事',29.8],['Three-step method','三步驟學習法',21],['30-day plan','30 天計畫',18],['Student stories','學員故事',14],['Reviews','評價',12.5]];
   const tale=[
     [['Look at the data','先看數據'],['I reviewed 65 recordings. The mobile scroll map showed the biggest drop across the video carousel.','我看了 65 段錄影。對照熱圖後，我發現影片輪播前後的到達率落差最大。']],
@@ -2270,7 +2270,7 @@ function aboutPage(){
   <div class="wrap">
     <div class="about-grid">
       <figure class="photo"><img src="${IMG}kelly.jpg" alt="Portrait of Kelly Yang"></figure>
-      <div class="about-body a21"><p class="say21">I care how a design looks. <b>I&nbsp;also care whether it works.</b></p><p>I’m a Brand Growth Designer at WORD UP and KIAO. I contributed to the company rebrand and built the visual identity for our civil service exam courses from scratch.</p><p>When requests piled up, I worked with my manager to set priorities. I noticed colleagues were often waiting for a photo swap or a headline edit, so I proposed and built tools that let them update approved layouts themselves.</p></div>
+      <div class="about-body a21"><p class="say21">I care how a design looks. <b>I&nbsp;also care whether it works.</b></p><p>I’m a Brand Growth Designer at WORD UP and KIAO. I contributed to the company rebrand and built the visual identity for our civil service exam courses from scratch.</p><p>When deadlines overlap, I work with my manager to set priorities. After two inconclusive tests on a vocabulary course page, I recommended checking traffic sources and the checkout flow before committing to a third redesign.</p></div>
     </div>
   </div>
   <section><div class="wrap">
@@ -2318,7 +2318,7 @@ function aboutPageZh(){
   <div class="wrap">
     <div class="about-grid">
       <figure class="photo"><img src="${IMG}kelly.jpg" alt="楊芷瑄的照片"></figure>
-      <div class="about-body a21"><p class="say21"><span>我在意設計好不好看</span><b>也在意它有沒有效</b></p><p>我在 WORD UP／KIAO 擔任 Brand Growth Designer，參與公司品牌改版，也從零建立公職課程的視覺識別。</p><p>工作排不完時，我先和主管討論哪些案子要先做。後來我發現，很多人等的只是換圖改字。我主動提案，把定稿的版型做成同事能自己操作的工具。</p></div>
+      <div class="about-body a21"><p class="say21"><span>我在意設計好不好看</span><b>也在意它有沒有效</b></p><p>我在 WORD UP／KIAO 擔任 Brand Growth Designer，參與公司品牌改版，也從零建立公職課程的視覺識別。</p><p>需求撞期時，我會先和主管討論哪些工作要優先做。像高中單字課，兩輪測試都沒看到明顯改善，我就建議暫緩第三次改版，先查訪客來源和結帳流程。</p></div>
     </div>
   </div>
   <section><div class="wrap">
